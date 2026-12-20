@@ -6,7 +6,7 @@ const clearedForRelease = false;
 
 function productionEditor(env) {
   if (!clearedForRelease || env.GITMAS_AI !== '1' || env.GITMAS_LIVE !== '1') return null;
-  const {cloudflareEditor} = require('./cloudflareEditor');
+  const { cloudflareEditor } = require('./cloudflareEditor');
   const editor = cloudflareEditor({
     accountId: env.CLOUDFLARE_ACCOUNT_ID,
     token: env.CLOUDFLARE_API_TOKEN,
@@ -16,4 +16,4 @@ function productionEditor(env) {
   return editor.enabled ? editor : null;
 }
 
-module.exports = {productionEditor};
+module.exports = { productionEditor };

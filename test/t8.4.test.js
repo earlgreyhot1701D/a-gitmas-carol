@@ -11,8 +11,14 @@ test('homepage retains its headline and CTA with the approved introductory copy'
   assert.match(html, /Three ghosts\.<br>One year of code\./);
   assert.match(html, /Summon the ghosts/);
   assert.match(html, /View sample report/);
-  assert.match(html, /Rediscover the projects you left behind, celebrate what you're building, and uncover the promises still hiding in your code\./);
-  assert.match(html, /<p id="form-help">Public individual accounts only\. See About for privacy and AI details\.<\/p>/);
+  assert.match(
+    html,
+    /Rediscover the projects you left behind, celebrate what you're building, and uncover the promises still hiding in your code\./
+  );
+  assert.match(
+    html,
+    /<p id="form-help">Public individual accounts only\. See About for privacy and AI details\.<\/p>/
+  );
   assert.doesNotMatch(html, /<p id="form-help">[^<]*AI selection is off/);
   assert.doesNotMatch(html, /Your year on GitHub, recounted by three Christmas spirits/);
   const about = html.match(/<!-- gitmas:about -->([\s\S]*?)<!-- \/gitmas:about -->/);
@@ -65,17 +71,29 @@ test('tooltips support pointer, focus, click, Escape, outside dismissal and view
     const button = {
       attributes: {},
       rect: { left: 292, right: 320, top: 560, bottom: 588, width: 28, height: 28 },
-      setAttribute(name, value) { this.attributes[name] = value; },
-      getBoundingClientRect() { return this.rect; },
-      focus() { document.activeElement = this; }
+      setAttribute(name, value) {
+        this.attributes[name] = value;
+      },
+      getBoundingClientRect() {
+        return this.rect;
+      },
+      focus() {
+        document.activeElement = this;
+      }
     };
     listeners(button);
     const tooltip = {
       hidden: true,
-      style: { setProperty(name, value) { this[name] = value; } },
-      getBoundingClientRect() { return { width: 180, height: 72 }; }
+      style: {
+        setProperty(name, value) {
+          this[name] = value;
+        }
+      },
+      getBoundingClientRect() {
+        return { width: 180, height: 72 };
+      }
     };
-    wrapper.querySelector = (selector) => selector === '.info-button' ? button : tooltip;
+    wrapper.querySelector = (selector) => (selector === '.info-button' ? button : tooltip);
     wrapper.contains = (target) => target === wrapper || target === button || target === tooltip;
     wrapper.matches = () => wrapper.hovered;
     wrapper.button = button;
@@ -87,14 +105,20 @@ test('tooltips support pointer, focus, click, Escape, outside dismissal and view
   const document = {
     activeElement: null,
     documentElement: { clientWidth: 305 },
-    querySelectorAll() { return [wrapper]; },
-    addEventListener(name, handler) { documentHandlers[name] = handler; }
+    querySelectorAll() {
+      return [wrapper];
+    },
+    addEventListener(name, handler) {
+      documentHandlers[name] = handler;
+    }
   };
   const windowHandlers = {};
   const window = {
     innerWidth: 320,
     innerHeight: 600,
-    addEventListener(name, handler) { windowHandlers[name] = handler; }
+    addEventListener(name, handler) {
+      windowHandlers[name] = handler;
+    }
   };
   vm.runInNewContext(source, { window });
   window.GitmasInfoTooltips.install(document, window);
@@ -145,7 +169,10 @@ test('Christmas Morning uses approved copy and retains safe action and empty-sta
   const js = await readFile(join(root, 'public', 'report.js'), 'utf8');
   const exportHtml = await readFile(join(root, 'public', 'export.html'), 'utf8');
   assert.match(html, /<h2 id="christmas-headline">Christmas Morning<\/h2>/);
-  assert.match(html, /The best part of a second chance is that you get to choose what happens next\./);
+  assert.match(
+    html,
+    /The best part of a second chance is that you get to choose what happens next\./
+  );
   assert.match(js, /link\.textContent = 'Revisit a project'/);
   assert.match(js, /const href = safeGitHubHref\(action\.href\)/);
   assert.match(js, /christmasMorning\.alternative \|\| ''/);
@@ -159,7 +186,10 @@ test('tooltip styles retain the approved palette and provide focus, contrast and
   assert.match(css, /border: 1px solid var\(--gold\)/);
   assert.match(css, /background: rgba\(20, 19, 17, 0\.98\)/);
   assert.match(css, /color: var\(--ivory\)/);
-  assert.match(css, /max-width: min\(20rem, calc\(var\(--tooltip-viewport-width, 100vw\) - 16px\)\)/);
+  assert.match(
+    css,
+    /max-width: min\(20rem, calc\(var\(--tooltip-viewport-width, 100vw\) - 16px\)\)/
+  );
   assert.match(css, /@media \(max-width: 760px\)/);
   assert.match(css, /@media \(max-width: 360px\)/);
 });

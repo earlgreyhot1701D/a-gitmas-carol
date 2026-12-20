@@ -19,36 +19,10 @@
   function countLabel(section, singular, plural) {
     if (section.total === null) return 'Count unavailable';
     if (section.status === 'partial' && section.total === 0) return 'None found so far';
-    if (section.status === 'partial') return `At least ${section.total} ${section.total === 1 ? singular : plural} found`;
+    if (section.status === 'partial') {
+      return `At least ${section.total} ${section.total === 1 ? singular : plural} found`;
+    }
     return `${section.total} ${section.total === 1 ? singular : plural}`;
-  }
-
-  function wrapText(text, maxWidth) {
-    const words = text.split(/\s+/);
-    const lines = [];
-    let line = '';
-    for (const word of words) {
-      const next = line ? `${line} ${word}` : word;
-      if (context.measureText(next).width <= maxWidth) {
-        line = next;
-      } else {
-        if (line) lines.push(line);
-        line = word;
-      }
-    }
-    if (line) lines.push(line);
-    return lines;
-  }
-
-  function drawText(text, x, y, maxWidth, font, color) {
-    context.font = font;
-    context.fillStyle = color;
-    const lines = wrapText(text, maxWidth);
-    for (const line of lines) {
-      context.fillText(line, x, y);
-      y += Number.parseInt(font, 10) * 1.25;
-    }
-    return y;
   }
 
   function fitText(text, maxWidth) {
@@ -95,7 +69,10 @@
     let model;
     if (selected === 'live') {
       model = window.parent.carolReport;
-      if (!model) { location.replace('/'); return; }
+      if (!model) {
+        location.replace('/');
+        return;
+      }
     } else {
       const response = await fetch(exportFixtureUrl(selected));
       if (!response.ok) throw new Error('The local export fixture could not be opened.');
@@ -121,7 +98,9 @@
     context.fillStyle = '#D9B774';
     context.fillText(
       sample
-        ? selected === 'sample' ? 'SAMPLE REPORT · 15 DECEMBER 2026 UTC' : `SYNTHETIC SAMPLE · ${model.year}`
+        ? selected === 'sample'
+          ? 'SAMPLE REPORT · 15 DECEMBER 2026 UTC'
+          : `SYNTHETIC SAMPLE · ${model.year}`
         : `${model.login} · ${model.year}`,
       width / 2,
       118
@@ -140,16 +119,33 @@
     context.stroke();
 
     const columns = [
-      {key:'past', title:'Ghost of Commits Past', art:'/art/past.webp', count:countLabel(model.ghosts.past, 'repository', 'repositories'), dialogue:model.story.ghosts.past},
-      {key:'present', title:'Ghost of Commits Present', art:'/art/present.webp', count:countLabel(model.ghosts.present, 'repository', 'repositories'), dialogue:model.story.ghosts.present},
-      {key:'future', title:'Ghost of Commits Yet to Come', art:'/art/future.webp', count:countLabel(model.ghosts.future, 'file', 'files'), dialogue:model.story.ghosts.future}
+      {
+        key: 'past',
+        title: 'Ghost of Commits Past',
+        art: '/art/past.webp',
+        count: countLabel(model.ghosts.past, 'repository', 'repositories'),
+        dialogue: model.story.ghosts.past
+      },
+      {
+        key: 'present',
+        title: 'Ghost of Commits Present',
+        art: '/art/present.webp',
+        count: countLabel(model.ghosts.present, 'repository', 'repositories'),
+        dialogue: model.story.ghosts.present
+      },
+      {
+        key: 'future',
+        title: 'Ghost of Commits Yet to Come',
+        art: '/art/future.webp',
+        count: countLabel(model.ghosts.future, 'file', 'files'),
+        dialogue: model.story.ghosts.future
+      }
     ];
 
-    const images = await Promise.all(columns.map(column => loadImage(column.art)));
+    const images = await Promise.all(columns.map((column) => loadImage(column.art)));
     const columnWidth = 496;
     const columnsLeft = 56;
     const imageTop = 206;
-    const imageSize = 176;
     context.strokeStyle = 'rgba(217, 183, 116, 0.38)';
     context.lineWidth = 1;
     for (const dividerX of [552, 1048]) {
@@ -164,7 +160,12 @@
       const section = model.ghosts[column.key];
       const x = columnsLeft + index * columnWidth;
       const center = x + columnWidth / 2;
-      const contained = containRect(images[index].naturalWidth, images[index].naturalHeight, 176, 176);
+      const contained = containRect(
+        images[index].naturalWidth,
+        images[index].naturalHeight,
+        176,
+        176
+      );
       context.drawImage(
         images[index],
         center - 88 + contained.x,
@@ -178,9 +179,14 @@
       context.fillText(column.title, center, 390);
 
       context.font = 'italic 550 28px "Cormorant Garamond", Georgia, serif';
-      const dialogue = model.repoStatus === 'partial' || model.repoStatus === 'unavailable'
-        ? (column.key === 'future' ? (model.searchStatus === 'partial' || model.searchStatus === 'unavailable' ? '' : column.dialogue) : '')
-        : column.dialogue;
+      const dialogue =
+        model.repoStatus === 'partial' || model.repoStatus === 'unavailable'
+          ? column.key === 'future'
+            ? model.searchStatus === 'partial' || model.searchStatus === 'unavailable'
+              ? ''
+              : column.dialogue
+            : ''
+          : column.dialogue;
       if (dialogue) context.fillText(dialogue, center, 428);
 
       context.font = '640 26px "Source Sans 3", system-ui, sans-serif';
@@ -203,8 +209,16 @@
         if (column.key === 'past') {
           context.fillText(`Last push ${utcHumanDate(row.pushedAt)}`, rowX, rowY, rowWidth);
         } else if (column.key === 'present') {
-          const days = Math.max(0, Math.floor((Date.parse(model.asOf) - Date.parse(row.pushedAt)) / 86400000));
-          context.fillText(days === 0 ? 'Today' : days === 1 ? '1 day ago' : `${days} days ago`, rowX, rowY, rowWidth);
+          const days = Math.max(
+            0,
+            Math.floor((Date.parse(model.asOf) - Date.parse(row.pushedAt)) / 86400000)
+          );
+          context.fillText(
+            days === 0 ? 'Today' : days === 1 ? '1 day ago' : `${days} days ago`,
+            rowX,
+            rowY,
+            rowWidth
+          );
         } else {
           context.font = '400 18px "IBM Plex Mono", Consolas, monospace';
           context.fillText(`${row.marker || 'TODO'} · ${row.path}`, rowX, rowY, rowWidth);
@@ -221,11 +235,19 @@
         context.fillStyle = '#D6C9B4';
         context.font = '420 20px "Source Sans 3", system-ui, sans-serif';
         const noun = column.key === 'future' ? 'files' : 'repositories';
-        context.fillText(`Showing ${rows.length} of ${section.total} ${noun}`, x + 32, rowY, columnWidth - 64);
+        context.fillText(
+          `Showing ${rows.length} of ${section.total} ${noun}`,
+          x + 32,
+          rowY,
+          columnWidth - 64
+        );
       }
     }
 
-    const between = model.betweenCount === null ? 'Count unavailable' : `${model.betweenCount} ${model.betweenCount === 1 ? 'repository' : 'repositories'}`;
+    const between =
+      model.betweenCount === null
+        ? 'Count unavailable'
+        : `${model.betweenCount} ${model.betweenCount === 1 ? 'repository' : 'repositories'}`;
     context.textAlign = 'left';
     context.fillStyle = '#D9B774';
     context.font = '420 20px "Source Sans 3", system-ui, sans-serif';
@@ -238,7 +260,9 @@
     context.font = '600 36px "Fraunces", Georgia, serif';
     const morning = model.story.christmasMorning;
     const quote = morning.excerpt || morning.headline;
-    if (context.measureText(quote).width > 1450) context.font = '600 30px "Fraunces", Georgia, serif';
+    if (context.measureText(quote).width > 1450) {
+      context.font = '600 30px "Fraunces", Georgia, serif';
+    }
     context.fillText(quote, width / 2, 816, 1450);
     context.font = 'italic 550 28px "Cormorant Garamond", Georgia, serif';
     context.fillStyle = '#F5EBD7';
@@ -260,29 +284,36 @@
 
   function toBlob() {
     return new Promise((resolve, reject) => {
-      canvas.toBlob(blob => {
+      canvas.toBlob((blob) => {
         if (blob) resolve(blob);
         else reject(new Error('The rendered card could not be encoded.'));
       }, 'image/png');
     });
   }
 
-  const ready = render().then(() => true).catch(() => {
-    context.fillStyle = '#090A0B';
-    context.fillRect(0, 0, width, height);
-    context.fillStyle = '#F5EBD7';
-    context.textAlign = 'center';
-    context.font = '540 72px "Cinzel", Georgia, serif';
-    context.fillText('A Gitmas Carol', width / 2, 120);
-    context.font = 'italic 24px Georgia, serif';
-    context.fillText('The local export could not be opened.', width / 2, 200);
-    return false;
-  });
+  const ready = render()
+    .then(() => true)
+    .catch(() => {
+      context.fillStyle = '#090A0B';
+      context.fillRect(0, 0, width, height);
+      context.fillStyle = '#F5EBD7';
+      context.textAlign = 'center';
+      context.font = '540 72px "Cinzel", Georgia, serif';
+      context.fillText('A Gitmas Carol', width / 2, 120);
+      context.font = 'italic 24px Georgia, serif';
+      context.fillText('The local export could not be opened.', width / 2, 200);
+      return false;
+    });
 
-  ready.then(success => { downloadButton.disabled = !success; });
+  ready.then((success) => {
+    downloadButton.disabled = !success;
+  });
   downloadButton.addEventListener('click', () => {
-    try { download(); }
-    catch { downloadButton.disabled = true; }
+    try {
+      download();
+    } catch {
+      downloadButton.disabled = true;
+    }
   });
   globalThis.GitmasExport = Object.freeze({ ready, toBlob, download, width, height });
 })();

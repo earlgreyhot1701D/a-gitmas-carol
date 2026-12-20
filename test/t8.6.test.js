@@ -7,7 +7,7 @@ const { test } = require('node:test');
 const vm = require('node:vm');
 
 const root = join(__dirname, '..');
-const read = path => readFile(join(root, path), 'utf8');
+const read = (path) => readFile(join(root, path), 'utf8');
 
 function markerContent(html) {
   const startMarker = '<!-- gitmas:about -->';
@@ -16,7 +16,10 @@ function markerContent(html) {
   const end = html.indexOf(endMarker, start + startMarker.length);
   assert.notEqual(start, -1);
   assert.notEqual(end, -1);
-  return html.slice(start + startMarker.length, end).replace(/\r\n/g, '\n').trim();
+  return html
+    .slice(start + startMarker.length, end)
+    .replace(/\r\n/g, '\n')
+    .trim();
 }
 
 test('homepage and report expose compact navigation and a clean Home target', async () => {
@@ -55,15 +58,20 @@ test('both report Share actions open one dialog with the approved content', asyn
   assert.match(sharing, /Three ghosts inspected my GitHub repositories\./);
   assert.match(sharing, /Apparently, I have unfinished business\. 🎄👻/);
   assert.match(sharing, /https:\/\/gitmas\.lol/);
-  assert.match(sharing, /A little Christmas preview of what your GitHub\\nghosts might have to say\. 🎄👻/);
+  assert.match(
+    sharing,
+    /A little Christmas preview of what your GitHub\\nghosts might have to say\. 🎄👻/
+  );
   assert.match(html, /Sample report · fictional data/);
-  assert.match(sharing, /This sample card contains fictional repository details, not your GitHub activity\./);
+  assert.match(
+    sharing,
+    /This sample card contains fictional repository details, not your GitHub activity\./
+  );
 });
 
 test('sharing preview reuses the fixed export renderer without drawing UI controls', async () => {
   const html = await read('public/export.html');
   const renderer = await read('public/export.js');
-  const report = await read('public/report.html');
   const sharing = await read('public/sharing.js');
   assert.match(html, /width="1600" height="900"/);
   assert.match(renderer, /GitmasExport/);
@@ -94,24 +102,40 @@ test('dialog fallback supports Escape, focus containment and focus restoration',
   const trigger = {
     isConnected: true,
     dataset: { dialogOpen: 'about-dialog' },
-    focus() { activeElement = this; }
+    focus() {
+      activeElement = this;
+    }
   };
   const first = {
     hidden: false,
-    focus() { activeElement = this; },
-    closest() { return null; }
+    focus() {
+      activeElement = this;
+    },
+    closest() {
+      return null;
+    }
   };
   const last = {
     hidden: false,
-    focus() { activeElement = this; },
-    closest() { return null; }
+    focus() {
+      activeElement = this;
+    },
+    closest() {
+      return null;
+    }
   };
   const dialog = {
     open: false,
     classList: { add() {}, remove() {} },
-    addEventListener(name, handler) { dialogHandlers[name] = handler; },
-    querySelector(selector) { return selector === '[data-dialog-initial-focus]' ? first : null; },
-    querySelectorAll() { return [first, last]; },
+    addEventListener(name, handler) {
+      dialogHandlers[name] = handler;
+    },
+    querySelector(selector) {
+      return selector === '[data-dialog-initial-focus]' ? first : null;
+    },
+    querySelectorAll() {
+      return [first, last];
+    },
     setAttribute(name, value) {
       attributes[name] = value;
       if (name === 'open') this.open = true;
@@ -120,43 +144,74 @@ test('dialog fallback supports Escape, focus containment and focus restoration',
       delete attributes[name];
       if (name === 'open') this.open = false;
     },
-    focus() { activeElement = this; },
+    focus() {
+      activeElement = this;
+    },
     close() {
       this.open = false;
       if (dialogHandlers.close) dialogHandlers.close();
     }
   };
-  const closeButton = { closest() { return dialog; } };
+  const closeButton = {
+    closest() {
+      return dialog;
+    }
+  };
   const document = {
-    get activeElement() { return activeElement; },
-    getElementById(id) { return id === 'about-dialog' ? dialog : null; },
+    get activeElement() {
+      return activeElement;
+    },
+    getElementById(id) {
+      return id === 'about-dialog' ? dialog : null;
+    },
     querySelectorAll(selector) {
       if (selector === 'dialog') return [dialog];
       return selector === 'dialog[open]' && dialog.open ? [dialog] : [];
     },
-    addEventListener(name, handler) { documentHandlers[name] = handler; }
+    addEventListener(name, handler) {
+      documentHandlers[name] = handler;
+    }
   };
   vm.runInNewContext(source, { document });
 
   documentHandlers.click({
-    target: { closest(selector) { return selector === '[data-dialog-open]' ? trigger : null; } }
+    target: {
+      closest(selector) {
+        return selector === '[data-dialog-open]' ? trigger : null;
+      }
+    }
   });
   assert.equal(dialog.open, true);
   assert.equal(attributes['aria-modal'], 'true');
   assert.equal(document.activeElement, first);
 
   let prevented = false;
-  documentHandlers.keydown({ key: 'Tab', shiftKey: true, preventDefault() { prevented = true; } });
+  documentHandlers.keydown({
+    key: 'Tab',
+    shiftKey: true,
+    preventDefault() {
+      prevented = true;
+    }
+  });
   assert.equal(prevented, true);
   assert.equal(document.activeElement, last);
 
-  documentHandlers.keydown({ key: 'Escape', preventDefault() { prevented = true; } });
+  documentHandlers.keydown({
+    key: 'Escape',
+    preventDefault() {
+      prevented = true;
+    }
+  });
   assert.equal(dialog.open, false);
   assert.equal(attributes['aria-modal'], undefined);
   assert.equal(document.activeElement, trigger);
 
   documentHandlers.click({
-    target: { closest(selector) { return selector === '[data-dialog-close]' ? closeButton : null; } }
+    target: {
+      closest(selector) {
+        return selector === '[data-dialog-close]' ? closeButton : null;
+      }
+    }
   });
   assert.equal(dialog.open, false);
 });
@@ -168,28 +223,47 @@ test('sharing uses live copy, sample copy, capability gates and honest action fe
     const handlers = {};
     const elements = new Map();
     for (const id of [
-      'share-dialog', 'share-preview', 'download-png', 'native-share',
-      'copy-caption', 'copy-link', 'share-sample-label', 'share-caption',
-      'share-privacy', 'share-status'
+      'share-dialog',
+      'share-preview',
+      'download-png',
+      'native-share',
+      'copy-caption',
+      'copy-link',
+      'share-sample-label',
+      'share-caption',
+      'share-privacy',
+      'share-status'
     ]) {
       elements.set(id, {
         hidden: id === 'native-share',
         disabled: false,
         textContent: '',
         attributes: {},
-        addEventListener(name, handler) { handlers[`${id}:${name}`] = handler; },
-        setAttribute(name, value) { this.attributes[name] = value; },
-        removeAttribute(name) { delete this.attributes[name]; }
+        addEventListener(name, handler) {
+          handlers[`${id}:${name}`] = handler;
+        },
+        setAttribute(name, value) {
+          this.attributes[name] = value;
+        },
+        removeAttribute(name) {
+          delete this.attributes[name];
+        }
       });
     }
     const preview = elements.get('share-preview');
     preview.contentWindow = {};
-    preview.addEventListener = (name, handler) => { handlers[`preview:${name}`] = handler; };
+    preview.addEventListener = (name, handler) => {
+      handlers[`preview:${name}`] = handler;
+    };
     const downloads = [];
     preview.contentWindow.GitmasExport = {
       ready: Promise.resolve(true),
-      async toBlob() { return { type: 'image/png' }; },
-      download(filename) { downloads.push(filename); }
+      async toBlob() {
+        return { type: 'image/png' };
+      },
+      download(filename) {
+        downloads.push(filename);
+      }
     };
     let copied = '';
     const shared = [];
@@ -201,24 +275,46 @@ test('sharing uses live copy, sample copy, capability gates and honest action fe
     }
     const navigator = {
       canShare,
-      async share(payload) { shared.push(payload); },
+      async share(payload) {
+        shared.push(payload);
+      },
       clipboard: {
-        async writeText(value) { copied = value; }
+        async writeText(value) {
+          copied = value;
+        }
       }
     };
     const documentHandlers = {};
     const document = {
       body: { dataset: { reportFixture: fixture } },
-      getElementById(id) { return elements.get(id); },
-      addEventListener(name, handler) { documentHandlers[name] = handler; }
+      getElementById(id) {
+        return elements.get(id);
+      },
+      addEventListener(name, handler) {
+        documentHandlers[name] = handler;
+      }
     };
     vm.runInNewContext(source, { document, navigator, File: MockFile, encodeURIComponent });
-    return { elements, handlers, documentHandlers, navigator, downloads, shared, get copied() { return copied; } };
+    return {
+      elements,
+      handlers,
+      documentHandlers,
+      navigator,
+      downloads,
+      shared,
+      get copied() {
+        return copied;
+      }
+    };
   }
 
   const live = makeSharingHarness('live', () => true);
   live.documentHandlers.click({
-    target: { closest(selector) { return selector === '[data-dialog-open="share-dialog"]' ? {} : null; } }
+    target: {
+      closest(selector) {
+        return selector === '[data-dialog-open="share-dialog"]' ? {} : null;
+      }
+    }
   });
   assert.equal(live.elements.get('share-preview').src, '/export.html?fixture=live&embed=1');
   await live.handlers['preview:load']();
@@ -239,7 +335,9 @@ test('sharing uses live copy, sample copy, capability gates and honest action fe
   await live.handlers['copy-link:click']();
   assert.equal(live.copied, 'https://gitmas.lol');
 
-  live.navigator.clipboard.writeText = async () => { throw new Error('mock failure'); };
+  live.navigator.clipboard.writeText = async () => {
+    throw new Error('mock failure');
+  };
   await live.handlers['copy-caption:click']();
   assert.match(live.elements.get('share-status').textContent, /Could not copy/);
   assert.equal(live.elements.get('share-status').attributes.role, 'alert');
@@ -257,7 +355,11 @@ test('sharing uses live copy, sample copy, capability gates and honest action fe
 
   const sample = makeSharingHarness('complete', () => false);
   sample.documentHandlers.click({
-    target: { closest(selector) { return selector === '[data-dialog-open="share-dialog"]' ? {} : null; } }
+    target: {
+      closest(selector) {
+        return selector === '[data-dialog-open="share-dialog"]' ? {} : null;
+      }
+    }
   });
   await sample.handlers['preview:load']();
   assert.equal(sample.elements.get('native-share').hidden, true);

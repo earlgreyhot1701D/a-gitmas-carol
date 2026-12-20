@@ -8,7 +8,7 @@ async function getRepositoryReport(login, { reportYear = 2026, fetchImpl, signal
   return {
     ...report,
     searchAllowlist: retrieval.repositories
-      .map(repository => repository.full_name)
+      .map((repository) => repository.full_name)
       .sort(compareText)
   };
 }

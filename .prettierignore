@@ -1,0 +1,12 @@
+node_modules/
+package-lock.json
+*.md
+public/*.html
+partials/
+public/fixtures/
+public/sample.json
+avanti.json
+public/fonts/
+public/art/
+public/icons/
+public/social/

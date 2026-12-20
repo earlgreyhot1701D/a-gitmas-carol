@@ -9,7 +9,9 @@
     try {
       const parsed = new URL(url);
       if (parsed.protocol !== 'https:' || parsed.hostname !== 'github.com') return null;
-      if (parsed.username || parsed.password || parsed.port || parsed.search || parsed.hash) return null;
+      if (parsed.username || parsed.password || parsed.port || parsed.search || parsed.hash) {
+        return null;
+      }
       return parsed.href;
     } catch {
       return null;
@@ -22,7 +24,7 @@
   }
 
   function countNoun(count, singular, plural) {
-    return `${count} ${count === 1 ? singular : (plural || `${singular}s`)}`;
+    return `${count} ${count === 1 ? singular : plural || `${singular}s`}`;
   }
 
   function countLabel(section, singular, plural) {
@@ -35,7 +37,9 @@
   function summaryCount(section, singular, plural) {
     if (section.total === null) return 'Unknown';
     if (section.status === 'partial' && section.total === 0) return 'None found so far';
-    if (section.status === 'partial') return `At least ${countNoun(section.total, singular, plural)}`;
+    if (section.status === 'partial') {
+      return `At least ${countNoun(section.total, singular, plural)}`;
+    }
     return countNoun(section.total, singular, plural);
   }
 
@@ -103,10 +107,15 @@
     let model;
     if (selected === 'live') {
       model = window.parent.carolReport;
-      if (!model) { location.replace('/'); return; }
+      if (!model) {
+        location.replace('/');
+        return;
+      }
       window.carolReport = model;
     } else {
-      const response = await fetch(selected === 'sample' ? '/sample.json' : `/fixtures/${selected}.json`);
+      const response = await fetch(
+        selected === 'sample' ? '/sample.json' : `/fixtures/${selected}.json`
+      );
       if (!response.ok) throw new Error('The local fixture could not be opened.');
       model = await response.json();
     }
@@ -127,26 +136,44 @@
     const lines = model.story.opening.split('\n');
     text('opening-first', lines[0]);
     text('opening-second', '');
-    text('username-year', selected === 'sample'
-      ? 'Sample report · 15 December 2026 UTC'
-      : `${model.login} · ${model.year}`);
+    text(
+      'username-year',
+      selected === 'sample'
+        ? 'Sample report · 15 December 2026 UTC'
+        : `${model.login} · ${model.year}`
+    );
     text('snapshot', model.asOf);
 
-    text('past-dialogue',
-      model.repoStatus === 'partial' || model.repoStatus === 'unavailable' ? '' : model.story.ghosts.past);
-    text('present-dialogue',
-      model.repoStatus === 'partial' || model.repoStatus === 'unavailable' ? '' : model.story.ghosts.present);
-    text('future-dialogue',
-      model.searchStatus === 'partial' || model.searchStatus === 'unavailable' ? '' : model.story.ghosts.future);
+    text(
+      'past-dialogue',
+      model.repoStatus === 'partial' || model.repoStatus === 'unavailable'
+        ? ''
+        : model.story.ghosts.past
+    );
+    text(
+      'present-dialogue',
+      model.repoStatus === 'partial' || model.repoStatus === 'unavailable'
+        ? ''
+        : model.story.ghosts.present
+    );
+    text(
+      'future-dialogue',
+      model.searchStatus === 'partial' || model.searchStatus === 'unavailable'
+        ? ''
+        : model.story.ghosts.future
+    );
     text('past-count', countLabel(model.ghosts.past, 'repository', 'repositories'));
     text('present-count', countLabel(model.ghosts.present, 'repository', 'repositories'));
     text('future-count', countLabel(model.ghosts.future, 'file', 'files'));
     text('summary-past', summaryCount(model.ghosts.past, 'repository', 'repositories'));
     text('summary-present', summaryCount(model.ghosts.present, 'repository', 'repositories'));
     text('summary-future', summaryCount(model.ghosts.future, 'file', 'files'));
-    text('between', model.betweenCount === null
-      ? 'Count unavailable'
-      : ` ${countNoun(model.betweenCount, 'repository', 'repositories')}`);
+    text(
+      'between',
+      model.betweenCount === null
+        ? 'Count unavailable'
+        : ` ${countNoun(model.betweenCount, 'repository', 'repositories')}`
+    );
 
     renderRows('past-list', model.ghosts.past, model.asOf, 'past');
     renderRows('present-list', model.ghosts.present, model.asOf, 'present');
@@ -197,10 +224,13 @@
     sharedNotice.textContent = unavailable
       ? 'The ledger is unavailable. The spirits could not recover these pages.'
       : 'A few pages are missing from the ledger. Here is what the spirits could recover.';
-    text('ledger-method-text',
+    text(
+      'ledger-method-text',
       model.warnings.length
-        ? model.warnings.join(' ') + ' Technical details are retained here. Marker totals are independent from repository totals.'
-        : 'Public repository activity is classified from the UTC snapshot. Marker files are a conservative search heuristic, not a complete task count.');
+        ? model.warnings.join(' ') +
+            ' Technical details are retained here. Marker totals are independent from repository totals.'
+        : 'Public repository activity is classified from the UTC snapshot. Marker files are a conservative search heuristic, not a complete task count.'
+    );
   }
 
   run().catch((error) => {

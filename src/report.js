@@ -40,7 +40,7 @@ function safeAllowlist(repositoryReport) {
   if (!Array.isArray(input)) {
     throw new TypeError('A separate eligible repository search allowlist is required.');
   }
-  return [...new Set(input.filter(value => typeof value === 'string'))].sort(compareText);
+  return [...new Set(input.filter((value) => typeof value === 'string'))].sort(compareText);
 }
 
 function safeFile(file, allowlist) {
@@ -59,7 +59,7 @@ function safeFile(file, allowlist) {
 }
 
 function safeFiles(files, allowlist) {
-  const allowed = new Set(allowlist.map(fullName => fullName.toLowerCase()));
+  const allowed = new Set(allowlist.map((fullName) => fullName.toLowerCase()));
   const byKey = new Map();
   for (const candidate of Array.isArray(files) ? files : []) {
     const file = safeFile(candidate, allowed);
@@ -70,14 +70,15 @@ function safeFiles(files, allowlist) {
       byKey.set(key, file);
     }
   }
-  return [...byKey.values()].sort((left, right) =>
-    compareText(left.fullName, right.fullName) || compareText(left.path, right.path)
+  return [...byKey.values()].sort(
+    (left, right) =>
+      compareText(left.fullName, right.fullName) || compareText(left.path, right.path)
   );
 }
 
 function safeRepositoryRows(rows, allowlist) {
   const allowed = new Set(allowlist);
-  return rows.filter(row => {
+  return rows.filter((row) => {
     if (
       !row ||
       typeof row.fullName !== 'string' ||
@@ -125,7 +126,7 @@ function section(total, rows, status, limit) {
 function excludedCounts(input, status) {
   if (status === 'unavailable') return null;
   return Object.fromEntries(
-    REASONS.map(reason => [
+    REASONS.map((reason) => [
       reason,
       input?.[reason] === undefined ? 0 : requireCount(input[reason], `excludedCounts.${reason}`)
     ])
@@ -145,7 +146,10 @@ function assembleReport({ login, repositoryReport, searchResult, displayLimit = 
   if (!Number.isInteger(displayLimit) || displayLimit < 0 || displayLimit > 10) {
     throw new RangeError('displayLimit must be an integer from 0 through 10.');
   }
-  if (typeof repositoryReport.asOf !== 'string' || Number.isNaN(Date.parse(repositoryReport.asOf))) {
+  if (
+    typeof repositoryReport.asOf !== 'string' ||
+    Number.isNaN(Date.parse(repositoryReport.asOf))
+  ) {
     throw new TypeError('A valid UTC snapshot is required.');
   }
   if (!Number.isInteger(repositoryReport.reportYear)) {
@@ -161,43 +165,62 @@ function assembleReport({ login, repositoryReport, searchResult, displayLimit = 
   else if (repoStatus === 'partial' && searchStatus === 'complete') searchStatus = 'partial';
 
   const searchAllowlist = safeAllowlist(repositoryReport);
-  if (repoStatus !== 'unavailable' && (!Array.isArray(repositoryReport.past) || !Array.isArray(repositoryReport.present))) {
-    throw new TypeError('Past and Present repository rows are required unless repository data is unavailable.');
+  if (
+    repoStatus !== 'unavailable' &&
+    (!Array.isArray(repositoryReport.past) || !Array.isArray(repositoryReport.present))
+  ) {
+    throw new TypeError(
+      'Past and Present repository rows are required unless repository data is unavailable.'
+    );
   }
   if (searchStatus !== 'unavailable' && !Array.isArray(searchResult.files)) {
     throw new TypeError('Marker files are required unless search data is unavailable.');
   }
   const knownRepoRows = {
-    past: safeRepositoryRows(Array.isArray(repositoryReport.past) ? repositoryReport.past : [], searchAllowlist),
-    present: safeRepositoryRows(Array.isArray(repositoryReport.present) ? repositoryReport.present : [], searchAllowlist)
+    past: safeRepositoryRows(
+      Array.isArray(repositoryReport.past) ? repositoryReport.past : [],
+      searchAllowlist
+    ),
+    present: safeRepositoryRows(
+      Array.isArray(repositoryReport.present) ? repositoryReport.present : [],
+      searchAllowlist
+    )
   };
 
   const repoSections = {};
   for (const [key, values] of Object.entries(knownRepoRows)) {
-    const total = repoStatus === 'unavailable' ? null : requireCount(values.length, 'repository count');
+    const total =
+      repoStatus === 'unavailable' ? null : requireCount(values.length, 'repository count');
     repoSections[key] = section(total, values, repoStatus, displayLimit);
   }
 
-  const futureFiles = searchStatus === 'unavailable' ? [] : safeFiles(searchResult.files, searchAllowlist);
-  const futureTotal = searchStatus === 'unavailable' ? null : requireCount(futureFiles.length, 'marker file count');
+  const futureFiles =
+    searchStatus === 'unavailable' ? [] : safeFiles(searchResult.files, searchAllowlist);
+  const futureTotal =
+    searchStatus === 'unavailable' ? null : requireCount(futureFiles.length, 'marker file count');
   const betweenCount =
-    repoStatus === 'unavailable' ? null : requireCount(repositoryReport.betweenCount, 'betweenCount');
+    repoStatus === 'unavailable'
+      ? null
+      : requireCount(repositoryReport.betweenCount, 'betweenCount');
   const examined =
     repoStatus === 'unavailable' ? null : requireCount(repositoryReport.examined, 'examined');
   const exclusions = excludedCounts(repositoryReport.excludedCounts, repoStatus);
   if (repoStatus !== 'unavailable') {
     const excludedTotal = Object.values(exclusions).reduce((total, count) => total + count, 0);
-    const reconciled = knownRepoRows.past.length + knownRepoRows.present.length + betweenCount + excludedTotal;
+    const reconciled =
+      knownRepoRows.past.length + knownRepoRows.present.length + betweenCount + excludedTotal;
     if (examined !== reconciled) {
       throw new Error('Report repository totals do not reconcile.');
     }
   }
-  const warnings = [...new Set([
-    ...(Array.isArray(repositoryReport.warnings) ? repositoryReport.warnings : []),
-    ...(Array.isArray(searchResult.warnings) ? searchResult.warnings : []),
-    ...(repoStatus === 'partial' ? ['Repository totals are lower bounds.'] : []),
-    ...(searchStatus === 'partial' ? ['Marker file totals are lower bounds.'] : [])
-  ])];
+  const warnings = [
+    ...new Set([
+      ...(Array.isArray(repositoryReport.warnings) ? repositoryReport.warnings : []),
+      ...(Array.isArray(searchResult.warnings) ? searchResult.warnings : []),
+      ...(repoStatus === 'partial' ? ['Repository totals are lower bounds.'] : []),
+      ...(searchStatus === 'partial' ? ['Marker file totals are lower bounds.'] : [])
+    ])
+  ];
 
   const model = {
     login,

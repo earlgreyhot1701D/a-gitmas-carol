@@ -17,7 +17,9 @@ dialog.site-dialog::backdrop {
   backdrop-filter: blur(3px);
 }
 
-dialog.site-dialog:focus { outline: none; }
+dialog.site-dialog:focus {
+  outline: none;
+}
 
 dialog.site-dialog.dialog-fallback-open {
   position: fixed;
@@ -27,7 +29,10 @@ dialog.site-dialog.dialog-fallback-open {
 
 .dialog-panel {
   padding: clamp(18px, 4vw, 32px);
-  font: 1rem/1.6 "Source Sans 3", system-ui, sans-serif;
+  font:
+    1rem/1.6 "Source Sans 3",
+    system-ui,
+    sans-serif;
 }
 
 .dialog-header {
@@ -43,7 +48,10 @@ dialog.site-dialog.dialog-fallback-open {
 .dialog-header h2 {
   margin: 0;
   color: var(--gold);
-  font: 530 clamp(23px, 4vw, 30px)/1.2 "Fraunces", Georgia, serif;
+  font:
+    530 clamp(23px, 4vw, 30px)/1.2 "Fraunces",
+    Georgia,
+    serif;
 }
 
 .dialog-close {
@@ -62,7 +70,9 @@ dialog.site-dialog.dialog-fallback-open {
   padding: 0;
 }
 
-.dialog-close:hover { background: rgba(217, 183, 116, 0.16); }
+.dialog-close:hover {
+  background: rgba(217, 183, 116, 0.16);
+}
 
 .about-trigger {
   width: auto;
@@ -72,7 +82,10 @@ dialog.site-dialog.dialog-fallback-open {
   background: rgba(9, 10, 11, 0.88);
   color: var(--gold);
   padding: 5px 10px;
-  font: 600 15px/1.2 "Source Sans 3", system-ui, sans-serif;
+  font:
+    600 15px/1.2 "Source Sans 3",
+    system-ui,
+    sans-serif;
 }
 
 .about-trigger:hover {
@@ -80,7 +93,9 @@ dialog.site-dialog.dialog-fallback-open {
   color: var(--ivory);
 }
 
-.about-trigger span { margin-left: 3px; }
+.about-trigger span {
+  margin-left: 3px;
+}
 
 .about-trigger:focus-visible,
 .dialog-close:focus-visible,
@@ -89,25 +104,54 @@ dialog.site-dialog.dialog-fallback-open {
   outline-offset: 3px;
 }
 
-.about-dialog .dialog-panel { padding-top: 24px; }
-.about-dialog .dialog-header { margin-bottom: 14px; }
-.about-dialog p { margin: 0 0 12px; }
+.about-dialog .dialog-panel {
+  padding-top: 24px;
+}
+.about-dialog .dialog-header {
+  margin-bottom: 14px;
+}
+.about-dialog p {
+  margin: 0 0 12px;
+}
 .about-dialog h3 {
   margin: 20px 0 6px;
   color: var(--gold);
-  font: 600 18px/1.3 "Fraunces", Georgia, serif;
+  font:
+    600 18px/1.3 "Fraunces",
+    Georgia,
+    serif;
 }
-.about-dialog ul { padding-inline-start: 1.25rem; margin: 0 0 16px; }
-.about-dialog li + li { margin-top: 3px; }
-.about-dialog a { color: var(--gold); text-underline-offset: .22em; }
-.about-dialog a:hover { color: var(--ivory); }
+.about-dialog ul {
+  padding-inline-start: 1.25rem;
+  margin: 0 0 16px;
+}
+.about-dialog li + li {
+  margin-top: 3px;
+}
+.about-dialog a {
+  color: var(--gold);
+  text-underline-offset: 0.22em;
+}
+.about-dialog a:hover {
+  color: var(--ivory);
+}
 .about-dialog :focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 4px;
 }
 
-.about-manners { font: italic 1.05rem/1.5 "Cormorant Garamond", Georgia, serif; }
-.about-author { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0 0; }
+.about-manners {
+  font:
+    italic 1.05rem/1.5 "Cormorant Garamond",
+    Georgia,
+    serif;
+}
+.about-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+}
 .about-portrait {
   box-sizing: border-box;
   display: block;
@@ -118,8 +162,16 @@ dialog.site-dialog.dialog-fallback-open {
   border-radius: 50%;
   object-fit: cover;
 }
-.about-author-details p { margin: .2rem 0; }
-.about-author-name { color: var(--gold); font: 600 1.1rem/1.3 "Fraunces", Georgia, serif; }
+.about-author-details p {
+  margin: 0.2rem 0;
+}
+.about-author-name {
+  color: var(--gold);
+  font:
+    600 1.1rem/1.3 "Fraunces",
+    Georgia,
+    serif;
+}
 
 .home-navigation {
   position: absolute;
@@ -129,7 +181,18 @@ dialog.site-dialog.dialog-fallback-open {
 }
 
 @media (max-width: 600px) {
-  dialog.site-dialog { width: calc(100vw - 24px); max-width: calc(100vw - 24px); max-height: 90vh; max-height: 90dvh; }
-  .about-portrait { width: 64px; height: 64px; }
-  .home-navigation { top: 10px; right: 12px; }
+  dialog.site-dialog {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: 90vh;
+    max-height: 90dvh;
+  }
+  .about-portrait {
+    width: 64px;
+    height: 64px;
+  }
+  .home-navigation {
+    top: 10px;
+    right: 12px;
+  }
 }

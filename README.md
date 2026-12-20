@@ -43,8 +43,13 @@ The optional Cloudflare Workers AI selector is disabled. If cleared for release,
 ## Build and review
 
 ```sh
+npm install
+npm run lint
+npm run format:check
 node --test
 ```
+
+The installation is only for development tooling; the local sample runs with Node.js built-ins and does not require `node_modules/`.
 
 The offline suite covers repository classification, search, storytelling, report rendering, export, API behavior and the generated homepage. The sharing build rewrites files in `public/`. Run it in a disposable build directory following [deployment guidance](DEPLOYMENT.md).
 

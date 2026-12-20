@@ -51,27 +51,47 @@ test('behavior: submitted usernames stay out of report URLs and valid submit pos
   const location = { href: '' };
   const input = { value: '@octocat', focus() {} };
   const error = { textContent: '' };
-  const form = { querySelector(){return {}}, addEventListener(name, handler) { if (name === 'submit') submitHandler = handler; } };
-  const sampleButton = { addEventListener(name, handler) { if (name === 'click') sampleHandler = handler; } };
-  const document = {
-    getElementById(id) {
-      return { 'username-form': form, username: input, 'form-error': error, 'sample-action': sampleButton }[id];
+  const form = {
+    querySelector() {
+      return {};
+    },
+    addEventListener(name, handler) {
+      if (name === 'submit') submitHandler = handler;
     }
   };
-  const frame = {style:{},focus(){}};
-  document.createElement=()=>frame;
-  document.body={style:{},replaceChildren(){}};
-  const calls=[];
-  const ctx={ document, location, fetch:async(url,opts)=>{
-    calls.push([url,opts.method,opts.body]);
-    return {ok:true,json:async()=>({login:'Octocat',ghosts:{},story:{}})};
-  }};
+  const sampleButton = {
+    addEventListener(name, handler) {
+      if (name === 'click') sampleHandler = handler;
+    }
+  };
+  const document = {
+    getElementById(id) {
+      return {
+        'username-form': form,
+        username: input,
+        'form-error': error,
+        'sample-action': sampleButton
+      }[id];
+    }
+  };
+  const frame = { style: {}, focus() {} };
+  document.createElement = () => frame;
+  document.body = { style: {}, replaceChildren() {} };
+  const calls = [];
+  const ctx = {
+    document,
+    location,
+    fetch: async (url, opts) => {
+      calls.push([url, opts.method, opts.body]);
+      return { ok: true, json: async () => ({ login: 'Octocat', ghosts: {}, story: {} }) };
+    }
+  };
   vm.runInNewContext(js, ctx);
-  await Promise.all([1,2].map(()=>submitHandler({preventDefault(){}})));
-  assert.deepEqual(calls,[['/api/carol','POST',JSON.stringify({username:'octocat'})]]);
-  assert.equal(frame.src,'/report.html?fixture=live');
-  assert.equal(ctx.carolReport.login,'Octocat');
-  assert.equal(location.href,'');
+  await Promise.all([1, 2].map(() => submitHandler({ preventDefault() {} })));
+  assert.deepEqual(calls, [['/api/carol', 'POST', JSON.stringify({ username: 'octocat' })]]);
+  assert.equal(frame.src, '/report.html?fixture=live');
+  assert.equal(ctx.carolReport.login, 'Octocat');
+  assert.equal(location.href, '');
   assert.doesNotMatch(location.href, /octocat|username|login=/);
   sampleHandler();
   assert.equal(location.href, '/report.html?fixture=sample');
@@ -86,13 +106,26 @@ test('behavior: sample remains available after the live API is unavailable', asy
   const error = { textContent: '' };
   const submit = { disabled: false };
   const form = {
-    querySelector() { return submit; },
-    addEventListener(name, handler) { if (name === 'submit') submitHandler = handler; }
+    querySelector() {
+      return submit;
+    },
+    addEventListener(name, handler) {
+      if (name === 'submit') submitHandler = handler;
+    }
   };
-  const sampleButton = { addEventListener(name, handler) { if (name === 'click') sampleHandler = handler; } };
+  const sampleButton = {
+    addEventListener(name, handler) {
+      if (name === 'click') sampleHandler = handler;
+    }
+  };
   const document = {
     getElementById(id) {
-      return { 'username-form': form, username: input, 'form-error': error, 'sample-action': sampleButton }[id];
+      return {
+        'username-form': form,
+        username: input,
+        'form-error': error,
+        'sample-action': sampleButton
+      }[id];
     },
     body: { replaceChildren() {}, style: {} }
   };
@@ -115,36 +148,70 @@ test('behavior: sample export requests /sample.json and identifies the dated sam
   const js = await readFile(join(root, 'public', 'export.js'), 'utf8');
   let requestedUrl = '';
   const context = {
-    fillStyle: '', font: '', textAlign: '', lineWidth: 0,
-    fillRect() {}, fillText() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {},
-    drawImage() {}, measureText(text) { return { width: String(text).length * 10 }; },
-    createLinearGradient() { return { addColorStop() {} }; }
+    fillStyle: '',
+    font: '',
+    textAlign: '',
+    lineWidth: 0,
+    fillRect() {},
+    fillText() {},
+    beginPath() {},
+    moveTo() {},
+    lineTo() {},
+    stroke() {},
+    drawImage() {},
+    measureText(text) {
+      return { width: String(text).length * 10 };
+    },
+    createLinearGradient() {
+      return { addColorStop() {} };
+    }
   };
-  const canvas = { width:1600, height:900, getContext(){ return context; }, toDataURL(){ return 'data:image/png;base64,AA'; } };
-  const download = { addEventListener() {}, hidden:false, parentElement:{hidden:false} };
+  const canvas = {
+    width: 1600,
+    height: 900,
+    getContext() {
+      return context;
+    },
+    toDataURL() {
+      return 'data:image/png;base64,AA';
+    }
+  };
+  const download = { addEventListener() {}, hidden: false, parentElement: { hidden: false } };
   const document = {
     fonts: { load: async () => [] },
-    body: { classList:{toggle() {}} },
-    getElementById(id) { return id === 'export-canvas' ? canvas : download; },
-    createElement() { return { href:'', download:'', click() {} }; }
+    body: { classList: { toggle() {} } },
+    getElementById(id) {
+      return id === 'export-canvas' ? canvas : download;
+    },
+    createElement() {
+      return { href: '', download: '', click() {} };
+    }
   };
   class MockImage {
-    set src(value) { this.naturalWidth=640; this.naturalHeight=640; setImmediate(()=>this.onload()); }
+    set src(value) {
+      this.naturalWidth = 640;
+      this.naturalHeight = 640;
+      setImmediate(() => this.onload());
+    }
   }
   const contextObject = {
     document,
     URLSearchParams,
     Image: MockImage,
-    fetch: async url => {
+    fetch: async (url) => {
       requestedUrl = String(url);
-      return { ok:true, json: async () => JSON.parse(require('node:fs').readFileSync(join(root,'public','sample.json'),'utf8')) };
+      return {
+        ok: true,
+        json: async () =>
+          JSON.parse(require('node:fs').readFileSync(join(root, 'public', 'sample.json'), 'utf8'))
+      };
     },
-    location: { search:'?fixture=sample' },
+    location: { search: '?fixture=sample' },
     setTimeout,
     clearTimeout
   };
   vm.runInNewContext(js, contextObject);
-  await new Promise(resolve => setTimeout(resolve, 30));
+  await new Promise((resolve) => setTimeout(resolve, 30));
   assert.equal(requestedUrl, '/sample.json');
   assert.equal(contextObject.getExportFixtureUrl('sample'), '/sample.json');
   assert.equal(contextObject.getExportFixtureUrl('complete'), '/fixtures/complete.json');

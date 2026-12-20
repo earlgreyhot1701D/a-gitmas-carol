@@ -1,6 +1,6 @@
 # Engineering boundaries
 
-Supported Node LTS 22 or later after precheck. Native fetch, HTML, CSS, browser modules, Canvas and node:test. No framework or runtime packages by default. A serves generated data over loopback HTTP, never relies on file URL fetch. B calls a same origin server endpoint. Never share a writable output file across visitors.
+Node.js 24 or later is required for repository development tooling. The local sample and server use Node.js built-ins and remain dependency-free; development tools are installed separately. Native fetch, HTML, CSS, browser modules, Canvas and node:test. No framework or runtime packages by default. The import-safe local server serves `public/` over loopback HTTP, uses platform-native path boundaries, and prints the homepage URL when started directly. A serves generated data over loopback HTTP, never relies on file URL fetch. B calls a same origin server endpoint. Never share a writable output file across visitors.
 
 Module jobs: src/index.js orchestrates local runs. fetchRepos.js paginates public owner results. classify.js is pure. scanStubs.js requests searches. matches.js filters and deduplicates. report.js assembles the model. writeData.js writes local carol.json atomically outside tracked source. api/carol.js validates and handles hosted requests. public/index.html is the shell. public/carol.js renders. public/story.js selects copy. public/export.js draws the card. public/styles.css owns layout. Split further only for demonstrated needs.
 

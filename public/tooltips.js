@@ -75,9 +75,13 @@
     view.addEventListener('resize', () => {
       if (active) position(active);
     });
-    view.addEventListener('scroll', () => {
-      if (active) position(active);
-    }, true);
+    view.addEventListener(
+      'scroll',
+      () => {
+        if (active) position(active);
+      },
+      true
+    );
   }
 
   window.GitmasInfoTooltips = { install };

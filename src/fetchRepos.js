@@ -3,10 +3,7 @@ const MAX_PAGES = 5;
 const API_ROOT = 'https://api.github.com';
 
 function assertLogin(login) {
-  if (
-    typeof login !== 'string' ||
-    !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(login)
-  ) {
+  if (typeof login !== 'string' || !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(login)) {
     throw new TypeError('A valid individual GitHub login is required.');
   }
 }
@@ -59,9 +56,9 @@ function exclusionReason(repository, login) {
 
 function safeRequestError(error, signal) {
   if (signal?.aborted || error?.name === 'AbortError') {
-    return new Error('GitHub repository request was aborted.');
+    return new Error('GitHub repository request was aborted.', { cause: error });
   }
-  return new Error('Unable to retrieve public repositories from GitHub.');
+  return new Error('Unable to retrieve public repositories from GitHub.', { cause: error });
 }
 
 async function fetchRepos(login, { fetchImpl = globalThis.fetch, signal } = {}) {
@@ -96,11 +93,17 @@ async function fetchRepos(login, { fetchImpl = globalThis.fetch, signal } = {}) 
         signal
       });
     } catch (error) {
-      if (pagesFetched) { paginationStatus = 'partial'; break; }
+      if (pagesFetched) {
+        paginationStatus = 'partial';
+        break;
+      }
       throw safeRequestError(error, signal);
     }
 
-    if (!response?.ok && pagesFetched) { paginationStatus = 'partial'; break; }
+    if (!response?.ok && pagesFetched) {
+      paginationStatus = 'partial';
+      break;
+    }
     if (!response?.ok) {
       const status = Number.isInteger(response?.status) ? response.status : 0;
       throw new Error(`GitHub repository request failed (HTTP ${status}).`);
@@ -110,11 +113,17 @@ async function fetchRepos(login, { fetchImpl = globalThis.fetch, signal } = {}) 
     try {
       items = await response.json();
     } catch (error) {
-      if (pagesFetched) { paginationStatus = 'partial'; break; }
-      throw new Error('GitHub returned an unreadable repository response.');
+      if (pagesFetched) {
+        paginationStatus = 'partial';
+        break;
+      }
+      throw new Error('GitHub returned an unreadable repository response.', { cause: error });
     }
     if (!Array.isArray(items)) {
-      if (pagesFetched) { paginationStatus = 'partial'; break; }
+      if (pagesFetched) {
+        paginationStatus = 'partial';
+        break;
+      }
       throw new Error('GitHub returned an invalid repository response.');
     }
 

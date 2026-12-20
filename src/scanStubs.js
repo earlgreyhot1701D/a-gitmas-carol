@@ -2,10 +2,7 @@ const API_ROOT = 'https://api.github.com';
 const { filterMatches } = require('./matches');
 
 function assertLogin(login) {
-  if (
-    typeof login !== 'string' ||
-    !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(login)
-  ) {
+  if (typeof login !== 'string' || !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(login)) {
     throw new TypeError('A valid individual GitHub login is required.');
   }
 }
@@ -27,13 +24,15 @@ async function scanMarker(marker, login, allowlist, repositories, fetchImpl, sig
     });
   } catch (error) {
     if (signal?.aborted || error?.name === 'AbortError') {
-      throw new Error('GitHub marker search was aborted.');
+      throw new Error('GitHub marker search was aborted.', { cause: error });
     }
-    throw new Error('GitHub marker search could not complete.');
+    throw new Error('GitHub marker search could not complete.', { cause: error });
   }
 
   if (!response?.ok) {
-    throw new Error(`GitHub marker search failed (HTTP ${Number.isInteger(response?.status) ? response.status : 0}).`);
+    throw new Error(
+      `GitHub marker search failed (HTTP ${Number.isInteger(response?.status) ? response.status : 0}).`
+    );
   }
 
   let body;
@@ -58,7 +57,11 @@ async function scanMarker(marker, login, allowlist, repositories, fetchImpl, sig
   };
 }
 
-async function scanStubs(login, allowlist, { repositories, fetchImpl = globalThis.fetch, signal } = {}) {
+async function scanStubs(
+  login,
+  allowlist,
+  { repositories, fetchImpl = globalThis.fetch, signal } = {}
+) {
   assertLogin(login);
   if (typeof fetchImpl !== 'function') {
     throw new TypeError('A fetch implementation is required.');
@@ -72,7 +75,11 @@ async function scanStubs(login, allowlist, { repositories, fetchImpl = globalThi
 
   const allowed = allowlist instanceof Set ? [...allowlist] : allowlist;
   if (allowed.length === 0) {
-    return { files: [], searchStatus: 'complete', warnings: ['No eligible public repositories; marker search skipped.'] };
+    return {
+      files: [],
+      searchStatus: 'complete',
+      warnings: ['No eligible public repositories; marker search skipped.']
+    };
   }
 
   const results = [];
@@ -81,13 +88,16 @@ async function scanStubs(login, allowlist, { repositories, fetchImpl = globalThi
   let calls = 0;
 
   for (const marker of ['TODO', 'STUB']) {
-    if (signal?.aborted) { failures.push(marker); continue; }
+    if (signal?.aborted) {
+      failures.push(marker);
+      continue;
+    }
     calls += 1;
     try {
       const result = await scanMarker(marker, login, allowed, repositories, fetchImpl, signal);
       results.push(...result.items);
       incomplete ||= result.incomplete;
-    } catch (error) {
+    } catch {
       failures.push(marker);
     }
   }
@@ -113,7 +123,9 @@ async function scanStubs(login, allowlist, { repositories, fetchImpl = globalThi
   else searchStatus = 'complete';
 
   const warnings = [];
-  if (failures.length) warnings.push(`One or more marker searches unavailable: ${failures.join(', ')}.`);
+  if (failures.length) {
+    warnings.push(`One or more marker searches unavailable: ${failures.join(', ')}.`);
+  }
   if (incomplete) warnings.push('Marker search may omit results; report status is partial.');
 
   return { files, searchStatus, warnings, calls };

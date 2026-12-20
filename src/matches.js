@@ -1,13 +1,18 @@
-const IGNORED_SEGMENTS = new Set([
-  'docs',
-  'examples',
-  'vendor',
-  'node_modules',
-  'dist',
-  'build'
-]);
+const IGNORED_SEGMENTS = new Set(['docs', 'examples', 'vendor', 'node_modules', 'dist', 'build']);
 const SUPPORTED_EXTENSIONS = new Set([
-  'js', 'jsx', 'mjs', 'cjs', 'ts', 'tsx', 'java', 'go', 'rs', 'css', 'py', 'rb', 'sh'
+  'js',
+  'jsx',
+  'mjs',
+  'cjs',
+  'ts',
+  'tsx',
+  'java',
+  'go',
+  'rs',
+  'css',
+  'py',
+  'rb',
+  'sh'
 ]);
 
 function isSupportedPath(path) {
@@ -18,8 +23,8 @@ function isSupportedPath(path) {
 
 function isIgnoredPath(path) {
   if (typeof path !== 'string') return true;
-  const segments = path.toLowerCase().split(/[\/\\]/);
-  return segments.some(segment => IGNORED_SEGMENTS.has(segment));
+  const segments = path.toLowerCase().split(/[/\\]/);
+  return segments.some((segment) => IGNORED_SEGMENTS.has(segment));
 }
 
 function markerForLine(line, path) {
@@ -49,7 +54,7 @@ function markerForLine(line, path) {
   }
   if (!prefix) return null;
 
-  let remainder = trimmed.slice(prefix.length).replace(/^[\t ]*/, '');
+  const remainder = trimmed.slice(prefix.length).replace(/^[\t ]*/, '');
   const markerMatch = /^([Tt][Oo][Dd][Oo]|[Ss][Tt][Uu][Bb])(?=$|[\t :]|\/\*|\*\/)/.exec(remainder);
   if (!markerMatch) return null;
 
@@ -62,7 +67,7 @@ function markerForLine(line, path) {
   if (block && afterMarker && afterMarker.includes('*/')) {
     return marker;
   }
-  if (block) return afterMarker === '' ? marker : (/^[\t :]/.test(afterMarker) ? marker : null);
+  if (block) return afterMarker === '' ? marker : /^[\t :]/.test(afterMarker) ? marker : null;
   return marker;
 }
 
@@ -126,8 +131,8 @@ function buildVerifiedRepositoryIndex(repositories, canonicalLogin) {
 function filterMatches(items, allowlist, repositories, canonicalLogin) {
   const allowed = new Set(
     (allowlist instanceof Set ? [...allowlist] : allowlist)
-      .filter(fullName => typeof fullName === 'string')
-      .map(fullName => fullName.toLowerCase())
+      .filter((fullName) => typeof fullName === 'string')
+      .map((fullName) => fullName.toLowerCase())
   );
   const verifiedRepositories = buildVerifiedRepositoryIndex(repositories, canonicalLogin);
   const canonicalOwner = canonicalLogin.toLowerCase();
