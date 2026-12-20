@@ -8,13 +8,20 @@ function mockResponse() {
     statusCode: 200,
     headers: {},
     body: '',
-    setHeader(name, value) { this.headers[name.toLowerCase()] = value; },
-    end(body = '') { this.body = body; }
+    setHeader(name, value) {
+      this.headers[name.toLowerCase()] = value;
+    },
+    end(body = '') {
+      this.body = body;
+    }
   };
 }
 
 test('rejects methods, media type and malformed input with no-store responses', async () => {
-  const handler = createCarolHandler({ allowLive: false, fetchImpl: async () => ({ ok: true, status: 200, json: async () => [] }) });
+  const handler = createCarolHandler({
+    allowLive: false,
+    fetchImpl: async () => ({ ok: true, status: 200, json: async () => [] })
+  });
 
   const getResponse = mockResponse();
   await handler({ method: 'GET', headers: {}, url: '/api/carol' }, getResponse);
@@ -58,13 +65,19 @@ test('does not perform live work when allowLive is false', async () => {
 
 test('live adapter produces a bounded public report with mocked fetch', async () => {
   let calls = 0;
-  const fetchImpl = async url => {
+  const fetchImpl = async (url) => {
     calls += 1;
-    if (String(url).endsWith('/users/octocat')) return {ok:true,json:async()=>({login:'octocat',type:'User'})};
+    if (String(url).endsWith('/users/octocat')) {
+      return { ok: true, json: async () => ({ login: 'octocat', type: 'User' }) };
+    }
     if (String(url).includes('/users/octocat/repos')) {
       return { ok: true, status: 200, json: async () => [] };
     }
-    return { ok: true, status: 200, json: async () => ({ items: [], incomplete_results: false, total_count: 0 }) };
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ items: [], incomplete_results: false, total_count: 0 })
+    };
   };
   const handler = createCarolHandler({ allowLive: true, fetchImpl, reportYear: 2026 });
   const request = Readable.from([JSON.stringify({ username: 'octocat' })]);

@@ -17,4 +17,7 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
       - run: node --test

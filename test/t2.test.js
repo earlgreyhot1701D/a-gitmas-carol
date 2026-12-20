@@ -32,7 +32,7 @@ function jsonResponse(body, status = 200) {
 
 function makeFetch(pages) {
   const urls = [];
-  const fetchImpl = async url => {
+  const fetchImpl = async (url) => {
     urls.push(new URL(url));
     return jsonResponse(pages[urls.length - 1] ?? []);
   };
@@ -71,10 +71,11 @@ test('clamps a 2026 snapshot after December to the final UTC instant', () => {
 
 test('rejects a future edition year relative to the UTC snapshot', () => {
   assert.throws(
-    () => classifyRepos(
-      { repositories: [], examined: 0, asOf: '2026-12-15T00:00:00.000Z' },
-      { reportYear: 2027, login: 'owner' }
-    ),
+    () =>
+      classifyRepos(
+        { repositories: [], examined: 0, asOf: '2026-12-15T00:00:00.000Z' },
+        { reportYear: 2027, login: 'owner' }
+      ),
     /reportYear cannot be later/
   );
 });
@@ -93,7 +94,10 @@ test('excludes private, non-owned, forked and archived repos with fork precedenc
   const result = classifyRepos(fetched, { login: 'owner' });
   const excluded = Object.values(result.excludedCounts).reduce((sum, count) => sum + count, 0);
 
-  assert.deepEqual(fetched.repositories.map(item => item.id), [1]);
+  assert.deepEqual(
+    fetched.repositories.map((item) => item.id),
+    [1]
+  );
   assert.equal(result.examined, 6);
   assert.equal(result.excludedCounts.fork, 2);
   assert.equal(result.excludedCounts.archived, 1);
@@ -111,9 +115,12 @@ test('fetches 101 repositories using two pages of at most 100', async () => {
   assert.equal(fetched.repositories.length, 101);
   assert.equal(fetched.pagesFetched, 2);
   assert.equal(fetched.paginationStatus, 'complete');
-  assert.deepEqual(fetchImpl.urls.map(url => url.searchParams.get('page')), ['1', '2']);
-  assert.ok(fetchImpl.urls.every(url => url.searchParams.get('per_page') === '100'));
-  assert.ok(fetchImpl.urls.every(url => url.origin === 'https://api.github.com'));
+  assert.deepEqual(
+    fetchImpl.urls.map((url) => url.searchParams.get('page')),
+    ['1', '2']
+  );
+  assert.ok(fetchImpl.urls.every((url) => url.searchParams.get('per_page') === '100'));
+  assert.ok(fetchImpl.urls.every((url) => url.origin === 'https://api.github.com'));
 });
 
 test('stops at five pages and marks a full final page partial', async () => {
@@ -158,9 +165,15 @@ test('classifies exact complete UTC-day thresholds of 30, 31, 60 and 61 days', (
     { reportYear: 2026, login: 'owner' }
   );
 
-  assert.deepEqual(result.present.map(item => item.fullName), ['owner/repo-1']);
+  assert.deepEqual(
+    result.present.map((item) => item.fullName),
+    ['owner/repo-1']
+  );
   assert.equal(result.betweenCount, 2);
-  assert.deepEqual(result.past.map(item => item.fullName), ['owner/repo-4']);
+  assert.deepEqual(
+    result.past.map((item) => item.fullName),
+    ['owner/repo-4']
+  );
 });
 
 test('sorts Past and Present newest first and breaks timestamp ties by fullName', () => {
@@ -178,8 +191,14 @@ test('sorts Past and Present newest first and breaks timestamp ties by fullName'
     { login: 'owner' }
   );
 
-  assert.deepEqual(result.present.map(item => item.fullName), ['owner/alpha', 'owner/zulu']);
-  assert.deepEqual(result.past.map(item => item.fullName), ['owner/past-new', 'owner/past-old']);
+  assert.deepEqual(
+    result.present.map((item) => item.fullName),
+    ['owner/alpha', 'owner/zulu']
+  );
+  assert.deepEqual(
+    result.past.map((item) => item.fullName),
+    ['owner/past-new', 'owner/past-old']
+  );
 });
 
 test('does not expose upstream error text or send credentials', async () => {
@@ -204,6 +223,23 @@ test('does not expose upstream error text or send credentials', async () => {
   assert.equal(requestOptions.method, undefined);
   assert.equal(requestOptions.headers.Authorization, undefined);
   await assert.rejects(fetchRepos('../private'), /valid individual GitHub login/);
+});
+
+test('preserves retrieval error causes without exposing them in public messages', async () => {
+  const cause = new Error('upstream diagnostic');
+  await assert.rejects(
+    fetchRepos('owner', {
+      fetchImpl: async () => {
+        throw cause;
+      }
+    }),
+    (error) => {
+      assert.equal(error.message, 'Unable to retrieve public repositories from GitHub.');
+      assert.equal(error.cause, cause);
+      assert.doesNotMatch(error.message, /upstream diagnostic/);
+      return true;
+    }
+  );
 });
 
 test('provides a single retrieval-and-classification entry point', async () => {

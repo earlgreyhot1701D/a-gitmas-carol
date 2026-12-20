@@ -17,13 +17,20 @@ function searchItem(fullName, path, fragment, options = {}) {
       fork: options.fork ?? false,
       archived: options.archived ?? false
     },
-    text_matches: [{
-      object_url: `https://api.github.com/repos/${fullName}/contents/${path}?ref=main`,
-      object_type: 'FileContent',
-      property: 'content',
-      fragment,
-      matches: [{ text: marker, indices: [fragment.indexOf(marker), fragment.indexOf(marker) + marker.length] }]
-    }]
+    text_matches: [
+      {
+        object_url: `https://api.github.com/repos/${fullName}/contents/${path}?ref=main`,
+        object_type: 'FileContent',
+        property: 'content',
+        fragment,
+        matches: [
+          {
+            text: marker,
+            indices: [fragment.indexOf(marker), fragment.indexOf(marker) + marker.length]
+          }
+        ]
+      }
+    ]
   };
 }
 
@@ -114,13 +121,40 @@ test('requires public, owner, fork, path and allowlist gates before reading frag
   const allowed = ['owner/public'];
   const listed = [listedRepository('owner/public', 77)];
   const invalidItems = [
-    { item: guardFragments(searchItem('owner/public', 'src/private.ts', '// TODO', { private: true })), partial: true },
-    { item: guardFragments(searchItem('owner/public', 'src/fork.ts', '// TODO', { fork: true })), partial: true },
-    { item: guardFragments(searchItem('owner/public', 'src/owner.ts', '// TODO', { ownerLogin: 'other' })), partial: true },
-    { item: guardFragments(searchItem('owner/public', 'src/id.ts', '// TODO', { id: 78 })), partial: true },
-    { item: guardFragments(searchItem('owner/public', 'src/archive.ts', '// TODO', { archived: true })), partial: true },
-    { item: guardFragments(searchItem('owner/public', 'docs/readme.ts', '// TODO')), partial: false },
-    { item: guardFragments(searchItem('owner/public', 'src/readme.md', '// TODO')), partial: false },
+    {
+      item: guardFragments(
+        searchItem('owner/public', 'src/private.ts', '// TODO', { private: true })
+      ),
+      partial: true
+    },
+    {
+      item: guardFragments(searchItem('owner/public', 'src/fork.ts', '// TODO', { fork: true })),
+      partial: true
+    },
+    {
+      item: guardFragments(
+        searchItem('owner/public', 'src/owner.ts', '// TODO', { ownerLogin: 'other' })
+      ),
+      partial: true
+    },
+    {
+      item: guardFragments(searchItem('owner/public', 'src/id.ts', '// TODO', { id: 78 })),
+      partial: true
+    },
+    {
+      item: guardFragments(
+        searchItem('owner/public', 'src/archive.ts', '// TODO', { archived: true })
+      ),
+      partial: true
+    },
+    {
+      item: guardFragments(searchItem('owner/public', 'docs/readme.ts', '// TODO')),
+      partial: false
+    },
+    {
+      item: guardFragments(searchItem('owner/public', 'src/readme.md', '// TODO')),
+      partial: false
+    },
     { item: guardFragments(searchItem('owner/unlisted', 'src/x.ts', '// TODO')), partial: false }
   ];
   const missingVisibility = searchItem('owner/public', 'src/visibility.ts', '// TODO');
@@ -212,7 +246,7 @@ test('ignores docs, examples, vendor, node_modules, dist and build paths', () =>
     'dist/x.ts',
     'build/x.ts'
   ];
-  const items = paths.map(path => searchItem('owner/repo', path, '// TODO'));
+  const items = paths.map((path) => searchItem('owner/repo', path, '// TODO'));
   const result = filterMatches(items, ['owner/repo'], [listedRepository()], 'owner');
 
   assert.equal(result.files.length, 0);
@@ -281,10 +315,9 @@ test('marks incomplete search results partial for omitted or missing fragments',
   const fetchImpl = async () => {
     calls += 1;
     if (calls === 1) {
-      return searchResponse(
-        [searchItem('owner/repo', 'src/x.ts', '// TODO')],
-        { incomplete_results: true }
-      );
+      return searchResponse([searchItem('owner/repo', 'src/x.ts', '// TODO')], {
+        incomplete_results: true
+      });
     }
     return searchResponse([]);
   };

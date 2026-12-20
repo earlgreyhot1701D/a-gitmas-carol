@@ -15,7 +15,7 @@
   }
 
   let pending = false;
-  form.addEventListener('submit', async event => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (pending) return;
     const login = normalize(input.value);
@@ -30,20 +30,26 @@
     error.textContent = 'The spirits are opening the ledger…';
     try {
       const response = await fetch('/api/carol', {
-        method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({username:login}), cache:'no-store'
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: login }),
+        cache: 'no-store'
       });
       const model = await response.json();
       if (!response.ok) {
         const seconds = Number(response.headers.get('Retry-After'));
-        error.textContent = (model.error || 'Please try again.') +
+        error.textContent =
+          (model.error || 'Please try again.') +
           (seconds > 0 ? ' Try again in ' + seconds + ' seconds.' : '');
         return;
       }
-      if (model.login?.toLowerCase() !== login.toLowerCase() || !model.ghosts || !model.story) throw Error();
+      if (model.login?.toLowerCase() !== login.toLowerCase() || !model.ghosts || !model.story) {
+        throw Error();
+      }
       const frame = document.createElement('iframe');
       frame.title = 'Your Gitmas report';
-      frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:#090a0b;z-index:10';
+      frame.style.cssText =
+        'position:fixed;inset:0;width:100%;height:100%;border:0;background:#090a0b;z-index:10';
       globalThis.carolReport = model;
       frame.src = '/report.html?fixture=live';
       document.body.replaceChildren(frame);

@@ -52,6 +52,8 @@ Run regression checks. Verify 320, 390 and 1440 px, zoom, keyboard, reduced moti
 
 For local release QA, verify `.gitignore` and `.vercelignore` exclude `.env*`, `*.pem`, `*.key`, `.vercel/`, `assets/art/`, `press/`, `references/`, `test-results/`, `playwright-report/`, `test/screenshots/`, `node_modules/` and `carol.json`. Check tracked paths for credential-like filenames without opening credential files. Exercise sample navigation after a mocked `/api/carol` failure. Build metadata in an isolated temporary directory; do not deploy.
 
+For the approved quality pass, verify the pinned development tools with `npm run lint`, `npm run format:check` and `node --test`; keep all tools in `devDependencies`. Test the import-safe local server, homepage route, TTF/ICO/Web Manifest MIME types and directory traversal rejection. With `node_modules/` absent, verify `/`, `/report.html?fixture=sample` and `/export.html?fixture=sample` return HTTP 200.
+
 Release catchup checklist — each item remains open until verified for production:
 - Hosted API response header verification.
 - Manifest correction verification, including the credentialed link and resolved manifest.

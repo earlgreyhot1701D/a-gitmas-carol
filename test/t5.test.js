@@ -2,14 +2,15 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { readFile, access } = require('node:fs/promises');
 const { join } = require('node:path');
-const { spawn } = require('node:child_process');
-const { buildStory, openingFor } = require('../src/story');
+const { openingFor } = require('../src/story');
 
 const root = join(__dirname, '..');
 
 test('uses the approved two-sentence UTC opening in every fixture', async () => {
   for (const name of ['complete', 'empty', 'partial', 'unavailable']) {
-    const model = JSON.parse(await readFile(join(root, 'public', 'fixtures', `${name}.json`), 'utf8'));
+    const model = JSON.parse(
+      await readFile(join(root, 'public', 'fixtures', `${name}.json`), 'utf8')
+    );
     assert.equal(
       model.story.opening,
       'On the fifteenth of December, three spirits came calling.\nBeing an account of the repositories of ' +
@@ -70,7 +71,9 @@ test('renderer rejects unsafe links and uses textContent-safe DOM writes', async
 
 test('fixtures cover complete, empty, partial and unavailable report states', async () => {
   for (const name of ['complete', 'empty', 'partial', 'unavailable']) {
-    const model = JSON.parse(await readFile(join(root, 'public', 'fixtures', `${name}.json`), 'utf8'));
+    const model = JSON.parse(
+      await readFile(join(root, 'public', 'fixtures', `${name}.json`), 'utf8')
+    );
     assert.equal(model.asOf, '2026-12-15T12:34:56.000Z');
     assert.ok(model.ghosts.past);
     assert.ok(model.ghosts.present);
@@ -115,11 +118,16 @@ test('Christmas Edition fonts are bundled locally with their licenses', async ()
 test('partial reporting uses one shared notice and no repeated incomplete dialogue', async () => {
   const html = await readFile(join(root, 'public', 'report.html'), 'utf8');
   const js = await readFile(join(root, 'public', 'report.js'), 'utf8');
-  assert.match(html, /A few pages are missing from the ledger\. Here is what the spirits could recover\./);
+  assert.match(
+    html,
+    /A few pages are missing from the ledger\. Here is what the spirits could recover\./
+  );
   assert.match(js, /None found so far/);
   assert.match(js, /model\.repoStatus === 'partial' \|\| model\.repoStatus === 'unavailable'/);
   assert.match(js, /model\.searchStatus === 'partial' \|\| model\.searchStatus === 'unavailable'/);
-  const partial = JSON.parse(await readFile(join(root, 'public', 'fixtures', 'partial.json'), 'utf8'));
+  const partial = JSON.parse(
+    await readFile(join(root, 'public', 'fixtures', 'partial.json'), 'utf8')
+  );
   assert.equal(partial.ghosts.present.total, 0);
   assert.equal(partial.ghosts.present.status, 'partial');
 });

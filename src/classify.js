@@ -14,9 +14,7 @@ const EXCLUSION_REASONS = [
 ];
 
 function emptyExcludedCounts(initial = {}) {
-  return Object.fromEntries(
-    EXCLUSION_REASONS.map(reason => [reason, initial[reason] || 0])
-  );
+  return Object.fromEntries(EXCLUSION_REASONS.map((reason) => [reason, initial[reason] || 0]));
 }
 
 function parseInstant(value) {
@@ -191,10 +189,7 @@ function classifyRepos(retrieval, { reportYear = 2026, login } = {}) {
   past.sort(compareNewestFirst);
   present.sort(compareNewestFirst);
 
-  const excluded = EXCLUSION_REASONS.reduce(
-    (total, reason) => total + excludedCounts[reason],
-    0
-  );
+  const excluded = EXCLUSION_REASONS.reduce((total, reason) => total + excludedCounts[reason], 0);
   const existingExcluded = EXCLUSION_REASONS.reduce(
     (total, reason) => total + (input.excludedCounts?.[reason] || 0),
     0

@@ -3,11 +3,13 @@
 
   const returnTargets = new WeakMap();
   const fallbackDialogs = new WeakSet();
-  const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
+  const focusableSelector =
+    'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
 
   function focusable(dialog) {
-    return Array.from(dialog.querySelectorAll(focusableSelector))
-      .filter(element => !element.hidden && !element.closest('[hidden]'));
+    return Array.from(dialog.querySelectorAll(focusableSelector)).filter(
+      (element) => !element.hidden && !element.closest('[hidden]')
+    );
   }
 
   function restoreFocus(dialog) {
@@ -45,7 +47,7 @@
     }
   }
 
-  document.querySelectorAll('dialog').forEach(dialog => {
+  document.querySelectorAll('dialog').forEach((dialog) => {
     dialog.addEventListener('close', () => {
       dialog.removeAttribute('aria-modal');
       dialog.classList.remove('dialog-fallback-open');
@@ -54,7 +56,7 @@
     });
   });
 
-  document.addEventListener('click', event => {
+  document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-dialog-open]');
     if (trigger) {
       open(document.getElementById(trigger.dataset.dialogOpen), trigger);
@@ -64,7 +66,7 @@
     if (closeButton) close(closeButton.closest('dialog'));
   });
 
-  document.addEventListener('keydown', event => {
+  document.addEventListener('keydown', (event) => {
     const dialog = Array.from(document.querySelectorAll('dialog[open]')).pop();
     if (!dialog) return;
     if (event.key === 'Escape' && fallbackDialogs.has(dialog)) {
@@ -81,10 +83,16 @@
     }
     const first = elements[0];
     const last = elements[elements.length - 1];
-    if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+    if (
+      event.shiftKey &&
+      (document.activeElement === first || !dialog.contains(document.activeElement))
+    ) {
       event.preventDefault();
       last.focus();
-    } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+    } else if (
+      !event.shiftKey &&
+      (document.activeElement === last || !dialog.contains(document.activeElement))
+    ) {
       event.preventDefault();
       first.focus();
     }

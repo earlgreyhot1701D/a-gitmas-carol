@@ -1,18 +1,53 @@
 const { compose } = require('./morning');
 const INCOMPLETE_LINE = 'A page is missing from the ledger.';
 const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December'
 ];
 
 const NUMBER_WORDS = [
-  'zeroth', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth',
-  'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth',
-  'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth',
-  'eighteenth', 'nineteenth', 'twentieth', 'twenty-first',
-  'twenty-second', 'twenty-third', 'twenty-fourth', 'twenty-fifth',
-  'twenty-sixth', 'twenty-seventh', 'twenty-eighth', 'twenty-ninth',
-  'thirtieth', 'thirty-first'
+  'zeroth',
+  'first',
+  'second',
+  'third',
+  'fourth',
+  'fifth',
+  'sixth',
+  'seventh',
+  'eighth',
+  'ninth',
+  'tenth',
+  'eleventh',
+  'twelfth',
+  'thirteenth',
+  'fourteenth',
+  'fifteenth',
+  'sixteenth',
+  'seventeenth',
+  'eighteenth',
+  'nineteenth',
+  'twentieth',
+  'twenty-first',
+  'twenty-second',
+  'twenty-third',
+  'twenty-fourth',
+  'twenty-fifth',
+  'twenty-sixth',
+  'twenty-seventh',
+  'twenty-eighth',
+  'twenty-ninth',
+  'thirtieth',
+  'thirty-first'
 ];
 
 function openingFor(report) {
@@ -31,12 +66,12 @@ const DIALOGUE = {
   present: {
     zero: 'All is quiet in the workshop.',
     one: 'One lantern is lit.',
-    many: count => `${count} repositories. One very busy lantern.`
+    many: (count) => `${count} repositories. One very busy lantern.`
   },
   future: {
     zero: 'No marks found in the search.',
     one: 'One file awaits.',
-    many: count => `${count} files bear the mark.`
+    many: (count) => `${count} files bear the mark.`
   }
 };
 

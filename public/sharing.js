@@ -2,9 +2,10 @@
   'use strict';
 
   const publicLink = 'https://gitmas.lol';
-  const reportCaption = 'Three ghosts inspected my GitHub repositories.\nApparently, I have unfinished business. 🎄👻\n\nSummon yours at https://gitmas.lol\n\n#AGitmasCarol';
-  const sampleCaption = 'A little Christmas preview of what your GitHub\nghosts might have to say. 🎄👻\n\nSummon yours at https://gitmas.lol\n\n#AGitmasCarol';
-  const dialog = document.getElementById('share-dialog');
+  const reportCaption =
+    'Three ghosts inspected my GitHub repositories.\nApparently, I have unfinished business. 🎄👻\n\nSummon yours at https://gitmas.lol\n\n#AGitmasCarol';
+  const sampleCaption =
+    'A little Christmas preview of what your GitHub\nghosts might have to say. 🎄👻\n\nSummon yours at https://gitmas.lol\n\n#AGitmasCarol';
   const preview = document.getElementById('share-preview');
   const downloadButton = document.getElementById('download-png');
   const nativeButton = document.getElementById('native-share');
@@ -42,8 +43,13 @@
   async function prepareNativeShare(api, fixture) {
     nativeButton.hidden = true;
     pngFile = null;
-    if (typeof File !== 'function' || typeof navigator.share !== 'function' ||
-        typeof navigator.canShare !== 'function') return;
+    if (
+      typeof File !== 'function' ||
+      typeof navigator.share !== 'function' ||
+      typeof navigator.canShare !== 'function'
+    ) {
+      return;
+    }
     try {
       const blob = await api.toBlob();
       if (!blob || blob.type !== 'image/png') return;
@@ -67,25 +73,32 @@
     downloadButton.disabled = true;
     nativeButton.hidden = true;
     status.setAttribute('aria-busy', 'true');
-    preview.addEventListener('load', async () => {
-      try {
-        const api = preview.contentWindow.GitmasExport;
-        if (!api || !api.ready || await api.ready !== true) {
-          throw new Error('The rendered card is unavailable.');
+    preview.addEventListener(
+      'load',
+      async () => {
+        try {
+          const api = preview.contentWindow.GitmasExport;
+          if (!api || !api.ready || (await api.ready) !== true) {
+            throw new Error('The rendered card is unavailable.');
+          }
+          exportApi = api;
+          downloadButton.disabled = false;
+          await prepareNativeShare(api, fixture);
+        } catch {
+          setStatus(
+            'The card preview could not be generated. Try again or return to the report.',
+            true
+          );
+        } finally {
+          status.removeAttribute('aria-busy');
         }
-        exportApi = api;
-        downloadButton.disabled = false;
-        await prepareNativeShare(api, fixture);
-      } catch {
-        setStatus('The card preview could not be generated. Try again or return to the report.', true);
-      } finally {
-        status.removeAttribute('aria-busy');
-      }
-    }, { once: true });
+      },
+      { once: true }
+    );
     preview.src = url;
   }
 
-  document.addEventListener('click', event => {
+  document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-dialog-open="share-dialog"]');
     if (!trigger) return;
     clearStatus();

@@ -11,7 +11,7 @@
 | 6 Export | T6 | done | Block 6 approved. Christmas Edition export composition and row-divider correction are reconciled here; superseded pending-approval text is removed. |
 | 7 Homepage | T7 | done | Homepage, synthetic sample route, About links and Vercel Analytics hook completed. Submitted usernames never enter report URLs or fixture identity; sample export uses public/sample.json; sample-only homepage return is present. 58/58 T2–T8 regressions pass. |
 | 8 Hosted adapter | T8 | done | Closed under explicit owner approval with documented deferred verification. Owner-reported independent acceptance: live GitHub integration; navigation and sharing; editorial storytelling; About and privacy disclosure; analytics event delivery; inspected analytics payload limited to homepage URL, empty referrer and script version. The credentialed manifest link is applied in the shared head and generated homepage; generated-build regression passes. AI remains disabled and its adapter locked. `node --test` PASS 105/105. Independent local QA for Block 8.6 is owner-reported passed; responsive and mocked-sharing evidence remains recorded above. Four production checks remain unchecked under T9. No deployment, credentials, commit or push. |
-| 9 Release QA | T9 | in_progress | Local QA passed: `node --test` 107/107; focused release/accessibility/sample/share checks 38/38; repeated isolated build; static asset/metadata checks; Git/Vercel exclusion and tracked-filename checks; README local links, LICENSE and deployment docs reviewed. Reused approved Block 8 responsive/keyboard evidence; measured key text contrast 10.36:1–16.74:1 and reduced-motion behavior verified. Sample remains available after mocked API failure. Four hosted/production catchup checks remain unchecked; no credential contents or external services accessed. |
+| 9 Release QA | T9 | in_progress | Local QA passed: prior `node --test` 107/107; focused release/accessibility/sample/share checks 38/38; repeated isolated build; static asset/metadata checks; Git/Vercel exclusion and tracked-filename checks; README local links, LICENSE and deployment docs reviewed. Prompt 12 quality pass: `npm run lint` PASS (0 errors, 0 warnings), `npm run format:check` PASS, `node --test` PASS 111/111. The import-safe local server passes homepage, TTF/ICO/Web Manifest MIME and encoded traversal checks; with `node_modules/` moved aside, the homepage, sample report and sample export each returned HTTP 200 and startup logged `/`. `.gitignore` excludes `node_modules/`. Public repository is merged into `main`; Vercel preview deployments exist, while production deployment and custom-domain verification remain outstanding. Commit `b19901b` is pushed to `quality/release-pass`; [PR #2](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/2) is open. Four hosted/production catchup checks remain unchecked; no credential contents or external services accessed. |
 | 10 Manual entry review | T10 | planned | Pending |
 
 ## Task checklist
@@ -200,6 +200,15 @@
 - [ ] Verify gitmas.lol deployment target and gitmas.clewlabs.org fallback without domain changes.
 - [ ] Verify analytics sends no personalized report data or custom events.
 - [ ] Record T9 evidence and outstanding risks.
+
+### Prompt 12 quality pass
+
+- [x] Correct the local server's path guard, startup URL, MIME types and import behavior; cover homepage access and traversal rejection.
+- [x] Add pinned development-only tooling, lockfile, flat lint/format configuration and CI checks without adding runtime dependencies.
+- [x] Apply approved lint/readability corrections and remove only code confirmed unused by repository-wide search.
+- [x] Update owning specifications, acceptance evidence, decision record, README and the preserved Prompt 12/addendum.
+- [x] Run lint, format check, full regressions, Avanti validation and no-dependency sample-route checks; record actual results.
+- [x] Review complete diff and status; commit, push and open the approved PR without merging or deploying.
 
 ### Block 10 Manual entry review
 

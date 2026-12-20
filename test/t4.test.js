@@ -50,7 +50,9 @@ function repositoryReport(options = {}) {
     betweenCount: options.betweenCount ?? 0,
     excludedCounts: options.excludedCounts ?? {},
     repoStatus: options.repoStatus ?? 'complete',
-    searchAllowlist: options.searchAllowlist ?? [...new Set([...past, ...present].map(item => item.fullName))]
+    searchAllowlist: options.searchAllowlist ?? [
+      ...new Set([...past, ...present].map((item) => item.fullName))
+    ]
   };
 }
 
@@ -89,9 +91,24 @@ test('creates a personalized opening from the login, snapshot and edition year',
 
 test('uses the designed zero, one and many dialogue for every complete ghost', () => {
   const cases = [
-    { count: 0, past: 'The shelves are quiet.', present: 'All is quiet in the workshop.', future: 'No marks found in the search.' },
-    { count: 1, past: 'One volume rests on the shelf.', present: 'One lantern is lit.', future: 'One file awaits.' },
-    { count: 2, past: 'The ledger remembers.', present: '2 repositories. One very busy lantern.', future: '2 files bear the mark.' }
+    {
+      count: 0,
+      past: 'The shelves are quiet.',
+      present: 'All is quiet in the workshop.',
+      future: 'No marks found in the search.'
+    },
+    {
+      count: 1,
+      past: 'One volume rests on the shelf.',
+      present: 'One lantern is lit.',
+      future: 'One file awaits.'
+    },
+    {
+      count: 2,
+      past: 'The ledger remembers.',
+      present: '2 repositories. One very busy lantern.',
+      future: '2 files bear the mark.'
+    }
   ];
 
   for (const { count, past, present, future } of cases) {
@@ -104,7 +121,7 @@ test('uses the designed zero, one and many dialogue for every complete ghost', (
     const result = build({
       past: repositories,
       present: repositories,
-      searchAllowlist: [...new Set([...repositories.map(item => item.fullName), 'shara/code'])],
+      searchAllowlist: [...new Set([...repositories.map((item) => item.fullName), 'shara/code'])],
       files
     });
 
@@ -189,7 +206,7 @@ test('caps displayed rows without changing totals and reports truncation', () =>
   const result = build({
     past: repos,
     present: repos,
-    searchAllowlist: ['shara/code', ...repos.map(item => item.fullName)],
+    searchAllowlist: ['shara/code', ...repos.map((item) => item.fullName)],
     files
   });
 
@@ -249,7 +266,9 @@ test('keeps the eligible search allowlist independent from activity dates', asyn
   const fetchImpl = async () => ({
     ok: true,
     status: 200,
-    async json() { return input; }
+    async json() {
+      return input;
+    }
   });
   const report = await getRepositoryReport('shara', { reportYear: 2026, fetchImpl });
   const model = assembleReport({
@@ -259,7 +278,10 @@ test('keeps the eligible search allowlist independent from activity dates', asyn
   });
 
   assert.deepEqual(model.searchAllowlist, ['shara/between', 'shara/current', 'shara/old']);
-  assert.deepEqual(model.ghosts.present.rows.map(item => item.fullName), ['shara/current']);
+  assert.deepEqual(
+    model.ghosts.present.rows.map((item) => item.fullName),
+    ['shara/current']
+  );
   assert.equal(model.betweenCount, 1);
   assert.deepEqual(model.ghosts.past.rows, []);
 });
@@ -297,7 +319,10 @@ test('does not expose ineligible repositories even if malformed rows are supplie
     searchAllowlist: ['shara/eligible']
   });
 
-  assert.deepEqual(result.ghosts.past.rows.map(item => item.fullName), ['shara/eligible']);
+  assert.deepEqual(
+    result.ghosts.past.rows.map((item) => item.fullName),
+    ['shara/eligible']
+  );
   assert.equal(result.ghosts.past.total, 1);
 });
 
@@ -308,21 +333,32 @@ test('invalid statuses, missing allowlist, unreconciled totals and excessive lim
   const missingAllowlist = repositoryReport();
   delete missingAllowlist.searchAllowlist;
   assert.throws(
-    () => assembleReport({ login: 'shara', repositoryReport: missingAllowlist, searchResult: searchResult() }),
+    () =>
+      assembleReport({
+        login: 'shara',
+        repositoryReport: missingAllowlist,
+        searchResult: searchResult()
+      }),
     /allowlist/
   );
   const missingRows = repositoryReport();
   delete missingRows.past;
   assert.throws(
-    () => assembleReport({ login: 'shara', repositoryReport: missingRows, searchResult: searchResult() }),
+    () =>
+      assembleReport({
+        login: 'shara',
+        repositoryReport: missingRows,
+        searchResult: searchResult()
+      }),
     /rows are required/
   );
   assert.throws(
-    () => assembleReport({
-      login: 'shara',
-      repositoryReport: repositoryReport(),
-      searchResult: { searchStatus: 'complete' }
-    }),
+    () =>
+      assembleReport({
+        login: 'shara',
+        repositoryReport: repositoryReport(),
+        searchResult: { searchStatus: 'complete' }
+      }),
     /Marker files are required/
   );
   assert.throws(
@@ -330,11 +366,12 @@ test('invalid statuses, missing allowlist, unreconciled totals and excessive lim
     /totals do not reconcile/
   );
   assert.throws(
-    () => assembleReport({
-      login: 'shara',
-      repositoryReport: repositoryReport({ reportYear: 2027, asOf: AS_OF }),
-      searchResult: searchResult()
-    }),
+    () =>
+      assembleReport({
+        login: 'shara',
+        repositoryReport: repositoryReport({ reportYear: 2027, asOf: AS_OF }),
+        searchResult: searchResult()
+      }),
     /later than the UTC snapshot year/
   );
 });
