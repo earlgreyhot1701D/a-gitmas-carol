@@ -1,0 +1,10 @@
+/*
+!api
+!src
+!public
+!partials
+!scripts
+.env
+.env.*
+*.pem
+*.key

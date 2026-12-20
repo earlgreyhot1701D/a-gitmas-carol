@@ -1,6 +1,28 @@
-<details id="about">
-  <summary>About A Gitmas Carol</summary>
-  <p>I keep telling my repositories I’ll come back. This Christmas, three ghosts came to check.</p>
-  <p>I’m Shara, the builder behind <a href="https://clewlabs.org/">Clew Labs</a>. Inspired by Charles Dickens, A Gitmas Carol looks at public GitHub projects and the TODOs and STUBs we leave behind.</p>
-  <p>Stories use curated passages. AI selection is off. If enabled, Cloudflare Workers AI will receive the year, counts, coverage and passage IDs to choose a reading. Your username, repository names and code stay out of the prompt.</p>
-</details>
+<dialog id="about-dialog" class="site-dialog about-dialog" aria-labelledby="about-title">
+  <div class="dialog-panel">
+    <header class="dialog-header">
+      <h2 id="about-title">About A Gitmas Carol</h2>
+      <button class="dialog-close" type="button" data-dialog-close data-dialog-initial-focus aria-label="Close About dialog">×</button>
+    </header>
+  <p>I keep telling my repositories I'll come back. This Christmas, three ghosts came to check.</p>
+  <p>Inspired by Charles Dickens, A Gitmas Carol is a Christmas gift for developers, an opportunity to rediscover old projects, celebrate recent work and revisit unfinished ideas.</p>
+  <h3>Your privacy</h3>
+  <ul>
+    <li>No GitHub sign in required.</li>
+    <li>Only public repositories are examined.</li>
+    <li>Your story is selected from 24 handcrafted readings.</li>
+    <li>No AI service processes your report.</li>
+    <li>Vercel Web Analytics helps us understand homepage traffic.</li>
+    <li>You decide whether to share your results.</li>
+  </ul>
+  <p class="about-manners">The ghosts have excellent manners.</p>
+  <div class="about-author">
+    <img class="about-portrait" src="/art/author.webp" alt="Illustrated portrait of L. Cordero" width="80" height="80" loading="lazy" decoding="async">
+    <div class="about-author-details">
+      <p class="about-author-name">L. Cordero</p>
+      <p>Creator of A Gitmas Carol</p>
+      <p><a href="https://clewlabs.org/">Clew Labs</a></p>
+    </div>
+  </div>
+  </div>
+</dialog>

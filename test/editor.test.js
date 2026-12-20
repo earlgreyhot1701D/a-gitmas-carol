@@ -29,7 +29,11 @@ test('stable varied readings',()=>{
    assert.deepEqual(compose(r),compose(r));
    seen.add(compose(r).paragraphs.join(' ').replace(/\d+/g,'N'));
  }
- assert.ok(seen.size>20);
+ const library=require('../src/readings.json');
+ for(const family of ['busy','returning','workshop']){
+   const reached=library[family].filter(row=>seen.has(row.join(' ')));
+   assert.ok(reached.length>=2, family);
+ }
 });
 test('mock Cloudflare wire, safe success, invalid output and quota fallback',async()=>{
  const r=report(41,7,5,8);

@@ -91,6 +91,7 @@
     const fixture = params.get('fixture') || 'complete';
     const allowed = new Set(['complete', 'empty', 'partial', 'unavailable', 'live', 'sample']);
     const selected = allowed.has(fixture) ? fixture : 'complete';
+    const sample = selected === 'sample' || params.get('sample') === '1';
     let model;
     if (selected === 'live') {
       model = window.parent.carolReport;
@@ -119,8 +120,8 @@
     context.font = '600 26px "Source Sans 3", system-ui, sans-serif';
     context.fillStyle = '#D9B774';
     context.fillText(
-      selected === 'sample'
-        ? 'SAMPLE REPORT · 15 DECEMBER 2026 UTC'
+      sample
+        ? selected === 'sample' ? 'SAMPLE REPORT · 15 DECEMBER 2026 UTC' : `SYNTHETIC SAMPLE · ${model.year}`
         : `${model.login} · ${model.year}`,
       width / 2,
       118
@@ -244,14 +245,29 @@
     context.fillText(model.story.christmasMorning.closing, width / 2, 862);
   }
 
-  document.getElementById('download-export').addEventListener('click', () => {
+  const downloadButton = document.getElementById('download-export');
+  const params = new URLSearchParams(location.search);
+  const embedded = params.get('embed') === '1';
+  document.body.classList.toggle('export-embed', embedded);
+  downloadButton.parentElement.hidden = embedded;
+
+  function download(filename) {
     const link = document.createElement('a');
-    link.download = 'a-gitmas-carol.png';
+    link.download = filename || 'a-gitmas-carol.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
-  });
+  }
 
-  render().then(() => { document.getElementById('download-export').disabled = false; }).catch(() => {
+  function toBlob() {
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(blob => {
+        if (blob) resolve(blob);
+        else reject(new Error('The rendered card could not be encoded.'));
+      }, 'image/png');
+    });
+  }
+
+  const ready = render().then(() => true).catch(() => {
     context.fillStyle = '#090A0B';
     context.fillRect(0, 0, width, height);
     context.fillStyle = '#F5EBD7';
@@ -260,5 +276,13 @@
     context.fillText('A Gitmas Carol', width / 2, 120);
     context.font = 'italic 24px Georgia, serif';
     context.fillText('The local export could not be opened.', width / 2, 200);
+    return false;
   });
+
+  ready.then(success => { downloadButton.disabled = !success; });
+  downloadButton.addEventListener('click', () => {
+    try { download(); }
+    catch { downloadButton.disabled = true; }
+  });
+  globalThis.GitmasExport = Object.freeze({ ready, toBlob, download, width, height });
 })();

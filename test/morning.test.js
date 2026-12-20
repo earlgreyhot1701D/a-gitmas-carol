@@ -9,9 +9,9 @@ test('Christmas Morning tells the audited story',()=>{
   input.ghosts.present.total=7;
   input.ghosts.future.total=5;
   const result=compose(input);
-  assert.match(result.paragraphs.join(' '),/41/);
-  assert.match(result.paragraphs.join(' '),/7/);
-  assert.match(result.paragraphs.join(' '),/5/);
+  assert.equal(result.assisted,false);
+  assert.doesNotMatch(result.paragraphs.join(' '),/41|7|5/);
+  assert.ok(require('../src/readings.json').workshop.some(row=>row[1]===result.excerpt));
 });
 function combinations([slot,...rest]) {
   return slot?Object.keys(slot).flatMap(x=>combinations(rest).map(xs=>[x,...xs])):[[]];

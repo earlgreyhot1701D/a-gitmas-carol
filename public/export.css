@@ -48,3 +48,8 @@
   border: 1px solid rgba(217, 183, 116, 0.55);
   background: var(--ink);
 }
+
+body.export-embed { margin: 0; overflow: hidden; }
+body.export-embed .export-shell { max-width: none; margin: 0; padding: 0; }
+body.export-embed .export-controls { display: none; }
+body.export-embed #export-canvas { width: 100%; border: 0; }

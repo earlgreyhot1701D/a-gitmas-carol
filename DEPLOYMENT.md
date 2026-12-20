@@ -22,3 +22,13 @@ T8. A hosted request requires both GITMAS_LIVE=1 and server GITHUB_TOKEN. Leave 
 8.3. Keep GITMAS_AI unset or 0. Server release clearance remains locked in src/productionEditor.js pending provider approval, account and pricing checks, license, privacy and spend enforcement. No Cloudflare credentials needed on preview. Disable GITMAS_AI and redeploy to stop selection after a future release. Revoke the dedicated token for immediate shutdown. Never expose secrets to untrusted previews. Confirm analytics payloads on a trusted hosted build before enabling public traffic.
 
 Only direct visits and bare https://dev.to/ referrals to the clean homepage count. Query strings, fragments, other referrals, report and export are excluded. Review screenshots privately before publishing any evidence. Never publish environment files, logs or test artifacts. For a future AI release, update disclosure and attribution together with the release lock.
+
+Before a trusted preview, confirm `.gitignore` and `.vercelignore` both exclude `.env*`, `*.pem`, `*.key`, `.vercel/`, `assets/art/`, `press/`, `references/`, `test-results/`, `playwright-report/`, `test/screenshots/`, `node_modules/` and generated `carol.json`. The public WebP assets under `public/art/` remain included. The API function imports `src/report.js` and its story dependencies; keep `src/reading.js` and `src/readings.json` available so the full reviewed deterministic library is bundled with `api/carol.js`.
+
+Preview command, from the linked repository root after trusted Preview settings are confirmed:
+
+```powershell
+vercel deploy --yes --target=preview
+```
+
+This explicitly targets a Preview deployment. The project must already be linked and retain the Other preset, root project directory, `public` output directory, build command `node scripts/share.mjs "$SITE_ORIGIN"`, and a Preview `SITE_ORIGIN` configured as the approved HTTPS origin without a path. This command is prepared only; it has not been run.

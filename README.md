@@ -6,7 +6,7 @@ Three ghosts arrive on Christmas morning to audit your year on GitHub. One bring
 
 ![A Gitmas Carol, with three Victorian spirits and a glowing branch lantern](public/social/GitmasSocial.png)
 
-**A Christmas gift for developers from [Shara at Clew Labs](https://clewlabs.org/).** Inspired by Charles Dickens and built with GitHub Copilot Fusion.
+**A Christmas gift for developers from [L. Cordero at Clew Labs](https://clewlabs.org/).** Inspired by Charles Dickens and built with GitHub Copilot Fusion.
 
 ## Open the sample
 
@@ -16,7 +16,7 @@ Use Node.js 24 from the project root. No dependency installation, GitHub account
 node scripts/local-server.mjs
 ```
 
-Open [the homepage](http://127.0.0.1:4173/), choose **View sample report**, then **Save image** to preview and download a 1600 × 900 PNG. The sample uses fictional data dated December 15, 2026. Stop the server with Ctrl+C.
+Open [the homepage](http://127.0.0.1:4173/), choose **View sample report**, then **Share sample** to preview and download a 1600 × 900 PNG. The sample uses fictional data dated December 15, 2026. Stop the server with Ctrl+C.
 
 The local preview deliberately disables live lookups. A hosted installation with live lookups enabled accepts a public GitHub username. No visitor sign in is required. Public launch is pending.
 
