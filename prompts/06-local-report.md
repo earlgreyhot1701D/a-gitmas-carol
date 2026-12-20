@@ -1,0 +1,1 @@
+Read AGENTS.md and README.md. Work only on Block 5 (Local report). Read P4 in PRD.md and T5 in ACCEPTANCE.md plus related specs. Use the approved Christmas Edition typography and composition while preserving original ghost artwork and narrative contracts. Confirm approval and dependencies before edits. Report evidence and unresolved risks, then stop.

@@ -1,0 +1,125 @@
+{
+  "login": "sample-account",
+  "asOf": "2026-12-15T00:00:00.000Z",
+  "year": 2026,
+  "examined": 12,
+  "ghosts": {
+    "past": {
+      "total": 3,
+      "rows": [
+        {
+          "fullName": "sample-account/forgotten-ledger",
+          "pushedAt": "2026-09-12T10:00:00.000Z",
+          "url": "https://github.com/sample-account/forgotten-ledger"
+        },
+        {
+          "fullName": "sample-account/old-garden-tools",
+          "pushedAt": "2026-08-22T10:00:00.000Z",
+          "url": "https://github.com/sample-account/old-garden-tools"
+        },
+        {
+          "fullName": "sample-account/quiet-typesetter",
+          "pushedAt": "2026-07-04T10:00:00.000Z",
+          "url": "https://github.com/sample-account/quiet-typesetter"
+        }
+      ],
+      "displayed": 3,
+      "truncated": false,
+      "isLowerBound": false,
+      "status": "complete"
+    },
+    "present": {
+      "total": 5,
+      "rows": [
+        {
+          "fullName": "sample-account/lantern-current",
+          "pushedAt": "2026-12-14T10:00:00.000Z",
+          "url": "https://github.com/sample-account/lantern-current"
+        },
+        {
+          "fullName": "sample-account/branch-workshop",
+          "pushedAt": "2026-12-10T10:00:00.000Z",
+          "url": "https://github.com/sample-account/branch-workshop"
+        }
+      ],
+      "displayed": 2,
+      "truncated": true,
+      "isLowerBound": false,
+      "status": "complete"
+    },
+    "future": {
+      "total": 4,
+      "rows": [
+        {
+          "fullName": "sample-account/lantern-current",
+          "path": "src/ledger.ts",
+          "url": "https://github.com/sample-account/lantern-current/blob/abc123/src/ledger.ts",
+          "marker": "TODO"
+        },
+        {
+          "fullName": "sample-account/branch-workshop",
+          "path": "scripts/prepare.py",
+          "url": "https://github.com/sample-account/branch-workshop/blob/abc123/scripts/prepare.py",
+          "marker": "STUB"
+        }
+      ],
+      "displayed": 2,
+      "truncated": true,
+      "isLowerBound": false,
+      "status": "complete"
+    }
+  },
+  "betweenCount": 4,
+  "excludedCounts": {
+    "private": 0,
+    "notPublic": 0,
+    "notOwned": 0,
+    "fork": 1,
+    "archived": 2,
+    "invalidRepository": 0,
+    "missingPushDate": 0,
+    "invalidPushDate": 0,
+    "futurePush": 0,
+    "priorYear": 0
+  },
+  "repoStatus": "complete",
+  "searchStatus": "complete",
+  "searchAllowlist": [
+    "sample-account/lantern-current",
+    "sample-account/branch-workshop"
+  ],
+  "warnings": [],
+  "christmasMorning": {
+    "action": {
+      "label": "Return to the work",
+      "fullName": "sample-account/branch-workshop",
+      "path": "scripts/prepare.py",
+      "href": "https://github.com/sample-account/branch-workshop/blob/abc123/scripts/prepare.py"
+    }
+  },
+  "story": {
+    "opening": "On the fifteenth of December, three spirits came calling.\nBeing an account of the repositories of sample-account,\nin the year 2026.",
+    "ghosts": {
+      "past": "The ledger remembers.",
+      "present": "5 repositories. One very busy lantern.",
+      "future": "4 files bear the mark."
+    },
+    "christmasMorning": {
+      "headline": "The future is not yet written.",
+      "closing": "God bless us, every commit.",
+      "action": {
+        "label": "Return to the work",
+        "fullName": "sample-account/branch-workshop",
+        "path": "scripts/prepare.py",
+        "href": "https://github.com/sample-account/branch-workshop/blob/abc123/scripts/prepare.py"
+      },
+      "alternative": null,
+      "paragraphs": [
+        "At the stroke of eight on Christmas morning, the spirits convened an inquiry into the state of the ledger. The pudding was called as a witness. The ledger held 3 repositories for Past and 5 repositories for Present. Between them sat 4 repositories. The search found 4 files with possible TODO or STUB marks.",
+        "The silver spoon was missing. Past proposed a binary search. Outside, the bells began to ring, first one, then half the town. There will be time enough for another page. You get to choose what goes on it."
+      ],
+      "excerpt": "The silver spoon was missing. Past proposed a binary search.",
+      "assisted": false
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Read AGENTS.md and README.md. Work only on Block 7 (Homepage). Read P1 P6 P7 in PRD.md and T7 in ACCEPTANCE.md plus related specs. Confirm approval and dependencies before edits. Report evidence and unresolved risks, then stop.

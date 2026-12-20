@@ -1,0 +1,1 @@
+Read AGENTS.md and README.md. Work only on Block 10 (Manual entry review). Read P5 in PRD.md and T10 in ACCEPTANCE.md plus related specs. Manual review only. Never post. Report evidence and unresolved risks, then stop.

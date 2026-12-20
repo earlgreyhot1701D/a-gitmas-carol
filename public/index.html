@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/report.css">
+  <link rel="stylesheet" href="/home.css">
+  <!-- gitmas:head -->
+  <title>A Gitmas Carol | Three ghosts. One year of code.</title>
+  <meta name="description" content="Meet the three ghosts of your public GitHub repositories.">
+  <link rel="canonical" href="/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/about.css">
+  <meta name="theme-color" content="#090a0b">
+  <!-- /gitmas:head -->
+</head>
+<body>
+  <main class="home">
+    <section class="hero" aria-labelledby="masthead">
+      <img class="hero-art" src="/art/hero.webp" alt="" width="640" height="640">
+      <div class="hero-copy">
+        <p class="kicker">A Gitmas Carol</p>
+        <h1 id="masthead">Three ghosts.<br>One year of code.</h1>
+        <p class="lede">Your year on GitHub, recounted by three Christmas spirits with an alarming knowledge of your unfinished business.</p>
+        <form id="username-form" novalidate>
+          <label for="username">GitHub username</label>
+          <div class="form-row">
+            <input id="username" name="username" type="text" inputmode="text" autocomplete="username" maxlength="39" placeholder="octocat" aria-describedby="form-help form-error">
+            <button type="submit">Summon the ghosts</button>
+          </div>
+          <p id="form-help">Public individual accounts only. AI selection is off. See About for details.</p>
+          <p id="form-error" class="form-error" role="alert"></p>
+        </form>
+        <button class="sample-action" id="sample-action" type="button">View sample report</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p class="gift">A Christmas gift for the people who make things.<br>With love, from Clew Labs.</p>
+    <!-- gitmas:about -->
+    <details id="about">
+  <summary>About A Gitmas Carol</summary>
+  <p>I keep telling my repositories I’ll come back. This Christmas, three ghosts came to check.</p>
+  <p>I’m Shara, the builder behind <a href="https://clewlabs.org/">Clew Labs</a>. Inspired by Charles Dickens, A Gitmas Carol looks at public GitHub projects and the TODOs and STUBs we leave behind.</p>
+  <p>Stories use curated passages. AI selection is off. If enabled, Cloudflare Workers AI will receive the year, counts, coverage and passage IDs to choose a reading. Your username, repository names and code stay out of the prompt.</p>
+</details>
+    <!-- /gitmas:about -->
+  </footer>
+  <script defer src="/analytics.js"></script>
+  <script src="/home.js"></script>
+</body>
+</html>

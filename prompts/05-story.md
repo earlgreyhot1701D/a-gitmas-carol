@@ -1,0 +1,1 @@
+Read AGENTS.md and README.md. Work only on Block 4 (Story). Read P4 in PRD.md and T4 in ACCEPTANCE.md plus related specs. Preserve the approved opening and ghost dialogue. The visual identity is the approved Christmas Edition reference. Confirm approval and dependencies before edits. Report evidence and unresolved risks, then stop.

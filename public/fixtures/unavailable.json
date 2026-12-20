@@ -1,0 +1,63 @@
+{
+  "login": "quiet-account",
+  "asOf": "2026-12-15T12:34:56.000Z",
+  "year": 2026,
+  "examined": null,
+  "ghosts": {
+    "past": {
+      "total": null,
+      "rows": [],
+      "displayed": 0,
+      "truncated": false,
+      "isLowerBound": false,
+      "status": "unavailable"
+    },
+    "present": {
+      "total": null,
+      "rows": [],
+      "displayed": 0,
+      "truncated": false,
+      "isLowerBound": false,
+      "status": "unavailable"
+    },
+    "future": {
+      "total": null,
+      "rows": [],
+      "displayed": 0,
+      "truncated": false,
+      "isLowerBound": false,
+      "status": "unavailable"
+    }
+  },
+  "betweenCount": null,
+  "excludedCounts": null,
+  "repoStatus": "unavailable",
+  "searchStatus": "unavailable",
+  "searchAllowlist": [],
+  "warnings": [
+    "A page is missing from the ledger."
+  ],
+  "christmasMorning": {
+    "action": null
+  },
+  "story": {
+    "opening": "On the fifteenth of December, three spirits came calling.\nBeing an account of the repositories of quiet-account,\nin the year 2026.",
+    "ghosts": {
+      "past": "A page is missing from the ledger.",
+      "present": "A page is missing from the ledger.",
+      "future": "A page is missing from the ledger."
+    },
+    "christmasMorning": {
+      "headline": "The future is not yet written.",
+      "closing": "God bless us, every commit.",
+      "action": null,
+      "alternative": "Another reading is waiting.",
+      "paragraphs": [
+        "At the stroke of eight on Christmas morning, the spirits convened an inquiry into the state of the ledger. The pudding was called as a witness. A bank of fog had swallowed part of the ledger. The spirits agreed that a blank space was no evidence of an empty year.",
+        "The ledger exercised its right to remain silent. Outside, the bells began to ring, first one, then half the town. There will be time enough for another page. You get to choose what goes on it."
+      ],
+      "excerpt": "The ledger exercised its right to remain silent.",
+      "assisted": false
+    }
+  }
+}

@@ -1,0 +1,50 @@
+.export-shell {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px 32px 32px;
+  text-align: center;
+}
+
+.export-controls h1 {
+  margin: 0 0 8px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 36px;
+}
+
+.export-controls p {
+  margin: 6px 0 12px;
+  color: var(--past);
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.export-controls button {
+  min-height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 10px 16px;
+}
+
+.export-controls button:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.export-controls button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+#export-canvas {
+  display: block;
+  width: min(100%, 1600px);
+  height: auto;
+  border: 1px solid rgba(217, 183, 116, 0.55);
+  background: var(--ink);
+}

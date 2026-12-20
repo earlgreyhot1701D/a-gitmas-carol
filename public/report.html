@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Gitmas Carol | Local report</title>
+  <link rel="stylesheet" href="/report.css">
+  <link rel="stylesheet" href="/about.css">
+</head>
+<body>
+  <main class="ledger" id="report">
+    <header class="opening">
+      <h1>A Gitmas Carol</h1>
+      <p class="username-year" id="username-year"></p>
+      <p class="opening-line" id="opening-first"></p>
+      <p class="opening-line opening-second" id="opening-second"></p>
+    </header>
+
+    <nav class="ghost-summary" aria-label="Report sections">
+      <a href="#past"><span>Past</span><strong id="summary-past">—</strong></a>
+      <a href="#present"><span>Present</span><strong id="summary-present">—</strong></a>
+      <a href="#future"><span>Yet to Come</span><strong id="summary-future">—</strong></a>
+    </nav>
+    <p class="partial-notice" id="partial-notice" hidden>A few pages are missing from the ledger. Here is what the spirits could recover.</p>
+
+    <section class="ghost-columns" aria-label="Three spirits">
+      <article class="ghost" id="past">
+        <header class="ghost-heading">
+          <img src="/art/past.webp" alt="" width="640" height="640">
+          <h2>Ghost of Commits Past</h2>
+        </header>
+        <p class="ghost-dialogue" id="past-dialogue"></p>
+        <p class="ghost-count"><span id="past-count"></span></p>
+        <ul class="repository-list" id="past-list"></ul>
+        <p class="truncated" id="past-truncated" hidden></p>
+      </article>
+
+      <article class="ghost" id="present">
+        <header class="ghost-heading">
+          <img src="/art/present.webp" alt="" width="640" height="640">
+          <h2>Ghost of Commits Present</h2>
+        </header>
+        <p class="ghost-dialogue" id="present-dialogue"></p>
+        <p class="ghost-count"><span id="present-count"></span></p>
+        <ul class="repository-list" id="present-list"></ul>
+        <p class="truncated" id="present-truncated" hidden></p>
+      </article>
+
+      <article class="ghost" id="future">
+        <header class="ghost-heading">
+          <img src="/art/future.webp" alt="" width="640" height="640">
+          <h2>Ghost of Commits Yet to Come</h2>
+        </header>
+        <p class="ghost-dialogue" id="future-dialogue"></p>
+        <p class="ghost-count"><span id="future-count"></span></p>
+        <ul class="repository-list" id="future-list"></ul>
+        <p class="truncated" id="future-truncated" hidden></p>
+      </article>
+    </section>
+
+    <p class="between" id="between"></p>
+
+    <details class="ledger-method" id="ledger-method">
+      <summary>How the ghosts decide</summary>
+      <p id="ledger-method-text">Public repository activity is classified from the UTC snapshot. Marker files are a conservative search heuristic, not a complete task count.</p>
+      <dl class="metadata">
+        <div><dt>Snapshot</dt><dd id="snapshot"></dd></div>
+      </dl>
+    </details>
+
+    <footer class="christmas-morning">
+      <p class="christmas-kicker">Christmas Morning</p>
+      <h2 id="christmas-headline"></h2>
+      <div id="epilogue" class="epilogue"></div>
+      <p id="story-credit" hidden>Built with Llama · Cloudflare Workers AI selected these passages.</p>
+      <p id="christmas-alternative"></p>
+      <a id="christmas-action" hidden></a>
+      <p><a class="save-image-link" id="save-image-link" href="/export.html?fixture=complete">Save image</a></p>
+      <p><a class="save-image-link" id="return-home" href="/" hidden>Return to homepage</a></p>
+      <p class="closing" id="christmas-closing"></p>
+    </footer>
+  </main>
+  <!-- gitmas:about -->
+<details id="about">
+  <summary>About A Gitmas Carol</summary>
+  <p>I keep telling my repositories I’ll come back. This Christmas, three ghosts came to check.</p>
+  <p>I’m Shara, the builder behind <a href="https://clewlabs.org/">Clew Labs</a>. Inspired by Charles Dickens, A Gitmas Carol looks at public GitHub projects and the TODOs and STUBs we leave behind.</p>
+  <p>Stories use curated passages. AI selection is off. If enabled, Cloudflare Workers AI will receive the year, counts, coverage and passage IDs to choose a reading. Your username, repository names and code stay out of the prompt.</p>
+</details>
+<!-- /gitmas:about -->
+  <script src="/report.js"></script>
+</body>
+</html>

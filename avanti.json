@@ -1,0 +1,61 @@
+{
+  "projectName": "A Gitmas Carol",
+  "lastUpdated": "2026-12-20T04:13:06.853Z",
+  "steps": [
+    {
+      "id": 1,
+      "name": "Block 0 · Precheck",
+      "state": "done"
+    },
+    {
+      "id": 2,
+      "name": "Block 1 · Art review",
+      "state": "done"
+    },
+    {
+      "id": 3,
+      "name": "Block 2 · Repositories",
+      "state": "done"
+    },
+    {
+      "id": 4,
+      "name": "Block 3 · Search",
+      "state": "done"
+    },
+    {
+      "id": 5,
+      "name": "Block 4 · Story",
+      "state": "done"
+    },
+    {
+      "id": 6,
+      "name": "Block 5 · Local report",
+      "state": "done"
+    },
+    {
+      "id": 7,
+      "name": "Block 6 · Export",
+      "state": "done"
+    },
+    {
+      "id": 8,
+      "name": "Block 7 · Homepage",
+      "state": "done"
+    },
+    {
+      "id": 9,
+      "name": "Block 8 · Hosted adapter",
+      "state": "in_progress"
+    },
+    {
+      "id": 10,
+      "name": "Block 9 · Release QA",
+      "state": "planned"
+    },
+    {
+      "id": 11,
+      "name": "Block 10 · Manual entry review",
+      "state": "planned"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Vercel Hobby | Selected
+
+Use the project root. See STATUS.md for implementation evidence and pending approvals.
+
+For hosted milestone B, use the Other preset, repository root as project root and public as output. Keep api/carol.js at repository root under api. Keep assets/art PNG masters, press and specs outside public. Use public/art WebP in the browser and public/social for the generic preview.
+
+Set SITE_ORIGIN to the stable public HTTPS origin with no path. Build command on Vercel: node scripts/share.mjs "$SITE_ORIGIN"
+Keep GITHUB_TOKEN in server environment only. Restrict preview credentials to trusted builds. Check account plan, GitHub quotas and abuse controls before opening live lookups. Keep a sample available when the API is unavailable.
+
+Verify the homepage, API, error states, image download, About links, canonical, sitemap, robots and public social image on preview. Confirm production origin and eligibility for Hobby for this personal gift before production release. Keep entry posting manual.
+
+
+Production domain: https://gitmas.lol. Future fallback: https://gitmas.clewlabs.org. No domain configuration or deployment is authorized in this block.
+
+Public repository earlgreyhot1701D/a-gitmas-carol. Use main for production. Feature branch, checks, pull request, trusted preview, explicit user approval, merge. Do not publish automatically. Start with the Vercel project URL. Add gitmas.lol only after deployment approval; use gitmas.clewlabs.org only as a future fallback with confirmed DNS access. Do not purchase anything. No paid add ons.
+
+Verify the homepage Vercel Web Analytics hook in a trusted preview using the Hobby allowance. No custom tracking, personalized payloads or paid analytics services.
+
+
+T8. A hosted request requires both GITMAS_LIVE=1 and server GITHUB_TOKEN. Leave disabled pending approved integration verification. The loopback server always uses offline mode. P9 stays off until provider, privacy, hard total cost ceiling and emergency shutdown have evidence.
+
+8.3. Keep GITMAS_AI unset or 0. Server release clearance remains locked in src/productionEditor.js pending provider approval, account and pricing checks, license, privacy and spend enforcement. No Cloudflare credentials needed on preview. Disable GITMAS_AI and redeploy to stop selection after a future release. Revoke the dedicated token for immediate shutdown. Never expose secrets to untrusted previews. Confirm analytics payloads on a trusted hosted build before enabling public traffic.
+
+Only direct visits and bare https://dev.to/ referrals to the clean homepage count. Query strings, fragments, other referrals, report and export are excluded. Review screenshots privately before publishing any evidence. Never publish environment files, logs or test artifacts. For a future AI release, update disclosure and attribution together with the release lock.

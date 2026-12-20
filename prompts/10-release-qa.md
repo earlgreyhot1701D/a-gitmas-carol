@@ -1,0 +1,1 @@
+Read AGENTS.md and README.md. Work only on Block 9 (Release QA). Read P1 P2 P3 P4 P5 P6 P7 P8 in PRD.md and T9 in ACCEPTANCE.md plus related specs. Confirm approval and dependencies before edits. Report evidence and unresolved risks, then stop.

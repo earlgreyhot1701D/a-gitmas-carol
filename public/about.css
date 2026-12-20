@@ -1,0 +1,6 @@
+#about{color:#f5ebd7;background:#090a0b;max-width:44rem;padding:1rem;margin:2rem auto;font:1rem/1.6 system-ui;border-top:1px solid #8d774e}
+#about summary{cursor:pointer;font:1.25rem Georgia,serif;padding:.6rem 0}
+#about summary,#about a{color:#d9b774}
+#about a{text-underline-offset:.22em}
+#about :focus-visible{outline:3px solid ivory;outline-offset:4px}
+.report-about{padding:0 32px 32px}

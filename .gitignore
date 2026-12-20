@@ -1,0 +1,17 @@
+.env
+.env.*
+.vercel/
+node_modules/
+carol.json
+assets/art/
+press/
+references/
+
+# Local diagnostics and private workspace files
+test-results/
+playwright-report/
+*.log
+.vercel
+*.pem
+*.key
+test/screenshots/

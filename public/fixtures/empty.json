@@ -1,0 +1,72 @@
+{
+  "login": "quiet-account",
+  "asOf": "2026-12-15T12:34:56.000Z",
+  "year": 2026,
+  "examined": 0,
+  "ghosts": {
+    "past": {
+      "total": 0,
+      "rows": [],
+      "displayed": 0,
+      "truncated": false,
+      "isLowerBound": false,
+      "status": "complete"
+    },
+    "present": {
+      "total": 0,
+      "rows": [],
+      "displayed": 0,
+      "truncated": false,
+      "isLowerBound": false,
+      "status": "complete"
+    },
+    "future": {
+      "total": 0,
+      "rows": [],
+      "displayed": 0,
+      "truncated": false,
+      "isLowerBound": false,
+      "status": "complete"
+    }
+  },
+  "betweenCount": 0,
+  "excludedCounts": {
+    "private": 0,
+    "notPublic": 0,
+    "notOwned": 0,
+    "fork": 0,
+    "archived": 0,
+    "invalidRepository": 0,
+    "missingPushDate": 0,
+    "invalidPushDate": 0,
+    "futurePush": 0,
+    "priorYear": 0
+  },
+  "repoStatus": "complete",
+  "searchStatus": "complete",
+  "searchAllowlist": [],
+  "warnings": [],
+  "christmasMorning": {
+    "action": null
+  },
+  "story": {
+    "opening": "On the fifteenth of December, three spirits came calling.\nBeing an account of the repositories of quiet-account,\nin the year 2026.",
+    "ghosts": {
+      "past": "The shelves are quiet.",
+      "present": "All is quiet in the workshop.",
+      "future": "No marks found in the search."
+    },
+    "christmasMorning": {
+      "headline": "The future is not yet written.",
+      "closing": "God bless us, every commit.",
+      "action": null,
+      "alternative": "Another reading is waiting.",
+      "paragraphs": [
+        "On Christmas morning a carriage stopped outside the house. Three spirits climbed down, followed by a ledger wearing a little scarf of its own. The spirits found no entries in their three columns. Past inspected the margins twice, on the excellent grounds that life often happens there.",
+        "For once, the only thing brewing was tea. Outside, the bells began to ring, first one, then half the town. There will be time enough for another page. You get to choose what goes on it."
+      ],
+      "excerpt": "For once, the only thing brewing was tea.",
+      "assisted": false
+    }
+  }
+}

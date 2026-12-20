@@ -1,0 +1,100 @@
+{
+  "login": "midwinter-builder",
+  "asOf": "2026-12-15T12:34:56.000Z",
+  "year": 2026,
+  "examined": 4,
+  "ghosts": {
+    "past": {
+      "total": 1,
+      "rows": [
+        {
+          "fullName": "midwinter-builder/quiet-repository",
+          "pushedAt": "2026-09-01T00:00:00.000Z",
+          "url": "https://github.com/midwinter-builder/quiet-repository"
+        }
+      ],
+      "displayed": 1,
+      "truncated": false,
+      "isLowerBound": true,
+      "status": "partial"
+    },
+    "present": {
+      "total": 0,
+      "rows": [],
+      "displayed": 0,
+      "truncated": false,
+      "isLowerBound": true,
+      "status": "partial"
+    },
+    "future": {
+      "total": 1,
+      "rows": [
+        {
+          "fullName": "midwinter-builder/quiet-repository",
+          "path": "src/waiting.ts",
+          "url": "https://github.com/midwinter-builder/quiet-repository/blob/abc123/src/waiting.ts",
+          "marker": "TODO"
+        }
+      ],
+      "displayed": 1,
+      "truncated": false,
+      "isLowerBound": true,
+      "status": "partial"
+    }
+  },
+  "betweenCount": 3,
+  "excludedCounts": {
+    "private": 0,
+    "notPublic": 0,
+    "notOwned": 0,
+    "fork": 0,
+    "archived": 0,
+    "invalidRepository": 0,
+    "missingPushDate": 0,
+    "invalidPushDate": 0,
+    "futurePush": 0,
+    "priorYear": 0
+  },
+  "repoStatus": "partial",
+  "searchStatus": "partial",
+  "searchAllowlist": [
+    "midwinter-builder/quiet-repository"
+  ],
+  "warnings": [
+    "Repository totals are lower bounds.",
+    "Marker file totals are lower bounds."
+  ],
+  "christmasMorning": {
+    "action": {
+      "label": "Return to the work",
+      "fullName": "midwinter-builder/quiet-repository",
+      "path": "src/waiting.ts",
+      "href": "https://github.com/midwinter-builder/quiet-repository/blob/abc123/src/waiting.ts"
+    }
+  },
+  "story": {
+    "opening": "On the fifteenth of December, three spirits came calling.\nBeing an account of the repositories of midwinter-builder,\nin the year 2026.",
+    "ghosts": {
+      "past": "A page is missing from the ledger.",
+      "present": "A page is missing from the ledger.",
+      "future": "A page is missing from the ledger."
+    },
+    "christmasMorning": {
+      "headline": "The future is not yet written.",
+      "closing": "God bless us, every commit.",
+      "action": {
+        "label": "Return to the work",
+        "fullName": "midwinter-builder/quiet-repository",
+        "path": "src/waiting.ts",
+        "href": "https://github.com/midwinter-builder/quiet-repository/blob/abc123/src/waiting.ts"
+      },
+      "alternative": null,
+      "paragraphs": [
+        "On Christmas morning a carriage stopped outside the house. Three spirits climbed down, followed by a ledger wearing a little scarf of its own. A few pages were missing. Past put down the pen. “We shall confine ourselves,” he said, “to what we can actually see.”",
+        "The fog declined to provide a stack trace. Outside, the bells began to ring, first one, then half the town. There will be time enough for another page. You get to choose what goes on it."
+      ],
+      "excerpt": "The fog declined to provide a stack trace.",
+      "assisted": false
+    }
+  }
+}

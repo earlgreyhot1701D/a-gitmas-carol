@@ -1,0 +1,1 @@
+Read AGENTS.md and README.md. Work only on Block 3 (Search). Read P3 in PRD.md and T3 in ACCEPTANCE.md plus related specs. Confirm approval and dependencies before edits. Report evidence and unresolved risks, then stop.
