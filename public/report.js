@@ -95,6 +95,7 @@
   }
 
   async function run() {
+    window.GitmasInfoTooltips.install(document, window);
     const params = new URLSearchParams(location.search);
     const fixture = params.get('fixture') || 'complete';
     const allowed = new Set(['complete', 'empty', 'partial', 'unavailable', 'live', 'sample']);
@@ -103,11 +104,25 @@
     if (selected === 'live') {
       model = window.parent.carolReport;
       if (!model) { location.replace('/'); return; }
+      window.carolReport = model;
     } else {
       const response = await fetch(selected === 'sample' ? '/sample.json' : `/fixtures/${selected}.json`);
       if (!response.ok) throw new Error('The local fixture could not be opened.');
       model = await response.json();
     }
+    document.body.dataset.reportFixture = selected;
+    const shareLabel = selected === 'live' ? 'Share my Carol ↗' : 'Share sample ↗';
+    for (const id of ['share-report', 'share-morning']) {
+      const button = document.getElementById(id);
+      button.textContent = shareLabel;
+      button.hidden = false;
+    }
+
+    function clearParentReport() {
+      if (window.parent !== window) window.parent.carolReport = null;
+    }
+    document.getElementById('report-home').addEventListener('click', clearParentReport);
+    document.getElementById('try-another-username').addEventListener('click', clearParentReport);
 
     const lines = model.story.opening.split('\n');
     text('opening-first', lines[0]);
@@ -130,8 +145,8 @@
     text('summary-present', summaryCount(model.ghosts.present, 'repository', 'repositories'));
     text('summary-future', summaryCount(model.ghosts.future, 'file', 'files'));
     text('between', model.betweenCount === null
-      ? 'Between Ghosts: count unavailable'
-      : `Between Ghosts: ${countNoun(model.betweenCount, 'repository', 'repositories')}`);
+      ? 'Count unavailable'
+      : ` ${countNoun(model.betweenCount, 'repository', 'repositories')}`);
 
     renderRows('past-list', model.ghosts.past, model.asOf, 'past');
     renderRows('present-list', model.ghosts.present, model.asOf, 'present');
@@ -153,7 +168,6 @@
       }
     }
 
-    text('christmas-headline', model.story.christmasMorning.headline);
     const morning = model.story.christmasMorning;
     const epilogue = document.getElementById('epilogue');
     for (const passage of morning.paragraphs || []) {
@@ -171,21 +185,9 @@
       const href = safeGitHubHref(action.href);
       if (href) {
         link.href = href;
-        link.textContent = action.label;
+        link.textContent = 'Revisit a project';
         link.hidden = false;
       }
-    }
-
-    const saveLink = document.getElementById('save-image-link');
-    if (selected === 'live') {
-      saveLink.href = '/export.html?fixture=live';
-      const home = document.getElementById('return-home');
-      home.hidden = false;
-      home.target = '_top';
-    }
-    if (selected === 'sample') {
-      saveLink.href = '/export.html?fixture=sample';
-      document.getElementById('return-home').hidden = false;
     }
 
     const partial = model.repoStatus === 'partial' || model.searchStatus === 'partial';

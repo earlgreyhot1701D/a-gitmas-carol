@@ -8,6 +8,9 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 test('real sharing build preserves the homepage on repeated builds',t=>{
   const cwd=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'gitmas-build-'));
   t.after(()=>fs.rmSync(cwd,{recursive:true,force:true}));
+  const manifestLink='<link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials">';
+  assert.equal(read('partials/head.html').split(manifestLink).length,2);
+  assert.equal(read('public/index.html').split(manifestLink).length,2);
   for(const file of ['scripts/share.mjs','public/index.html','partials/head.html','partials/about.html']){
     fs.mkdirSync(path.dirname(path.join(cwd,file)),{recursive:true});
     fs.copyFileSync(path.join(root,file),path.join(cwd,file));
@@ -18,7 +21,7 @@ test('real sharing build preserves the homepage on repeated builds',t=>{
   }
   const html=build();
   assert.equal(build(),html);
-  for(const token of ['charset="utf-8"','name="viewport"','/report.css','/home.css','/about.css','<title>','href="https://gitmas.lol/"','property="og:image" content="https://gitmas.lol/social/GitmasSocial.png"','name="twitter:image" content="https://gitmas.lol/social/GitmasSocial.png"','https://clewlabs.org/','/analytics.js']){
+  for(const token of ['charset="utf-8"','name="viewport"','/report.css','/home.css','/about.css','<title>',manifestLink,'href="https://gitmas.lol/"','property="og:image" content="https://gitmas.lol/social/GitmasSocial.png"','name="twitter:image" content="https://gitmas.lol/social/GitmasSocial.png"','https://clewlabs.org/','/analytics.js']){
     assert.equal(html.split(token).length,2,token);
   }
   for(const [,url] of html.matchAll(/(?:src|href)="(\/[^"]+)"/g))assert.ok(fs.existsSync(path.join(root,'public',url)),url);
@@ -28,9 +31,20 @@ test('real sharing build preserves the homepage on repeated builds',t=>{
   for(const page of [html,read('public/index.html'),read('public/report.html')]){
     assert.doesNotMatch(page,/buymeacoffee|buy me a coffee/i);
     assert.match(page,/Clew Labs/);
-    assert.match(page,/Cloudflare/);
+    assert.match(page,/No AI service processes your report/);
   }
 });
+
+test('Vercel upload allowlist excludes private roots and credential files',()=>{
+  const patterns=read('.vercelignore').split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  assert.ok(patterns.includes('/*'));
+  assert.deepEqual(
+    patterns.filter(pattern=>/^![^/]+$/.test(pattern)).sort(),
+    ['!api','!partials','!public','!scripts','!src']
+  );
+  for(const pattern of ['.env','.env.*','*.pem','*.key'])assert.ok(patterns.includes(pattern),pattern);
+});
+
 test('analytics only loads for clean homepage visits',()=>{
   function scripts(url,referrer='',embedded=false){
     const out=[];

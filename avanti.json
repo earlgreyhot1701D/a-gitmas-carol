@@ -1,6 +1,6 @@
 {
   "projectName": "A Gitmas Carol",
-  "lastUpdated": "2026-12-20T04:13:06.853Z",
+  "lastUpdated": "2026-12-20T11:10:37.6056778-08:00",
   "steps": [
     {
       "id": 1,
@@ -45,12 +45,12 @@
     {
       "id": 9,
       "name": "Block 8 · Hosted adapter",
-      "state": "in_progress"
+      "state": "done"
     },
     {
       "id": 10,
       "name": "Block 9 · Release QA",
-      "state": "planned"
+      "state": "in_progress"
     },
     {
       "id": 11,

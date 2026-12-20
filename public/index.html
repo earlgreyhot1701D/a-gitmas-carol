@@ -6,29 +6,49 @@
   <link rel="stylesheet" href="/report.css">
   <link rel="stylesheet" href="/home.css">
   <!-- gitmas:head -->
-  <title>A Gitmas Carol | Three ghosts. One year of code.</title>
-  <meta name="description" content="Meet the three ghosts of your public GitHub repositories.">
-  <link rel="canonical" href="/">
-  <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/about.css">
-  <meta name="theme-color" content="#090a0b">
-  <!-- /gitmas:head -->
+<title>A Gitmas Carol | Three ghosts. One year of code.</title>
+<meta name="description" content="Meet the three ghosts of your public GitHub repositories. See what you left behind, what’s active and which TODOs still haunt your code.">
+<link rel="canonical" href="https://gitmas.lol/">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png">
+<link rel="apple-touch-icon" href="/icons/icon180.png">
+<link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials">
+<link rel="stylesheet" href="/about.css">
+<meta name="theme-color" content="#090a0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Gitmas Carol">
+<meta property="og:description" content="What haunts your GitHub? Let three ghosts tell your year in code.">
+<meta property="og:url" content="https://gitmas.lol/">
+<meta property="og:image" content="https://gitmas.lol/social/GitmasSocial.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Victorian archivist, a lantern bearing engineer and a hooded ghost beside the title A Gitmas Carol.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Gitmas Carol">
+<meta name="twitter:description" content="What haunts your GitHub?">
+<meta name="twitter:image" content="https://gitmas.lol/social/GitmasSocial.png">
+<meta name="twitter:image:alt" content="Three engraved ghosts and a glowing Git branch lantern.">
+
+<!-- /gitmas:head -->
 </head>
 <body>
+  <nav class="site-navigation home-navigation" aria-label="Site navigation">
+    <button class="about-trigger" type="button" data-dialog-open="about-dialog" aria-haspopup="dialog" aria-controls="about-dialog">About <span aria-hidden="true">ⓘ</span></button>
+  </nav>
   <main class="home">
     <section class="hero" aria-labelledby="masthead">
       <img class="hero-art" src="/art/hero.webp" alt="" width="640" height="640">
       <div class="hero-copy">
         <p class="kicker">A Gitmas Carol</p>
         <h1 id="masthead">Three ghosts.<br>One year of code.</h1>
-        <p class="lede">Your year on GitHub, recounted by three Christmas spirits with an alarming knowledge of your unfinished business.</p>
+        <p class="lede">Rediscover the projects you left behind, celebrate what you're building, and uncover the promises still hiding in your code.</p>
         <form id="username-form" novalidate>
           <label for="username">GitHub username</label>
           <div class="form-row">
             <input id="username" name="username" type="text" inputmode="text" autocomplete="username" maxlength="39" placeholder="octocat" aria-describedby="form-help form-error">
             <button type="submit">Summon the ghosts</button>
           </div>
-          <p id="form-help">Public individual accounts only. AI selection is off. See About for details.</p>
+          <p id="form-help">Public individual accounts only. See About for privacy and AI details.</p>
           <p id="form-error" class="form-error" role="alert"></p>
         </form>
         <button class="sample-action" id="sample-action" type="button">View sample report</button>
@@ -38,14 +58,38 @@
   <footer>
     <p class="gift">A Christmas gift for the people who make things.<br>With love, from Clew Labs.</p>
     <!-- gitmas:about -->
-    <details id="about">
-  <summary>About A Gitmas Carol</summary>
-  <p>I keep telling my repositories I’ll come back. This Christmas, three ghosts came to check.</p>
-  <p>I’m Shara, the builder behind <a href="https://clewlabs.org/">Clew Labs</a>. Inspired by Charles Dickens, A Gitmas Carol looks at public GitHub projects and the TODOs and STUBs we leave behind.</p>
-  <p>Stories use curated passages. AI selection is off. If enabled, Cloudflare Workers AI will receive the year, counts, coverage and passage IDs to choose a reading. Your username, repository names and code stay out of the prompt.</p>
-</details>
-    <!-- /gitmas:about -->
+<dialog id="about-dialog" class="site-dialog about-dialog" aria-labelledby="about-title">
+  <div class="dialog-panel">
+    <header class="dialog-header">
+      <h2 id="about-title">About A Gitmas Carol</h2>
+      <button class="dialog-close" type="button" data-dialog-close data-dialog-initial-focus aria-label="Close About dialog">×</button>
+    </header>
+  <p>I keep telling my repositories I'll come back. This Christmas, three ghosts came to check.</p>
+  <p>Inspired by Charles Dickens, A Gitmas Carol is a Christmas gift for developers, an opportunity to rediscover old projects, celebrate recent work and revisit unfinished ideas.</p>
+  <h3>Your privacy</h3>
+  <ul>
+    <li>No GitHub sign in required.</li>
+    <li>Only public repositories are examined.</li>
+    <li>Your story is selected from 24 handcrafted readings.</li>
+    <li>No AI service processes your report.</li>
+    <li>Vercel Web Analytics helps us understand homepage traffic.</li>
+    <li>You decide whether to share your results.</li>
+  </ul>
+  <p class="about-manners">The ghosts have excellent manners.</p>
+  <div class="about-author">
+    <img class="about-portrait" src="/art/author.webp" alt="Illustrated portrait of L. Cordero" width="80" height="80" loading="lazy" decoding="async">
+    <div class="about-author-details">
+      <p class="about-author-name">L. Cordero</p>
+      <p>Creator of A Gitmas Carol</p>
+      <p><a href="https://clewlabs.org/">Clew Labs</a></p>
+    </div>
+  </div>
+  </div>
+</dialog>
+
+<!-- /gitmas:about -->
   </footer>
+  <script src="/dialogs.js"></script>
   <script defer src="/analytics.js"></script>
   <script src="/home.js"></script>
 </body>

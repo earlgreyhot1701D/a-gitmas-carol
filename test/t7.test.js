@@ -77,6 +77,40 @@ test('behavior: submitted usernames stay out of report URLs and valid submit pos
   assert.equal(location.href, '/report.html?fixture=sample');
 });
 
+test('behavior: sample remains available after the live API is unavailable', async () => {
+  const js = await readFile(join(root, 'public', 'home.js'), 'utf8');
+  let submitHandler;
+  let sampleHandler;
+  const location = { href: '' };
+  const input = { value: 'octocat', focus() {} };
+  const error = { textContent: '' };
+  const submit = { disabled: false };
+  const form = {
+    querySelector() { return submit; },
+    addEventListener(name, handler) { if (name === 'submit') submitHandler = handler; }
+  };
+  const sampleButton = { addEventListener(name, handler) { if (name === 'click') sampleHandler = handler; } };
+  const document = {
+    getElementById(id) {
+      return { 'username-form': form, username: input, 'form-error': error, 'sample-action': sampleButton }[id];
+    },
+    body: { replaceChildren() {}, style: {} }
+  };
+  let calls = 0;
+  const fetch = async () => {
+    calls += 1;
+    throw new Error('offline fixture');
+  };
+  vm.runInNewContext(js, { document, location, fetch });
+
+  await submitHandler({ preventDefault() {} });
+  assert.match(error.textContent, /could not reach GitHub.*view the sample/i);
+  assert.equal(submit.disabled, false);
+  sampleHandler();
+  assert.equal(location.href, '/report.html?fixture=sample');
+  assert.equal(calls, 1);
+});
+
 test('behavior: sample export requests /sample.json and identifies the dated sample', async () => {
   const js = await readFile(join(root, 'public', 'export.js'), 'utf8');
   let requestedUrl = '';
@@ -87,9 +121,10 @@ test('behavior: sample export requests /sample.json and identifies the dated sam
     createLinearGradient() { return { addColorStop() {} }; }
   };
   const canvas = { width:1600, height:900, getContext(){ return context; }, toDataURL(){ return 'data:image/png;base64,AA'; } };
-  const download = { addEventListener() {}, hidden:false };
+  const download = { addEventListener() {}, hidden:false, parentElement:{hidden:false} };
   const document = {
     fonts: { load: async () => [] },
+    body: { classList:{toggle() {}} },
     getElementById(id) { return id === 'export-canvas' ? canvas : download; },
     createElement() { return { href:'', download:'', click() {} }; }
   };
@@ -119,8 +154,8 @@ test('behavior: sample export requests /sample.json and identifies the dated sam
 test('sample report has an accessible homepage return and SHARING markers', async () => {
   const html = await readFile(join(root, 'public', 'report.html'), 'utf8');
   const index = await readFile(join(root, 'public', 'index.html'), 'utf8');
-  assert.match(html, /id="return-home"/);
-  assert.match(html, /Return to homepage/);
+  assert.match(html, /id="report-home"[^>]+href="\/" target="_top"/);
+  assert.match(html, /← Home/);
   assert.match(html, /<!-- gitmas:about -->[\s\S]*<!-- \/gitmas:about -->/);
   assert.match(index, /<!-- gitmas:head -->[\s\S]*<!-- \/gitmas:head -->/);
   assert.match(index, /<!-- gitmas:about -->[\s\S]*<!-- \/gitmas:about -->/);

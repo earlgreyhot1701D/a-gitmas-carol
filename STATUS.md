@@ -2,16 +2,16 @@
 
 | Block | Check | State | Evidence and remaining risk |
 |---|---|---|---|
-| 0 Precheck | T0 | done | Precheck accepted. Fusion Standard, Spec 1.2 and tracker vocabulary verified. Account settings remain T8 and T9. |
+| 0 Precheck | T0 | done | Precheck accepted. Fusion Standard, Spec 1.2 and tracker vocabulary verified. Remaining account/release checks are carried into T9. |
 | 1 Art review | T1 | done | Owner approved public display of existing WebP artwork, icons and social preview. Source masters remain private; the MIT code-license boundary and bundled SIL Open Font License terms are unchanged. Static silhouette checks passed independently at 320 and 390 px; final third-party-rights and sweepstakes/entry clearance remain T9/T10 checks. |
-| 2 Repositories | T2 | done | Native Node implementation; `node --test test\\t2.test.js` PASS 10/10 on Node v24.11.1. Public-owner filtering, deduplicated totals, year clamp, UTC age bands and sorting verified with fixtures. No live GitHub request; live availability/quota remain for T8. A full fifth page is explicitly partial. |
-| 3 Search | T3 | done | Mocked T3 suite PASS 10/10; combined T2/T3 regression PASS 20/20. Two marker calls, 100-hit limits, allowlist intersection, conservative matching and partial/unavailable status verified. Live GitHub availability and quotas remain for T8. |
+| 2 Repositories | T2 | done | Native Node implementation; `node --test test\\t2.test.js` PASS 10/10 on Node v24.11.1. Public-owner filtering, deduplicated totals, year clamp, UTC age bands and sorting verified with fixtures. Product owner records independent acceptance of live GitHub integration at Block 8 closure. A full fifth page is explicitly partial. |
+| 3 Search | T3 | done | Mocked T3 suite PASS 10/10; combined T2/T3 regression PASS 20/20. Two marker calls, 100-hit limits, allowlist intersection, conservative matching and partial/unavailable status verified. Product owner records independent acceptance of live GitHub integration at Block 8 closure. |
 | 4 Story | T4 | done | Correction PASS; reportYear later than snapshot UTC year is rejected at classification and report assembly; valid 2026 year-end clamp remains. Victorian opening is deterministic and exact UTC snapshot remains in metadata. Full `node --test` regression PASS 33/33. |
 | 5 Local report | T5 | done | Block 5 approved. Fresh Chromium captures at 320x568, 390x844, 1024x768, 1366x768, 1440x900 and 1920x1080 plus empty/partial 390x844; every measured viewport had no horizontal overflow. Visually inspected viewport and full-page PNGs in `test-results/block5-visual/`. Targeted `test/t5.test.js` PASS 10/10; full suite PASS 87/87. Exact opening remains in the model; rendered first sentence plus separate username/year follows the approved non-repetition refinement. |
 | 6 Export | T6 | done | Block 6 approved. Christmas Edition export composition and row-divider correction are reconciled here; superseded pending-approval text is removed. |
 | 7 Homepage | T7 | done | Homepage, synthetic sample route, About links and Vercel Analytics hook completed. Submitted usernames never enter report URLs or fixture identity; sample export uses public/sample.json; sample-only homepage return is present. 58/58 T2–T8 regressions pass. |
-| 8 Hosted adapter | T8 | in_progress | Owner-approved local initial commit preparation. Exactly 105 eligible project files were staged and reviewed; no credentials or personal contact patterns were found in included files, and `.env`, source masters, `press/` and `references/` are excluded. Owner approval for public display of existing WebP artwork, icons and social preview is recorded; MIT code scope and font terms are preserved. `node --test` PASS 87/87; Avanti CLI PASS with 11 steps (8 done, 1 in progress, 2 planned). HTTPS `origin` is configured; no push or deployment. Hosted privacy, provider, spending, disclosure and release checks remain pending. |
-| 9 Release QA | T9 | planned | Pending |
+| 8 Hosted adapter | T8 | done | Closed under explicit owner approval with documented deferred verification. Owner-reported independent acceptance: live GitHub integration; navigation and sharing; editorial storytelling; About and privacy disclosure; analytics event delivery; inspected analytics payload limited to homepage URL, empty referrer and script version. The credentialed manifest link is applied in the shared head and generated homepage; generated-build regression passes. AI remains disabled and its adapter locked. `node --test` PASS 105/105. Independent local QA for Block 8.6 is owner-reported passed; responsive and mocked-sharing evidence remains recorded above. Four production checks remain unchecked under T9. No deployment, credentials, commit or push. |
+| 9 Release QA | T9 | in_progress | Local QA passed: `node --test` 107/107; focused release/accessibility/sample/share checks 38/38; repeated isolated build; static asset/metadata checks; Git/Vercel exclusion and tracked-filename checks; README local links, LICENSE and deployment docs reviewed. Reused approved Block 8 responsive/keyboard evidence; measured key text contrast 10.36:1–16.74:1 and reduced-motion behavior verified. Sample remains available after mocked API failure. Four hosted/production catchup checks remain unchecked; no credential contents or external services accessed. |
 | 10 Manual entry review | T10 | planned | Pending |
 
 ## Task checklist
@@ -113,12 +113,68 @@
 - [x] Record owner-reported independent authenticated retest: 4 calls, 83 repositories examined, 7 TODO hits, 40 STUB hits and 5 unique verified files.
 - [x] Run focused T3/T8 tests (24/24) and full offline regressions (72/72).
 - [x] Run and record Avanti CLI validation for this correction; `node "$HOME\projects\avanti-clew\project-cli.js" check .` PASS, 11 steps, exactly one in progress.
-- [ ] Confirm hosting configuration and inspect browser/provider logs.
-- [ ] Verify browser and provider logs in trusted preview before public release.
-- [ ] Obtain independent acceptance before Block 9.
+- [x] Block 8.4: update PRD, DESIGN, ACCEPTANCE and DECISIONS with the approved scope and copy.
+- [x] Block 8.4: update only the approved homepage supporting copy; retain headline and CTA.
+- [x] Block 8.4: add ghost supporting lines and accessible viewport-safe tooltips with accurate UTC/search coverage.
+- [x] Block 8.4: update Christmas Morning heading, reflection and safe-action label; preserve story and no-action states.
+- [x] Block 8.4: test all four report fixtures, keyboard activation, Escape, touch activation/dismissal, contrast, typography, overflow and first-viewport layout at six widths.
+- [x] Block 8.4: capture settled desktop/mobile screenshots, including an open tooltip; full `node --test` PASS 92/92.
+- [x] Block 8.4: Avanti CLI PASS; preserve step 9 as `in_progress`.
+- [x] Block 8.4 QA follow-up: position tooltips from clientWidth excluding scrollbars; retain at least 8px side clearance. Unit regression distinguishes innerWidth 320 from clientWidth 305; settled 320x568 browser probe confirmed the tooltip stays within 8px of both edges.
+- [x] Block 8.4 QA follow-up: investigate touch probe with external requests blocked; assert intended hit targets, no repository-link activation on tooltip interactions/scroll. The earlier stale coordinate shifted from y=205 to y=287 while layout settled and hit the mobile #future summary link; after awaiting fonts/images and verifying the point, tooltip tap, blank dismissal and scroll recorded 0 link activations, 0 popups and 0 external request attempts.
+- [x] Block 8.4 QA follow-up: remove AI status from form helper while keeping public-account eligibility and About disclosures. Exact helper text is covered by `test/t8.4.test.js`; About retains AI state and prompt-data disclosure.
+- [x] Block 8.4 QA follow-up: `node --test` PASS 92/92; settled local Chrome touch QA at 320x568 PASS with external requests blocked, target checks, no link activation and at least 8px tooltip clearance; Avanti CLI PASS with 11 steps (8 done, Block 8 in progress, 2 planned). Temporary preview and debugger stopped; ports 4173 and 9222 confirmed closed.
+- [x] About/privacy refinement: update P7 in PRD, DESIGN and ACCEPTANCE; record owner approval, alternatives and the audit-only analytics decision in DECISIONS.md before implementation.
+- [x] About/privacy refinement: replace public author display with L. Cordero and use the exact approved copy and supplied cropped portrait; preserve LICENSE/NOTICE, omit donation links and make no synthetic-fixture edits.
+- [x] About/privacy refinement: regenerate the homepage from `partials/about.html`; verify homepage/report parity, collapsed default state, public author details, and 80px desktop / 64px mobile portrait dimensions. The sharing build regression remains repeatable.
+- [x] About/privacy refinement: verify 1440x900 desktop and 390x844 mobile, no horizontal overflow, keyboard focus plus Enter/Space disclosure control, and contrast (ivory 16.74:1, brass 10.36:1 on ink).
+- [x] About/privacy refinement: capture and inspect expanded About screenshots at `test-results/about/about-desktop-1440-expanded.png` and `test-results/about/about-mobile-390-expanded.png`; external network requests were blocked and none were attempted.
+- [x] Analytics audit only: compared `public/analytics.js` with Vercel's plain-HTML quickstart. No analytics code or dependency changed; confirm project enablement, actual hosted script path/request, route registration and logs during trusted preview.
+- [x] About/privacy regression: update superseded public-copy assertions; `node --test` PASS 98/98. Preview server stopped; port 4173 is closed.
+
+### Block 8.6 Navigation and sharing (P4/P5/P7; T5/T6/T7/T9)
+
+- [x] Update PRD, DESIGN, ACCEPTANCE, SHARING and RISK with approved navigation, dialog, sharing and privacy behavior.
+- [x] Record Block 8.6 decision, alternatives, approval and scoped files before implementation.
+- [x] Add compact About/Home navigation and shared-source accessible About dialog; preserve approved content and remove footer disclosure.
+- [x] Add shared 1600×900 renderer preview and sharing actions; support sample labeling, native file-share detection, clipboard feedback and safe cancellation.
+- [x] Apply Christmas Morning action hierarchy while preserving the verified action and empty/unavailable states.
+- [x] Add focused tests for navigation, dialog behavior, caption/link copy, API support/failure cases, sample parity and fixed PNG dimensions.
+- [x] Apply the approved sample-caption correction only; exact sample/live copy, dialog disclosure and dated PNG sample identity are covered by focused tests.
+- [x] Verify complete, sample, empty, partial and unavailable fixtures at six viewport sizes and 200%-zoom equivalent with external requests blocked.
+- [x] Capture required settled screenshots and inspect actual PNG; verify no UI controls are rendered into the image.
+- [x] Run `node --test` PASS 105/105; Avanti CLI check PASS (11 steps: 8 done, Block 8 in progress, 2 planned); screenshot inventory and 1600x900 export dimensions verified. Preview server stopped; no temporary browser/server processes remain.
+- [x] Close Block 8 under owner-authorized acceptance with explicit deferred release checks; Block 9 is next actionable.
+
+### Block 8 closure and release catchup
+
+- [x] Apply and locally verify the exact credentialed manifest link in the shared head partial and generated homepage.
+- [x] Record owner-reported independent acceptance and close Block 8 with the four release checks explicitly deferred.
+- [ ] Hosted API response header verification.
+- [ ] Manifest correction verification in production.
+- [ ] Production analytics confirmation.
+- [ ] Final production privacy and security checks.
+
+### Block 9 Release QA (T9)
+
+- [x] Run regression suite and Avanti validation.
+- [x] Verify accessibility, keyboard use, reduced motion, contrast and responsive acceptance; reuse current Block 8 evidence where applicable.
+- [x] Verify the synthetic sample remains available when the API fails.
+- [x] Verify PNG download and sharing behavior.
+- [x] Simulate the production build in an isolated temporary directory.
+- [x] Verify favicon, manifest, robots, sitemap and social metadata/assets.
+- [x] Verify Git and Vercel exclusions and check tracked file names for credential exposure without reading credential files.
+- [x] Review README, LICENSE and deployment documentation.
+- [x] Review release risks, preserve all four deferred hosted checks as unchecked, and prepare launch-readiness findings.
 
 ### P9 future work, no new Avanti ID
 
+- [x] Product owner accepted Block 8.5 visuals and chose all 24 deterministic stories for this release; AI remains disabled, with the dormant adapter and safeguards preserved.
+- [x] Block 8.5 package dry run verified all 14 manifest files and their before-states; applied the approved package only.
+- [x] Block 8.5 regressions: `node --test` PASS 95/95, including 24 reachable local readings and sample/fixture parity.
+- [x] Block 8.5 rendered sample report on desktop 1440px and mobile 390px. All three story paragraphs match `sample.json`; excerpt and blessing match; paragraph gaps match CSS margins (17.84px desktop, 15.30px mobile); no horizontal overflow.
+- [x] Block 8.5 share image verified at 1600x900: the sample excerpt is drawn at y=816 and “God bless us, every commit.” at y=862. Screenshots: `test-results/block8.5/sample-report-desktop-1440.png`, `test-results/block8.5/sample-report-mobile-390.png`, `test-results/block8.5/sample-share-image-1600x900.png`.
+- [x] Block 8.5 visual run used synthetic local fixtures only; 0 external request attempts. Temporary preview and browser stopped; ports 4174 and 9224 are closed.
 - [x] Specify gift positioning, one voice, grounding and USD 5 total limit.
 - [x] Audit the Christmas Morning passage sets for unsupported personal claims and implications of forgetting, promises or undivided attention; regression coverage rejects those claims across complete, partial, unavailable and empty data.
 - [x] Implement the offline deterministic story and optional reviewed-ID-only selector with rejection of free prose/incompatible IDs and bounded timeout fallback; full offline suite PASS 78/78.
@@ -126,10 +182,17 @@
 - [x] P9.1: add offline theme and scene selection, selector variation coverage, mocked Cloudflare adapter contract and tests; dry run matched all 15 package files, apply completed, full `node --test` PASS 82/82.
 - [x] P9.2: accept Cloudflare native arrays and JSON-string arrays under the same exact four-slot validation; keep the 1500 ms cutoff and local fallback. Independent diagnostics recorded: 10 Cloudflare probes, about 41 Neurons. Revised-prompt replay of live replies accepted Llama synthetic at 4264 ms and 445 ms and personal aggregate at 424 ms. Granite synthetic was valid at 784 ms; personal aggregate was invalid at 4135 ms. Full `node --test` PASS 84/84.
 - [x] Block 8.3 staging reconciliation: repeated build passed; Chromium 320x568, 390x844 and 1440x900 checked sample, home and export with no horizontal overflow; 320 submit bottom 438 and sample 556. Text inventory and disposable `.gitignore` checks passed. Offline analytics guard tests passed. No app or DEV donations found. Full `node --test` PASS 87/87.
-- [ ] Select and approve a provider; activation remains disabled pending provider and privacy/competition review.
-- [ ] Prove the enforceable USD 5 total spending ceiling, zero-overage protection and kill switch before any provider call.
-- [ ] Verify user-facing disclosure accurately identifies the provider and data sent before any provider activation.
-- [ ] Verify hosting configuration and provider logs; no hosting or live checks performed in this offline update.
+- [x] Block 8 hosted preflight: `.gitignore` and `.vercelignore` match environment/credential files, artwork masters, press/private references and local test artifacts; none of the checked paths are tracked. `public/art/` remains included.
+- [x] Block 8 hosted preflight: traced `api/carol.js` through `src/report.js`, `src/story.js`, `src/morning.js` and `src/reading.js` to `src/readings.json`; all 24 deterministic stories are reachable and neither runtime file is excluded.
+- [x] Block 8 hosted preflight: `node --test` PASS 95/95 with live and AI modes disabled; Vercel CLI help confirms the preview target command. No deployment was run.
+- [x] Prepare exact trusted-preview command: `vercel deploy --yes --target=preview`; project settings and `SITE_ORIGIN` remain to be confirmed before execution.
+- [ ] Trusted preview: verify linked Vercel project settings, final deployment file inventory and the deployed 24-story API dependency bundle.
+- [ ] Trusted preview: exercise the hosted API and privacy boundaries; verify no-store/noindex headers, no internal lookup or `searchAllowlist` data in JSON, and no credentials, usernames, repository data or code fragments in browser/server logs.
+- [ ] Trusted preview: verify Vercel Web Analytics is limited to the approved clean homepage visits and sends no personalized payloads or custom events; confirm Hobby allowance.
+- [ ] Obtain final hosted acceptance before Block 9.
+- [ ] Deferred future AI activation: select and approve a provider and complete provider/privacy/competition review; the AI-off release does not require this.
+- [ ] Deferred future AI activation: prove the enforceable USD 5 campaign ceiling, zero-overage protection and emergency shutdown before any provider call.
+- [ ] Deferred future AI activation: verify provider/data disclosure and provider-specific logs before activation. Preserve the existing release lock until all gates pass.
 
 ### Block 9 Release QA
 

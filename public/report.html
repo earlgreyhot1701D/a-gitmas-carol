@@ -8,11 +8,16 @@
   <link rel="stylesheet" href="/report.css">
   <link rel="stylesheet" href="/about.css">
 </head>
-<body>
+<body data-report-fixture="complete">
   <main class="ledger" id="report">
     <header class="opening">
+      <nav class="report-navigation" aria-label="Report navigation">
+        <a id="report-home" href="/" target="_top">← Home</a>
+        <button class="about-trigger" type="button" data-dialog-open="about-dialog" aria-haspopup="dialog" aria-controls="about-dialog">About <span aria-hidden="true">ⓘ</span></button>
+      </nav>
       <h1>A Gitmas Carol</h1>
       <p class="username-year" id="username-year"></p>
+      <button class="share-button share-button-primary share-report" id="share-report" type="button" data-dialog-open="share-dialog" aria-haspopup="dialog" aria-controls="share-dialog" hidden>Share my Carol ↗</button>
       <p class="opening-line" id="opening-first"></p>
       <p class="opening-line opening-second" id="opening-second"></p>
     </header>
@@ -28,8 +33,15 @@
       <article class="ghost" id="past">
         <header class="ghost-heading">
           <img src="/art/past.webp" alt="" width="640" height="640">
-          <h2>Ghost of Commits Past</h2>
+          <div class="ghost-title-row">
+            <h2>Ghost of Commits Past</h2>
+            <span class="info-wrap" data-info-tooltip>
+              <button class="info-button" type="button" aria-label="About Ghost of Commits Past" aria-describedby="tooltip-past" aria-controls="tooltip-past" aria-expanded="false"><span aria-hidden="true">i</span></button>
+              <span class="info-tooltip" id="tooltip-past" role="tooltip" hidden>Repositories whose last push was more than 60 days ago, within this year's ledger. Perhaps one deserves another look. Ages use elapsed UTC days from the report's snapshot.</span>
+            </span>
+          </div>
         </header>
+        <p class="ghost-support">The projects you meant to return to.</p>
         <p class="ghost-dialogue" id="past-dialogue"></p>
         <p class="ghost-count"><span id="past-count"></span></p>
         <ul class="repository-list" id="past-list"></ul>
@@ -39,8 +51,15 @@
       <article class="ghost" id="present">
         <header class="ghost-heading">
           <img src="/art/present.webp" alt="" width="640" height="640">
-          <h2>Ghost of Commits Present</h2>
+          <div class="ghost-title-row">
+            <h2>Ghost of Commits Present</h2>
+            <span class="info-wrap" data-info-tooltip>
+              <button class="info-button" type="button" aria-label="About Ghost of Commits Present" aria-describedby="tooltip-present" aria-controls="tooltip-present" aria-expanded="false"><span aria-hidden="true">i</span></button>
+              <span class="info-tooltip" id="tooltip-present" role="tooltip" hidden>Repositories updated within the past 30 days. A glimpse at what's holding your attention. Ages use elapsed UTC days from the report's snapshot.</span>
+            </span>
+          </div>
         </header>
+        <p class="ghost-support">The work keeping your keyboard warm.</p>
         <p class="ghost-dialogue" id="present-dialogue"></p>
         <p class="ghost-count"><span id="present-count"></span></p>
         <ul class="repository-list" id="present-list"></ul>
@@ -50,8 +69,15 @@
       <article class="ghost" id="future">
         <header class="ghost-heading">
           <img src="/art/future.webp" alt="" width="640" height="640">
-          <h2>Ghost of Commits Yet to Come</h2>
+          <div class="ghost-title-row">
+            <h2>Ghost of Commits Yet to Come</h2>
+            <span class="info-wrap" data-info-tooltip>
+              <button class="info-button" type="button" aria-label="About Ghost of Commits Yet to Come" aria-describedby="tooltip-future" aria-controls="tooltip-future" aria-expanded="false"><span aria-hidden="true">i</span></button>
+              <span class="info-tooltip" id="tooltip-future" role="tooltip" hidden>Files containing TODO or STUB comments in eligible public repositories. A starting point for deciding what comes next. Search is limited to default branches and 100 results per marker; conservative matching and indexing can miss results.</span>
+            </span>
+          </div>
         </header>
+        <p class="ghost-support">The promises you left in your code.</p>
         <p class="ghost-dialogue" id="future-dialogue"></p>
         <p class="ghost-count"><span id="future-count"></span></p>
         <ul class="repository-list" id="future-list"></ul>
@@ -59,7 +85,14 @@
       </article>
     </section>
 
-    <p class="between" id="between"></p>
+    <p class="between">
+      <span>Between Ghosts</span>
+      <span class="info-wrap" data-info-tooltip>
+        <button class="info-button" type="button" aria-label="About Between Ghosts" aria-describedby="tooltip-between" aria-controls="tooltip-between" aria-expanded="false"><span aria-hidden="true">i</span></button>
+        <span class="info-tooltip" id="tooltip-between" role="tooltip" hidden>Repositories last updated 31 to 60 days ago. Still resting. Too early to haunt you. The category uses elapsed UTC days since the latest push at the report snapshot.</span>
+      </span>
+      <span id="between"></span>
+    </p>
 
     <details class="ledger-method" id="ledger-method">
       <summary>How the ghosts decide</summary>
@@ -70,25 +103,77 @@
     </details>
 
     <footer class="christmas-morning">
-      <p class="christmas-kicker">Christmas Morning</p>
-      <h2 id="christmas-headline"></h2>
+      <h2 id="christmas-headline">Christmas Morning</h2>
+      <p class="christmas-reflection">The best part of a second chance is that you get to choose what happens next.</p>
       <div id="epilogue" class="epilogue"></div>
       <p id="story-credit" hidden>Built with Llama · Cloudflare Workers AI selected these passages.</p>
       <p id="christmas-alternative"></p>
-      <a id="christmas-action" hidden></a>
-      <p><a class="save-image-link" id="save-image-link" href="/export.html?fixture=complete">Save image</a></p>
-      <p><a class="save-image-link" id="return-home" href="/" hidden>Return to homepage</a></p>
+      <div class="christmas-actions">
+        <button class="share-button share-button-primary" id="share-morning" type="button" data-dialog-open="share-dialog" aria-haspopup="dialog" aria-controls="share-dialog" hidden>Share my Carol ↗</button>
+        <a class="share-button share-button-secondary" id="christmas-action" hidden>Revisit a project</a>
+        <a class="try-another" id="try-another-username" href="/" target="_top">Try another username</a>
+      </div>
       <p class="closing" id="christmas-closing"></p>
     </footer>
   </main>
   <!-- gitmas:about -->
-<details id="about">
-  <summary>About A Gitmas Carol</summary>
-  <p>I keep telling my repositories I’ll come back. This Christmas, three ghosts came to check.</p>
-  <p>I’m Shara, the builder behind <a href="https://clewlabs.org/">Clew Labs</a>. Inspired by Charles Dickens, A Gitmas Carol looks at public GitHub projects and the TODOs and STUBs we leave behind.</p>
-  <p>Stories use curated passages. AI selection is off. If enabled, Cloudflare Workers AI will receive the year, counts, coverage and passage IDs to choose a reading. Your username, repository names and code stay out of the prompt.</p>
-</details>
+<dialog id="about-dialog" class="site-dialog about-dialog" aria-labelledby="about-title">
+  <div class="dialog-panel">
+    <header class="dialog-header">
+      <h2 id="about-title">About A Gitmas Carol</h2>
+      <button class="dialog-close" type="button" data-dialog-close data-dialog-initial-focus aria-label="Close About dialog">×</button>
+    </header>
+  <p>I keep telling my repositories I'll come back. This Christmas, three ghosts came to check.</p>
+  <p>Inspired by Charles Dickens, A Gitmas Carol is a Christmas gift for developers, an opportunity to rediscover old projects, celebrate recent work and revisit unfinished ideas.</p>
+  <h3>Your privacy</h3>
+  <ul>
+    <li>No GitHub sign in required.</li>
+    <li>Only public repositories are examined.</li>
+    <li>Your story is selected from 24 handcrafted readings.</li>
+    <li>No AI service processes your report.</li>
+    <li>Vercel Web Analytics helps us understand homepage traffic.</li>
+    <li>You decide whether to share your results.</li>
+  </ul>
+  <p class="about-manners">The ghosts have excellent manners.</p>
+  <div class="about-author">
+    <img class="about-portrait" src="/art/author.webp" alt="Illustrated portrait of L. Cordero" width="80" height="80" loading="lazy" decoding="async">
+    <div class="about-author-details">
+      <p class="about-author-name">L. Cordero</p>
+      <p>Creator of A Gitmas Carol</p>
+      <p><a href="https://clewlabs.org/">Clew Labs</a></p>
+    </div>
+  </div>
+  </div>
+</dialog>
 <!-- /gitmas:about -->
+<dialog id="share-dialog" class="site-dialog sharing-dialog" aria-labelledby="share-title">
+  <div class="dialog-panel share-panel">
+    <header class="dialog-header">
+      <h2 id="share-title">Share your Carol</h2>
+      <button class="dialog-close" type="button" data-dialog-close data-dialog-initial-focus aria-label="Close sharing dialog">×</button>
+    </header>
+    <p class="share-sample-label" id="share-sample-label" hidden>Sample report · fictional data</p>
+    <p class="share-privacy" id="share-privacy">Your card includes public repository details. Review it before sharing.</p>
+    <div class="share-preview-frame">
+      <iframe id="share-preview" title="Preview of the current 1600 by 900 A Gitmas Carol PNG"></iframe>
+    </div>
+    <div class="share-copy">
+      <p class="share-copy-label">Caption</p>
+      <p class="share-caption" id="share-caption"></p>
+      <p class="share-link">Gitmas link: <span id="share-link-display">https://gitmas.lol</span></p>
+    </div>
+    <div class="share-actions">
+      <button class="share-button share-button-secondary" id="download-png" type="button" disabled>Download PNG</button>
+      <button class="share-button share-button-secondary" id="native-share" type="button" hidden>Share</button>
+      <button class="share-button share-button-secondary" id="copy-caption" type="button">Copy caption</button>
+      <button class="share-button share-button-secondary" id="copy-link" type="button">Copy Gitmas link</button>
+    </div>
+    <p class="share-status" id="share-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+</dialog>
+<script src="/dialogs.js"></script>
+<script src="/sharing.js"></script>
+<script src="/tooltips.js"></script>
   <script src="/report.js"></script>
 </body>
 </html>

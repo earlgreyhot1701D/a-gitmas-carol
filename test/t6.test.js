@@ -18,6 +18,7 @@ test('export renderer uses fixtures only and includes gitmas.lol', async () => {
   assert.match(js, /1600/);
   assert.match(js, /900/);
   assert.match(js, /\/fixtures\/\$\{selected\}\.json/);
+  assert.match(js, /SAMPLE REPORT · 15 DECEMBER 2026 UTC/);
   assert.match(js, /gitmas\.lol/);
   assert.match(js, /toDataURL\('image\/png'\)/);
   assert.doesNotMatch(js, /innerHTML|eval\(/);
@@ -28,10 +29,12 @@ test('export renderer uses fixtures only and includes gitmas.lol', async () => {
   assert.match(js, /400 18px "IBM Plex Mono"/);
 });
 
-test('report provides a local save image preview link', async () => {
+test('report provides the shared local PNG preview from its sharing dialog', async () => {
   const html = await readFile(join(root, 'public', 'report.html'), 'utf8');
-  assert.match(html, /Save image/);
-  assert.match(html, /\/export\.html\?fixture=complete/);
+  const sharing = await readFile(join(root, 'public', 'sharing.js'), 'utf8');
+  assert.match(html, /id="share-report"/);
+  assert.match(html, /data-dialog-open="share-dialog"/);
+  assert.match(sharing, /\/export\.html\?fixture=\$\{encodeURIComponent\(fixture\)\}&embed=1/);
 });
 
 test('export matches the reference composition and UTC date format', async () => {

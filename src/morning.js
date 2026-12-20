@@ -1,5 +1,6 @@
 'use strict';
 
+const {reading} = require('./reading');
 const {dialogue}=require('./scenes');
 const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 const repos = n => plural(n, 'repository', 'repositories');
@@ -50,14 +51,8 @@ function compose(report, ids) {
   const slots=choices(report);
   const selected=Array.isArray(ids)&&ids.length===4&&new Set(ids).size===4&&
     slots.every((s,i)=>typeof ids[i]==='string'&&Object.hasOwn(s,ids[i]));
-  const key=[report.year,report.betweenCount,...['past','present','future'].map(k=>report.ghosts[k].total)].join('/');
-  function pick(slot,i){
-    let h=2166136261;
-    for(const ch of i+'/'+key)h=Math.imul(h^ch.charCodeAt(0),16777619);
-    h=Math.imul(h^(h>>>16),0x85ebca6b);
-    return Object.values(slot)[((h^(h>>>13))>>>0)%Object.keys(slot).length];
-  }
-  const [opening,observation,excerpt,end]=slots.map((s,i)=>selected?s[ids[i]]:pick(s,i));
+  if (!selected) return reading(report);
+  const [opening,observation,excerpt,end]=slots.map((slot,i)=>slot[ids[i]]);
   return {paragraphs:[opening+' '+observation,excerpt+' '+end],excerpt,assisted:selected};
 }
 module.exports={compose,choices};
