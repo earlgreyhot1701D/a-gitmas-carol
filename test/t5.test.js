@@ -55,6 +55,38 @@ test('report styles provide three columns, mobile stacking and visible keyboard 
   assert.match(css, /@media \(max-width: 760px\)/);
   assert.match(css, /grid-template-columns: 1fr/);
   assert.match(css, /a:focus-visible/);
+});
+
+test('report header uses the approved desktop and mobile spacing', async () => {
+  const css = await readFile(join(root, 'public', 'report.css'), 'utf8');
+  assert.match(css, /\.username-year\s*\{\s*margin: 8px 0 0;/);
+  assert.match(css, /\.share-report\s*\{\s*margin: 16px auto 24px;\s*\}/);
+  assert.match(
+    css,
+    /@media \(max-width: 760px\)[\s\S]*?\.opening\s*\{\s*margin-bottom: 18px;\s*\}/
+  );
+  assert.match(
+    css,
+    /@media \(max-width: 760px\)[\s\S]*?\.share-report\s*\{\s*margin: 12px auto 18px;/
+  );
+  assert.match(
+    css,
+    /@media \(max-width: 760px\)[\s\S]*?\.ghost-summary\s*\{[^}]*border-top: 1px solid var\(--gold\);/
+  );
+  assert.match(css, /\.ghost-columns\s*\{[^}]*border-top: 1px solid var\(--gold\);/);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.ghost-columns\s*\{[^}]*border-top: 0;/);
+  assert.match(
+    css,
+    /@media \(max-width: 360px\)[\s\S]*?\.opening\s*\{\s*margin-bottom: 18px;\s*\}/
+  );
+  assert.match(
+    css,
+    /@media \(max-width: 360px\)[\s\S]*?\.share-report\s*\{\s*min-height: 40px;\s*margin: 12px auto 18px;/
+  );
+  assert.match(
+    css,
+    /@media \(max-width: 360px\)[\s\S]*?\.ghost-summary a\s*\{[^}]*padding-block: 0;[^}]*min-height: 44px;/
+  );
   assert.match(css, /overflow-wrap: anywhere/);
   assert.match(css, /font-size: 16px/);
   assert.match(css, /clamp\(160px, 21vh, 190px\)/);

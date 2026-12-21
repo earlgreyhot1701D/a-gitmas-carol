@@ -95,7 +95,7 @@ a:focus-visible {
 }
 
 .opening {
-  margin: 0 auto 18px;
+  margin: 0 auto 24px;
   max-width: 980px;
   text-align: center;
 }
@@ -142,7 +142,7 @@ a:focus-visible {
 }
 
 .username-year {
-  margin: 8px 0 4px;
+  margin: 8px 0 0;
   color: var(--gold);
   font-family: "Source Sans 3", system-ui, sans-serif;
   font-size: var(--username-year-size);
@@ -195,7 +195,7 @@ a:focus-visible {
 }
 
 .share-report {
-  margin: 8px auto 0;
+  margin: 16px auto 24px;
 }
 
 .opening-line {
@@ -646,7 +646,7 @@ a:focus-visible {
     padding: 16px 16px 28px;
   }
   .opening {
-    margin-bottom: 10px;
+    margin-bottom: 18px;
   }
   .report-navigation {
     margin: -4px 0 4px;
@@ -658,11 +658,15 @@ a:focus-visible {
   .opening-line {
     font-size: 16px;
   }
+  .share-report {
+    margin: 12px auto 18px;
+  }
 
   .ghost-summary {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
+    border-top: 1px solid var(--gold);
     margin: 8px 0 10px;
   }
 
@@ -693,6 +697,7 @@ a:focus-visible {
   .ghost-columns {
     grid-template-columns: 1fr;
     gap: 18px;
+    border-top: 0;
     padding: 10px 0 18px;
   }
   .ghost + .ghost {
@@ -745,22 +750,28 @@ a:focus-visible {
 @media (max-width: 360px) {
   .ledger {
     padding-inline: 12px;
+    padding-top: 8px;
   }
   .report-navigation {
     min-height: 34px;
+    margin: -4px 0 0;
   }
   .opening h1 {
     font-size: 32px;
+    margin-bottom: 0;
+  }
+  .username-year {
+    margin-top: 0;
   }
   .opening-line {
     font-size: 15px;
   }
   .opening {
-    margin-bottom: 6px;
+    margin-bottom: 18px;
   }
   .share-report {
     min-height: 40px;
-    margin-top: 2px;
+    margin: 12px auto 18px;
     padding-block: 6px;
   }
   .ghost-summary {
@@ -768,10 +779,12 @@ a:focus-visible {
     margin: 4px 0 4px;
   }
   .ghost-columns {
-    padding-top: 4px;
+    padding-top: 0;
   }
   .ghost-summary a {
     padding-inline: 2px;
+    padding-block: 0;
+    min-height: 44px;
   }
   .ghost-summary span {
     font-size: 11px;

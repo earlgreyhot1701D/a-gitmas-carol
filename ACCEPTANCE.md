@@ -60,6 +60,21 @@ Release catchup checklist — each item remains open until verified for producti
 - Production analytics confirmation.
 - Final production privacy and security checks.
 
+Prompt 13 local implementation — Shara approved the visual polish on 20 December 2026. Block 9 remains in progress pending four hosted release checks:
+- [x] Pre-change baseline: `npm run lint` passed and `node --test` passed 111/111; `npm run format:check` reported 47 existing formatting warnings before Prompt 13 edits.
+- [x] Confirm desktop report-header gaps of 16px/24px/24px and mobile gaps of 12px/18px/18px, without changing type or hiding first-screen results; Chromium measurements matched the targets.
+- [x] Verify quiet layered snowfall on homepage/report only, mobile density reduction, pause/resume, hidden-document pause, reduced-motion behavior, pointer transparency, accessibility, and no duplicate animation loop. The native button toggled from “Pause snow” to “Resume snow”; reduced-motion and visibility behavior passed the controller checks.
+- [x] At 320, 390, 1024, 1366, 1440 and 1920 CSS px plus a 200%-zoom-equivalent viewport, verify no overflow, obscured content, first-screen regression, keyboard/click interference or console errors; capture settled screenshots and provide a local preview. The native control is keyboard-focusable with visible focus; trusted Enter/Space activation was not independently exercised.
+- [x] Verify export page and generated/downloaded 1600 × 900 PNG remain snowfall-free; run regressions, lint, targeted formatting and Avanti validation. `node --test` passed 114/114, lint passed with zero warnings, targeted Prettier passed, and `npx prettier --check --end-of-line auto .` passed. The default format check reports 46 Windows line-ending warnings; do not normalize unrelated files. Preserve the four hosted checks as open.
+
+Screenshots: `test-results/prompt13/homepage-desktop-1440x900.png`, `report-desktop-1440x900.png`, `report-mobile-320x568.png`, `report-mobile-390x844.png`, and `report-zoom-equivalent-640x384.png`. The preview at `http://127.0.0.1:4173/report.html?fixture=sample` was stopped after approval. Trusted Enter/Space activation was not independently exercised.
+
+Prompt 14 Victorian Specter favicon — keep Block 9 in progress:
+- [x] Verify all seven replacement assets: `favicon.ico` is a valid 32×32 24-bit DIB frame; all six PNGs have valid chunk CRCs and match 16, 32, 48, 180, 192 and 512 square dimensions.
+- [x] Preserve filenames and metadata; confirm manifest/HTML references and that `scripts/share.mjs` does not generate icon assets.
+- [x] Run targeted favicon/reference regressions (7/7), lint (zero errors/warnings) and Avanti validation (9 done, 1 in progress, 1 planned).
+- [x] Commit favicon assets, push `ui/winter-polish`, open PR [#3](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/3) against `main`, and verify GitHub Actions `test` passed. Vercel preview checks passed; no production deployment, merge or manual deploy.
+
 ## T10 | Manual entry review | P5
 
 Independent after T6. Review ENTRY.md and actual card with Shara. Flag missing checks. Never post, automate participation or mark entry submitted on her behalf.

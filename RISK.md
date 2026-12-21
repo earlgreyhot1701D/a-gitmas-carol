@@ -11,6 +11,7 @@
 | Cropped output | Medium | High | Pixel dimensions and mobile QA, T6 T9 |
 | Public repository details shared unintentionally | Medium | High | Show current rendered PNG before explicit download/share; keep native share user-initiated, add the approved privacy reminder, and test that no personalized URL is copied |
 | Scope drift | Medium | High | IDs, approvals and review, T0 |
+| Snowfall distracts from report content or wastes battery | Low | Medium | Keep particles sparse and pointer-transparent, reduce mobile density, stop the animation when hidden or paused, disable it for reduced-motion preferences, and verify responsive screenshots and one-loop behavior in T9 |
 
 Critical unresolved risks block affected releases. Record remaining risk and owner in STATUS. Shara approves scope and entry. Copilot reports evidence.
 
