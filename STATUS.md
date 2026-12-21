@@ -220,6 +220,13 @@
 - [x] Run regression tests, lint, targeted formatting and Avanti checks; preserve all four hosted checks and Block 9 as in progress. `--end-of-line auto` confirms the unchanged repository formatting passes.
 - [x] Record Shara's visual approval for Prompt 13; keep T9 open for the four hosted release checks. No favicon artwork was changed.
 
+### Prompt 14 Victorian Specter favicon (Block 9; T9)
+
+- [x] Verify the seven replacement assets' file structure, PNG CRCs, dimensions and Victorian Specter appearance: ICO 32×32/24-bit DIB; PNGs 16, 32, 48, 180, 192 and 512 square.
+- [x] Confirm all existing filenames, HTML/manifest metadata and references are preserved; the sharing build does not overwrite icon assets.
+- [x] Run targeted favicon/reference regressions (7/7), `npm run lint` (0 errors/warnings) and Avanti validation (9 done, 1 in progress, 1 planned).
+- [ ] Commit the favicon assets and tracker evidence, push `ui/winter-polish`, open the PR against `main`, and verify GitHub Actions. Do not merge or deploy.
+
 ### Block 10 Manual entry review
 
 - [ ] Review manual entry with owner.

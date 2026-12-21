@@ -69,6 +69,12 @@ Prompt 13 local implementation — Shara approved the visual polish on 20 Decemb
 
 Screenshots: `test-results/prompt13/homepage-desktop-1440x900.png`, `report-desktop-1440x900.png`, `report-mobile-320x568.png`, `report-mobile-390x844.png`, and `report-zoom-equivalent-640x384.png`. The preview at `http://127.0.0.1:4173/report.html?fixture=sample` was stopped after approval. Trusted Enter/Space activation was not independently exercised.
 
+Prompt 14 Victorian Specter favicon — keep Block 9 in progress:
+- [x] Verify all seven replacement assets: `favicon.ico` is a valid 32×32 24-bit DIB frame; all six PNGs have valid chunk CRCs and match 16, 32, 48, 180, 192 and 512 square dimensions.
+- [x] Preserve filenames and metadata; confirm manifest/HTML references and that `scripts/share.mjs` does not generate icon assets.
+- [x] Run targeted favicon/reference regressions (7/7), lint (zero errors/warnings) and Avanti validation (9 done, 1 in progress, 1 planned).
+- [ ] Commit favicon assets, push `ui/winter-polish`, open a PR against `main` and verify GitHub Actions.
+
 ## T10 | Manual entry review | P5
 
 Independent after T6. Review ENTRY.md and actual card with Shara. Flag missing checks. Never post, automate participation or mark entry submitted on her behalf.
