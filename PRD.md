@@ -51,6 +51,8 @@ Approved Prompt 13 snowfall: create a quiet Victorian winter evening using small
 
 Prompt 16 visibility refinement: make the existing snowfall immediately recognizable while retaining the sophisticated Victorian atmosphere, ivory color and edge weighting. Apply the approved three-layer radius/speed/opacity/drift values and raise particle density by approximately 15% while preserving the existing mobile-to-desktop density ratio, caps and all accessibility/performance safeguards. Do not change the animation architecture or add symbols, libraries, layout, typography, artwork or favicon changes.
 
+Prompt 16A distribution refinement: retain the existing snowfall layers and spread the scene beyond the edges by using edge weighting for 20% of particles and uniform viewport distribution for 80%. Increase the current Prompt 16 particle count by a further 10%, preserving the existing proportionally reduced mobile density, caps and safeguards. No visual or technical changes outside snowfall distribution and count.
+
 Deferred: commit messages, authentication, private repos, database, social integrations. Never write to GitHub.
 
 

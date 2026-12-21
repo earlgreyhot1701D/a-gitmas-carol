@@ -81,6 +81,12 @@ Prompt 16 snowfall visibility — keep Block 9 in progress:
 - [x] Run targeted snowfall tests (2/2), lint (zero errors/warnings) and Prettier with automatic line-ending handling; update decision/status/Avanti evidence.
 - [x] Commit `e9ace3b`, push `ui/snow-visibility`, and open [PR #4](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/4) against `main`. GitHub Actions `test` and Vercel preview checks passed. Preview: https://a-gitmas-carol-git-ui-snow-vi-e7463c-earlgreyhot1701ds-projects.vercel.app. Direct requests redirect to Vercel login, so visual review remains access-gated. Do not merge or manually deploy.
 
+Prompt 16A snowfall distribution and density — keep Block 9 in progress:
+- [x] Verify `randomX()` uses edge weighting for values below 0.20 and uniform viewport distribution at/above 0.20; deterministic inputs 0.199 and 0.20 confirm edge and viewport positions.
+- [x] Increase the current rounded/capped Prompt 16 particle count by a further 10%, preserving mobile reduction, existing caps, layer appearance, architecture and safeguards. Controller tests observe 11 mobile and 62 desktop particles at 390×844 and 1440×900.
+- [x] Run targeted distribution/density/controller regressions (2/2), lint (zero errors/warnings) and targeted Prettier with `--end-of-line auto`; Avanti precheck passed.
+- [ ] Commit and push to the existing PR, verify updated GitHub/Vercel checks, record the preview URL, and stop for Shara's visual approval. No merge or production deployment.
+
 ## T10 | Manual entry review | P5
 
 Independent after T6. Review ENTRY.md and actual card with Shara. Flag missing checks. Never post, automate participation or mark entry submitted on her behalf.

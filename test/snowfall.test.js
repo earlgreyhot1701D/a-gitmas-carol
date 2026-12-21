@@ -30,7 +30,7 @@ test('snowfall is mounted only on homepage and report with an accessible control
   assert.match(script, /setAttribute\(['"]aria-hidden['"],\s*['"]true['"]\)/);
 });
 
-test('snowfall controller pauses, resumes, follows visibility and reduced motion without duplicate loops', async () => {
+test('snowfall distribution and density preserve the accessible controller safeguards', async () => {
   const source = await read('public/snowfall.js');
   const frames = new Map();
   let nextFrame = 0;
@@ -39,13 +39,29 @@ test('snowfall controller pauses, resumes, follows visibility and reduced motion
   let resizeHandler;
   let mobileQuery;
   let clicked;
+  let randomCalls = 0;
   let particleDraws = 0;
+  const drawnXs = [];
+  const scriptedRandom = new Map([
+    [0, 0.199],
+    [1, 0.1],
+    [2, 0.5],
+    [9, 0.2],
+    [10, 0.75]
+  ]);
+  const math = Object.create(Math);
+  math.random = () => {
+    const value = scriptedRandom.has(randomCalls) ? scriptedRandom.get(randomCalls) : 0.5;
+    randomCalls += 1;
+    return value;
+  };
   const canvasContext = {
     setTransform() {},
     clearRect() {},
     beginPath() {},
-    arc() {
+    arc(x) {
       particleDraws += 1;
+      drawnXs.push(x);
     },
     fill() {}
   };
@@ -118,6 +134,7 @@ test('snowfall controller pauses, resumes, follows visibility and reduced motion
   vm.runInNewContext(source, {
     document,
     window,
+    Math: math,
     requestAnimationFrame(callback) {
       const id = ++nextFrame;
       frames.set(id, callback);
@@ -128,13 +145,16 @@ test('snowfall controller pauses, resumes, follows visibility and reduced motion
     }
   });
 
-  assert.equal(particleDraws, 10);
+  assert.equal(particleDraws, 11);
+  assert.ok(Math.abs(drawnXs[0] - window.innerWidth * 0.12) < 1e-9);
+  assert.equal(drawnXs[1], window.innerWidth * 0.75);
   particleDraws = 0;
+  drawnXs.length = 0;
   window.innerWidth = 1440;
   window.innerHeight = 900;
   mobileQuery.matches = false;
   resizeHandler();
-  assert.equal(particleDraws, 56);
+  assert.equal(particleDraws, 62);
   assert.equal(frames.size, 1);
   clicked();
   assert.equal(frames.size, 0);

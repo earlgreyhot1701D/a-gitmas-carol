@@ -30,7 +30,7 @@ let lastFrameTime = 0;
 let paused = false;
 
 function randomX() {
-  if (Math.random() < 0.68) {
+  if (Math.random() < 0.2) {
     return Math.random() < 0.5
       ? Math.random() * width * 0.24
       : width * (0.76 + Math.random() * 0.24);
@@ -44,7 +44,8 @@ function particleCount() {
   const minimum = isMobile ? 5 : 12;
   const maximum = isMobile ? 26 : 100;
   const baseline = Math.max(minimum, Math.floor((width * height) / divisor));
-  return Math.min(maximum, Math.round(baseline * 1.15));
+  const prompt16Count = Math.min(maximum, Math.round(baseline * 1.15));
+  return Math.min(maximum, Math.round(prompt16Count * 1.1));
 }
 
 function makeParticle(index) {

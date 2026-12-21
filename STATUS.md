@@ -234,6 +234,13 @@
 - [x] Run targeted snowfall regressions (2/2), lint (0 errors/warnings) and Prettier with `--end-of-line auto`; update Avanti and record evidence.
 - [x] Commit `e9ace3b`, push `ui/snow-visibility`, and open [PR #4](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/4). GitHub Actions `test` passed; Vercel preview checks passed and deployment completed at https://a-gitmas-carol-git-ui-snow-vi-e7463c-earlgreyhot1701ds-projects.vercel.app. Direct requests redirect to Vercel login; visual review is access-gated. Block 9 remains open. No merge or manual deploy.
 
+### Prompt 16A snowfall distribution and density (Block 9; P9; T9)
+
+- [x] Preserve the current branch and open PR; make only the approved random-X threshold and additional density adjustment.
+- [x] Add deterministic distribution-boundary and 390×844 / 1440×900 count regressions; preserve all existing snowfall safeguards. Tests observe 11 mobile / 62 desktop particles; pause/resume, hidden-document, reduced-motion and single-loop assertions still pass.
+- [x] Run targeted snowfall tests (2/2), `npm run lint` (0 errors/warnings), targeted Prettier with `--end-of-line auto`, and Avanti precheck.
+- [ ] Push to the existing PR and verify its automatic Vercel preview/checks. Await Shara's visual approval; do not merge or deploy.
+
 ### Block 10 Manual entry review
 
 - [ ] Review manual entry with owner.
