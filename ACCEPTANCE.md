@@ -73,7 +73,20 @@ Prompt 14 Victorian Specter favicon — keep Block 9 in progress:
 - [x] Verify all seven replacement assets: `favicon.ico` is a valid 32×32 24-bit DIB frame; all six PNGs have valid chunk CRCs and match 16, 32, 48, 180, 192 and 512 square dimensions.
 - [x] Preserve filenames and metadata; confirm manifest/HTML references and that `scripts/share.mjs` does not generate icon assets.
 - [x] Run targeted favicon/reference regressions (7/7), lint (zero errors/warnings) and Avanti validation (9 done, 1 in progress, 1 planned).
-- [x] Commit favicon assets, push `ui/winter-polish`, open PR [#3](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/3) against `main`, and verify GitHub Actions `test` passed. Vercel preview checks passed; no production deployment, merge or manual deploy.
+- [x] Commit favicon assets, push `ui/winter-polish`, open PR [#3](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/3) against `main`, and verify GitHub Actions `test` passed. After Shara approved merge, `main` received the merged changes; GitHub Actions passed on the merge commit and Vercel automatically deployed. No manual deploy.
+
+Prompt 16 snowfall visibility — keep Block 9 in progress:
+- [x] Apply exactly the three approved particle layers and increase computed density by approximately 15%, retaining the existing mobile ratio, caps, ivory tone and edge weighting. At the targeted 390×844 mobile and 1440×900 desktop viewports, controller tests observe 10 and 56 particles respectively.
+- [x] Preserve pause/resume, reduced motion, hidden-document pause, accessibility, single-loop behavior, performance limits and the export exclusion; no animation-architecture change.
+- [x] Run targeted snowfall tests (2/2), lint (zero errors/warnings) and Prettier with automatic line-ending handling; update decision/status/Avanti evidence.
+- [x] Commit `e9ace3b`, push `ui/snow-visibility`, and open [PR #4](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/4) against `main`. GitHub Actions `test` and Vercel preview checks passed. Preview: https://a-gitmas-carol-git-ui-snow-vi-e7463c-earlgreyhot1701ds-projects.vercel.app. Direct requests redirect to Vercel login, so visual review remains access-gated. Do not merge or manually deploy.
+
+Prompt 16A snowfall distribution and density — keep Block 9 in progress:
+- [x] Verify `randomX()` uses edge weighting for values below 0.20 and uniform viewport distribution at/above 0.20; deterministic inputs 0.199 and 0.20 confirm edge and viewport positions.
+- [x] Increase the current rounded/capped Prompt 16 particle count by a further 10%, preserving mobile reduction, existing caps, layer appearance, architecture and safeguards. Controller tests observe 11 mobile and 62 desktop particles at 390×844 and 1440×900.
+- [x] Run targeted distribution/density/controller regressions (2/2), lint (zero errors/warnings) and targeted Prettier with `--end-of-line auto`; Avanti precheck passed.
+- [x] Commit `f875dc5` and push to the existing PR; GitHub Actions `test` and Vercel preview checks passed. Updated preview: https://a-gitmas-carol-git-ui-snow-vi-e7463c-earlgreyhot1701ds-projects.vercel.app. Direct requests redirect to Vercel login; no visual inspection was performed.
+- [ ] Stop for Shara's visual approval. No merge or production deployment.
 
 ## T10 | Manual entry review | P5
 

@@ -17,9 +17,9 @@ canvas.setAttribute('role', 'presentation');
 document.body.prepend(canvas);
 
 const layers = [
-  { radius: 0.55, speed: 9, opacity: 0.15, drift: 2 },
-  { radius: 0.85, speed: 15, opacity: 0.22, drift: 4 },
-  { radius: 1.15, speed: 22, opacity: 0.3, drift: 6 }
+  { radius: 0.75, speed: 11, opacity: 0.22, drift: 3 },
+  { radius: 1.15, speed: 18, opacity: 0.32, drift: 5 },
+  { radius: 1.65, speed: 25, opacity: 0.43, drift: 7 }
 ];
 let particles = [];
 let width = 0;
@@ -30,7 +30,7 @@ let lastFrameTime = 0;
 let paused = false;
 
 function randomX() {
-  if (Math.random() < 0.68) {
+  if (Math.random() < 0.2) {
     return Math.random() < 0.5
       ? Math.random() * width * 0.24
       : width * (0.76 + Math.random() * 0.24);
@@ -43,7 +43,9 @@ function particleCount() {
   const divisor = isMobile ? 33000 : 26000;
   const minimum = isMobile ? 5 : 12;
   const maximum = isMobile ? 26 : 100;
-  return Math.min(maximum, Math.max(minimum, Math.floor((width * height) / divisor)));
+  const baseline = Math.max(minimum, Math.floor((width * height) / divisor));
+  const prompt16Count = Math.min(maximum, Math.round(baseline * 1.15));
+  return Math.min(maximum, Math.round(prompt16Count * 1.1));
 }
 
 function makeParticle(index) {
