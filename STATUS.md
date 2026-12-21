@@ -225,7 +225,7 @@
 - [x] Verify the seven replacement assets' file structure, PNG CRCs, dimensions and Victorian Specter appearance: ICO 32×32/24-bit DIB; PNGs 16, 32, 48, 180, 192 and 512 square.
 - [x] Confirm all existing filenames, HTML/manifest metadata and references are preserved; the sharing build does not overwrite icon assets.
 - [x] Run targeted favicon/reference regressions (7/7), `npm run lint` (0 errors/warnings) and Avanti validation (9 done, 1 in progress, 1 planned).
-- [x] Commit the favicon assets and tracker evidence (`ce209df`), push `ui/winter-polish`, and open [PR #3](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/3) against `main`. GitHub Actions `test` passed; Vercel PR preview checks passed and created an automatic preview only. No merge or production deployment.
+- [x] Commit the favicon assets and tracker evidence (`ce209df`), push `ui/winter-polish`, and open [PR #3](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/3) against `main`. After Shara approved, PR #3 was merged. Local `main` is clean at merge commit `b392e5c89f2e3cdb07b789b6bc8fb9d4930277f3`; GitHub Actions passed on that commit. Vercel automatically deployed; `https://gitmas.lol/` redirects to `https://www.gitmas.lol/` (HTTP 200), and all seven favicon asset hashes match the production files. No manual deployment. Four remaining hosted checks keep Block 9 in progress.
 
 ### Block 10 Manual entry review
 
