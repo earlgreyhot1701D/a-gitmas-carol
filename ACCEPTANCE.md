@@ -73,7 +73,7 @@ Prompt 14 Victorian Specter favicon — keep Block 9 in progress:
 - [x] Verify all seven replacement assets: `favicon.ico` is a valid 32×32 24-bit DIB frame; all six PNGs have valid chunk CRCs and match 16, 32, 48, 180, 192 and 512 square dimensions.
 - [x] Preserve filenames and metadata; confirm manifest/HTML references and that `scripts/share.mjs` does not generate icon assets.
 - [x] Run targeted favicon/reference regressions (7/7), lint (zero errors/warnings) and Avanti validation (9 done, 1 in progress, 1 planned).
-- [ ] Commit favicon assets, push `ui/winter-polish`, open a PR against `main` and verify GitHub Actions.
+- [x] Commit favicon assets, push `ui/winter-polish`, open PR [#3](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/3) against `main`, and verify GitHub Actions `test` passed. Vercel preview checks passed; no production deployment, merge or manual deploy.
 
 ## T10 | Manual entry review | P5
 

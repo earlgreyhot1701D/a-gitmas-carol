@@ -225,7 +225,7 @@
 - [x] Verify the seven replacement assets' file structure, PNG CRCs, dimensions and Victorian Specter appearance: ICO 32×32/24-bit DIB; PNGs 16, 32, 48, 180, 192 and 512 square.
 - [x] Confirm all existing filenames, HTML/manifest metadata and references are preserved; the sharing build does not overwrite icon assets.
 - [x] Run targeted favicon/reference regressions (7/7), `npm run lint` (0 errors/warnings) and Avanti validation (9 done, 1 in progress, 1 planned).
-- [ ] Commit the favicon assets and tracker evidence, push `ui/winter-polish`, open the PR against `main`, and verify GitHub Actions. Do not merge or deploy.
+- [x] Commit the favicon assets and tracker evidence (`ce209df`), push `ui/winter-polish`, and open [PR #3](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/3) against `main`. GitHub Actions `test` passed; Vercel PR preview checks passed and created an automatic preview only. No merge or production deployment.
 
 ### Block 10 Manual entry review
 
