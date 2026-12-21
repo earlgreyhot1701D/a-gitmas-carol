@@ -239,7 +239,8 @@
 - [x] Preserve the current branch and open PR; make only the approved random-X threshold and additional density adjustment.
 - [x] Add deterministic distribution-boundary and 390×844 / 1440×900 count regressions; preserve all existing snowfall safeguards. Tests observe 11 mobile / 62 desktop particles; pause/resume, hidden-document, reduced-motion and single-loop assertions still pass.
 - [x] Run targeted snowfall tests (2/2), `npm run lint` (0 errors/warnings), targeted Prettier with `--end-of-line auto`, and Avanti precheck.
-- [ ] Push to the existing PR and verify its automatic Vercel preview/checks. Await Shara's visual approval; do not merge or deploy.
+- [x] Commit `f875dc5` and push to the existing PR; GitHub Actions `test` and Vercel preview checks passed. Preview: https://a-gitmas-carol-git-ui-snow-vi-e7463c-earlgreyhot1701ds-projects.vercel.app. Direct access redirects to Vercel login; no visual inspection was performed.
+- [ ] Stop for Shara's visual approval. Do not merge or deploy.
 
 ### Block 10 Manual entry review
 
