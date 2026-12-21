@@ -7,13 +7,17 @@
   <title>A Gitmas Carol | Local report</title>
   <link rel="stylesheet" href="/report.css">
   <link rel="stylesheet" href="/about.css">
+  <link rel="stylesheet" href="/snowfall.css">
 </head>
 <body data-report-fixture="complete">
   <main class="ledger" id="report">
     <header class="opening">
       <nav class="report-navigation" aria-label="Report navigation">
         <a id="report-home" href="/" target="_top">← Home</a>
-        <button class="about-trigger" type="button" data-dialog-open="about-dialog" aria-haspopup="dialog" aria-controls="about-dialog">About <span aria-hidden="true">ⓘ</span></button>
+        <div class="navigation-actions">
+          <button class="about-trigger" type="button" data-dialog-open="about-dialog" aria-haspopup="dialog" aria-controls="about-dialog">About <span aria-hidden="true">ⓘ</span></button>
+          <button class="snowfall-toggle" type="button" data-snowfall-toggle aria-label="Pause snowfall">Pause snow</button>
+        </div>
       </nav>
       <h1>A Gitmas Carol</h1>
       <p class="username-year" id="username-year"></p>
@@ -175,5 +179,6 @@
 <script src="/sharing.js"></script>
 <script src="/tooltips.js"></script>
   <script src="/report.js"></script>
+<script type="module" src="/snowfall.js"></script>
 </body>
 </html>
