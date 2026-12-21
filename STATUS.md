@@ -227,6 +227,13 @@
 - [x] Run targeted favicon/reference regressions (7/7), `npm run lint` (0 errors/warnings) and Avanti validation (9 done, 1 in progress, 1 planned).
 - [x] Commit the favicon assets and tracker evidence (`ce209df`), push `ui/winter-polish`, and open [PR #3](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/3) against `main`. After Shara approved, PR #3 was merged. Local `main` is clean at merge commit `b392e5c89f2e3cdb07b789b6bc8fb9d4930277f3`; GitHub Actions passed on that commit. Vercel automatically deployed; `https://gitmas.lol/` redirects to `https://www.gitmas.lol/` (HTTP 200), and all seven favicon asset hashes match the production files. No manual deployment. Four remaining hosted checks keep Block 9 in progress.
 
+### Prompt 16 snowfall visibility refinement (Block 9; P9; T9)
+
+- [x] Preserve the local documentation commit `0ac523d`; branch `ui/snow-visibility` from local `main`.
+- [x] Apply Shara's exact layer values and approximately 15% density increase while preserving mobile proportion, architecture and safeguards. Targeted sample counts are 10 mobile / 56 desktop.
+- [x] Run targeted snowfall regressions (2/2), lint (0 errors/warnings) and Prettier with `--end-of-line auto`; update Avanti and record evidence.
+- [ ] Commit, push, open a PR, capture its automatic Vercel preview URL, and keep Block 9 open. No merge or manual deploy.
+
 ### Block 10 Manual entry review
 
 - [ ] Review manual entry with owner.

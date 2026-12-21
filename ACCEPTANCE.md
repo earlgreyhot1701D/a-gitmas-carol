@@ -75,6 +75,12 @@ Prompt 14 Victorian Specter favicon — keep Block 9 in progress:
 - [x] Run targeted favicon/reference regressions (7/7), lint (zero errors/warnings) and Avanti validation (9 done, 1 in progress, 1 planned).
 - [x] Commit favicon assets, push `ui/winter-polish`, open PR [#3](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/3) against `main`, and verify GitHub Actions `test` passed. After Shara approved merge, `main` received the merged changes; GitHub Actions passed on the merge commit and Vercel automatically deployed. No manual deploy.
 
+Prompt 16 snowfall visibility — keep Block 9 in progress:
+- [x] Apply exactly the three approved particle layers and increase computed density by approximately 15%, retaining the existing mobile ratio, caps, ivory tone and edge weighting. At the targeted 390×844 mobile and 1440×900 desktop viewports, controller tests observe 10 and 56 particles respectively.
+- [x] Preserve pause/resume, reduced motion, hidden-document pause, accessibility, single-loop behavior, performance limits and the export exclusion; no animation-architecture change.
+- [x] Run targeted snowfall tests (2/2), lint (zero errors/warnings) and Prettier with automatic line-ending handling; update decision/status/Avanti evidence.
+- [ ] Commit and push `ui/snow-visibility`, open a PR against `main`, and record its automatic Vercel preview URL. Do not merge or manually deploy.
+
 ## T10 | Manual entry review | P5
 
 Independent after T6. Review ENTRY.md and actual card with Shara. Flag missing checks. Never post, automate participation or mark entry submitted on her behalf.

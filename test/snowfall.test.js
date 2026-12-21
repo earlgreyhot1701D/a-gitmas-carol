@@ -36,12 +36,17 @@ test('snowfall controller pauses, resumes, follows visibility and reduced motion
   let nextFrame = 0;
   let motionChanged;
   let visibilityChanged;
+  let resizeHandler;
+  let mobileQuery;
   let clicked;
+  let particleDraws = 0;
   const canvasContext = {
     setTransform() {},
     clearRect() {},
     beginPath() {},
-    arc() {},
+    arc() {
+      particleDraws += 1;
+    },
     fill() {}
   };
   const canvas = {
@@ -97,11 +102,17 @@ test('snowfall controller pauses, resumes, follows visibility and reduced motion
     innerHeight: 844,
     devicePixelRatio: 1,
     matchMedia(query) {
-      return query.includes('prefers-reduced-motion')
-        ? motionQuery
-        : { matches: query.includes('max-width: 600px') };
+      if (query.includes('prefers-reduced-motion')) {
+        return motionQuery;
+      }
+      mobileQuery = { matches: true };
+      return mobileQuery;
     },
-    addEventListener() {}
+    addEventListener(name, listener) {
+      if (name === 'resize') {
+        resizeHandler = listener;
+      }
+    }
   };
 
   vm.runInNewContext(source, {
@@ -117,6 +128,13 @@ test('snowfall controller pauses, resumes, follows visibility and reduced motion
     }
   });
 
+  assert.equal(particleDraws, 10);
+  particleDraws = 0;
+  window.innerWidth = 1440;
+  window.innerHeight = 900;
+  mobileQuery.matches = false;
+  resizeHandler();
+  assert.equal(particleDraws, 56);
   assert.equal(frames.size, 1);
   clicked();
   assert.equal(frames.size, 0);

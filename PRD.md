@@ -49,6 +49,8 @@ P6. B accepts POST /api/carol with a JSON username. B serves a reviewed syntheti
 
 Approved Prompt 13 snowfall: create a quiet Victorian winter evening using small ivory particles with varied opacity, size, speed and gentle horizontal drift. Use two or three depth layers, sparse central reading areas, reduced mobile density, no layout shift, and no distracting brightness or effects. Keep it pointer-transparent and `aria-hidden`; provide an accessible pause/resume control, pause while the document is hidden, and disable animation for reduced-motion preferences. Do not animate `export.html` or downloadable artwork. Use native browser capabilities only; do not add dependencies, network requests or tracking.
 
+Prompt 16 visibility refinement: make the existing snowfall immediately recognizable while retaining the sophisticated Victorian atmosphere, ivory color and edge weighting. Apply the approved three-layer radius/speed/opacity/drift values and raise particle density by approximately 15% while preserving the existing mobile-to-desktop density ratio, caps and all accessibility/performance safeguards. Do not change the animation architecture or add symbols, libraries, layout, typography, artwork or favicon changes.
+
 Deferred: commit messages, authentication, private repos, database, social integrations. Never write to GitHub.
 
 
