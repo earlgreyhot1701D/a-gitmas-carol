@@ -79,7 +79,7 @@ Prompt 16 snowfall visibility — keep Block 9 in progress:
 - [x] Apply exactly the three approved particle layers and increase computed density by approximately 15%, retaining the existing mobile ratio, caps, ivory tone and edge weighting. At the targeted 390×844 mobile and 1440×900 desktop viewports, controller tests observe 10 and 56 particles respectively.
 - [x] Preserve pause/resume, reduced motion, hidden-document pause, accessibility, single-loop behavior, performance limits and the export exclusion; no animation-architecture change.
 - [x] Run targeted snowfall tests (2/2), lint (zero errors/warnings) and Prettier with automatic line-ending handling; update decision/status/Avanti evidence.
-- [ ] Commit and push `ui/snow-visibility`, open a PR against `main`, and record its automatic Vercel preview URL. Do not merge or manually deploy.
+- [x] Commit `e9ace3b`, push `ui/snow-visibility`, and open [PR #4](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/4) against `main`. GitHub Actions `test` and Vercel preview checks passed. Preview: https://a-gitmas-carol-git-ui-snow-vi-e7463c-earlgreyhot1701ds-projects.vercel.app. Direct requests redirect to Vercel login, so visual review remains access-gated. Do not merge or manually deploy.
 
 ## T10 | Manual entry review | P5
 

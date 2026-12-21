@@ -232,7 +232,7 @@
 - [x] Preserve the local documentation commit `0ac523d`; branch `ui/snow-visibility` from local `main`.
 - [x] Apply Shara's exact layer values and approximately 15% density increase while preserving mobile proportion, architecture and safeguards. Targeted sample counts are 10 mobile / 56 desktop.
 - [x] Run targeted snowfall regressions (2/2), lint (0 errors/warnings) and Prettier with `--end-of-line auto`; update Avanti and record evidence.
-- [ ] Commit, push, open a PR, capture its automatic Vercel preview URL, and keep Block 9 open. No merge or manual deploy.
+- [x] Commit `e9ace3b`, push `ui/snow-visibility`, and open [PR #4](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/4). GitHub Actions `test` passed; Vercel preview checks passed and deployment completed at https://a-gitmas-carol-git-ui-snow-vi-e7463c-earlgreyhot1701ds-projects.vercel.app. Direct requests redirect to Vercel login; visual review is access-gated. Block 9 remains open. No merge or manual deploy.
 
 ### Block 10 Manual entry review
 
