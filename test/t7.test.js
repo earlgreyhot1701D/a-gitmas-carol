@@ -16,6 +16,17 @@ test('homepage presents prominent username entry and sample action', async () =>
   await access(join(root, 'public', 'home.js'));
 });
 
+test('mobile homepage reserves navigation space and scales the artwork and headline', async () => {
+  const css = await readFile(join(root, 'public', 'home.css'), 'utf8');
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?padding: 56px 16px 16px/);
+  assert.match(css, /width: min\(53vw, 242px\)/);
+  assert.match(css, /max-width: 12\.8ch/);
+  assert.match(
+    css,
+    /@media \(max-width: 760px\) and \(max-height: 660px\)[\s\S]*?padding-top: 56px/
+  );
+});
+
 test('homepage validates, trims @ and supports the sample route', async () => {
   const js = await readFile(join(root, 'public', 'home.js'), 'utf8');
   assert.ok(js.includes("replace(/^@/, '')"));

@@ -53,6 +53,8 @@ Prompt 16 visibility refinement: make the existing snowfall immediately recogniz
 
 Prompt 16A distribution refinement: retain the existing snowfall layers and spread the scene beyond the edges by using edge weighting for 20% of particles and uniform viewport distribution for 80%. Increase the current Prompt 16 particle count by a further 10%, preserving the existing proportionally reduced mobile density, caps and safeguards. No visual or technical changes outside snowfall distribution and count.
 
+Prompt 17 supersedes prior snowfall density and appearance values: target 120–150 desktop and 35–45 mobile particles, scaled to viewport, with three depth layers, 1–4 CSS pixel diameters, slightly brighter mobile flakes, coordinated wind and occasional softly focused foreground flakes. Use time-based animation on each animation frame; retain particles across viewport resizes and preserve motion, visibility, accessibility and export safeguards. On mobile, separate the homepage divider from navigation, modestly enlarge hero artwork where space allows, and improve headline wrapping without overflow or changing desktop layout.
+
 Deferred: commit messages, authentication, private repos, database, social integrations. Never write to GitHub.
 
 
