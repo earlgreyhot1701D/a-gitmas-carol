@@ -88,6 +88,14 @@ Prompt 16A snowfall distribution and density — keep Block 9 in progress:
 - [x] Commit `f875dc5` and push to the existing PR; GitHub Actions `test` and Vercel preview checks passed. Updated preview: https://a-gitmas-carol-git-ui-snow-vi-e7463c-earlgreyhot1701ds-projects.vercel.app. Direct requests redirect to Vercel login; no visual inspection was performed.
 - [ ] Stop for Shara's visual approval. No merge or production deployment.
 
+Prompt 17 — Block 9 remains in progress:
+- [x] Check viewport-scaled counts, flake diameters, mobile brightness, soft foreground and preservation of existing positions on resize in the controller test; coordinated wind uses time-based movement.
+- [x] Check pause/resume, visibility, reduced motion, accessibility and export exclusion regressions; a 16ms frame renders without the former throttle.
+- [x] Apply mobile-only navigation clearance, artwork scaling and headline wrapping styles; desktop rules remain unchanged. Actual 320px/390px layout and first-screen usability remain unverified.
+- [x] `node --test test/snowfall.test.js test/t7.test.js test/t8.4.test.js` PASS 16/16; lint and targeted Prettier with `--end-of-line auto` PASS; Avanti validation PASS.
+- [ ] Commit and push a PR for automatic preview and owner review. No browser automation, local server or production deployment.
+- [ ] Owner visual approval at 320px and 390px; inspect text readability, first-screen action visibility, snowfall and rendering cost.
+
 ## T10 | Manual entry review | P5
 
 Independent after T6. Review ENTRY.md and actual card with Shara. Flag missing checks. Never post, automate participation or mark entry submitted on her behalf.

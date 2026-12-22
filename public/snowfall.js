@@ -17,11 +17,11 @@ canvas.setAttribute('role', 'presentation');
 document.body.prepend(canvas);
 
 const layers = [
-  { radius: 0.75, speed: 11, opacity: 0.22, drift: 3 },
-  { radius: 1.15, speed: 18, opacity: 0.32, drift: 5 },
-  { radius: 1.65, speed: 25, opacity: 0.43, drift: 7 }
+  { radius: 0.5, speed: 11, opacity: 0.22, drift: 3 },
+  { radius: 1.0, speed: 18, opacity: 0.32, drift: 5 },
+  { radius: 1.5, speed: 25, opacity: 0.43, drift: 7 }
 ];
-let particles = [];
+const particles = [];
 let width = 0;
 let height = 0;
 let pixelRatio = 1;
@@ -40,12 +40,10 @@ function randomX() {
 
 function particleCount() {
   const isMobile = mobileWidth.matches || width <= 600;
-  const divisor = isMobile ? 33000 : 26000;
-  const minimum = isMobile ? 5 : 12;
-  const maximum = isMobile ? 26 : 100;
-  const baseline = Math.max(minimum, Math.floor((width * height) / divisor));
-  const prompt16Count = Math.min(maximum, Math.round(baseline * 1.15));
-  return Math.min(maximum, Math.round(prompt16Count * 1.1));
+  const minimum = isMobile ? 35 : 120;
+  const maximum = isMobile ? 45 : 150;
+  const divisor = isMobile ? 8500 : 9600;
+  return Math.min(maximum, Math.max(minimum, Math.round((width * height) / divisor)));
 }
 
 function makeParticle(index) {
@@ -53,23 +51,28 @@ function makeParticle(index) {
   return {
     x: randomX(),
     y: Math.random() * height,
-    radius: layer.radius + Math.random() * 0.45,
+    radius: layer.radius + Math.random() * 0.5,
     speed: layer.speed + Math.random() * 5,
     opacity: layer.opacity + Math.random() * 0.06,
     drift: (Math.random() - 0.5) * layer.drift,
-    phase: Math.random() * Math.PI * 2
+    phase: Math.random() * Math.PI * 2,
+    soft: index % 12 === 2
   };
 }
 
 function draw() {
   context.clearRect(0, 0, width, height);
   context.fillStyle = '#f5ebd7';
+  context.shadowColor = '#f5ebd7';
+  const mobile = mobileWidth.matches || width <= 600;
   for (const particle of particles) {
-    context.globalAlpha = particle.opacity;
+    context.globalAlpha = particle.opacity + (mobile ? 0.08 : 0);
+    context.shadowBlur = particle.soft ? 2 : 0;
     context.beginPath();
     context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
     context.fill();
   }
+  context.shadowBlur = 0;
   context.globalAlpha = 1;
 }
 
@@ -80,7 +83,13 @@ function resize() {
   canvas.width = Math.round(width * pixelRatio);
   canvas.height = Math.round(height * pixelRatio);
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-  particles = Array.from({ length: particleCount() }, (_, index) => makeParticle(index));
+  const count = particleCount();
+  if (particles.length > count) {
+    particles.length = count;
+  }
+  while (particles.length < count) {
+    particles.push(makeParticle(particles.length));
+  }
   draw();
 }
 
@@ -97,15 +106,12 @@ function animate(timestamp) {
   if (paused || document.hidden || reducedMotion.matches) {
     return;
   }
-  if (lastFrameTime && timestamp - lastFrameTime < 50) {
-    frame = requestAnimationFrame(animate);
-    return;
-  }
-
   const elapsed = lastFrameTime ? Math.min((timestamp - lastFrameTime) / 1000, 0.08) : 0;
   lastFrameTime = timestamp;
+  const wind = Math.sin(timestamp / 5000) * 2;
   for (const particle of particles) {
-    particle.x += (particle.drift + Math.sin(timestamp / 1800 + particle.phase) * 0.45) * elapsed;
+    particle.x +=
+      (wind + particle.drift + Math.sin(timestamp / 1800 + particle.phase) * 0.45) * elapsed;
     particle.y += particle.speed * elapsed;
     if (particle.y > height + particle.radius) {
       particle.y = -particle.radius;

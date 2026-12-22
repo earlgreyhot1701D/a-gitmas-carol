@@ -41,7 +41,7 @@ test('snowfall distribution and density preserve the accessible controller safeg
   let clicked;
   let randomCalls = 0;
   let particleDraws = 0;
-  const drawnXs = [];
+  const drawn = [];
   const scriptedRandom = new Map([
     [0, 0.199],
     [1, 0.1],
@@ -59,9 +59,9 @@ test('snowfall distribution and density preserve the accessible controller safeg
     setTransform() {},
     clearRect() {},
     beginPath() {},
-    arc(x) {
+    arc(x, y, radius) {
       particleDraws += 1;
-      drawnXs.push(x);
+      drawn.push({ x, y, radius, alpha: this.globalAlpha, blur: this.shadowBlur });
     },
     fill() {}
   };
@@ -145,16 +145,34 @@ test('snowfall distribution and density preserve the accessible controller safeg
     }
   });
 
-  assert.equal(particleDraws, 11);
-  assert.ok(Math.abs(drawnXs[0] - window.innerWidth * 0.12) < 1e-9);
-  assert.equal(drawnXs[1], window.innerWidth * 0.75);
+  assert.equal(particleDraws, 39);
+  assert.ok(Math.abs(drawn[0].x - window.innerWidth * 0.12) < 1e-9);
+  assert.equal(drawn[1].x, window.innerWidth * 0.75);
+  assert.ok(drawn.every(({ radius }) => radius >= 0.5 && radius <= 2));
+  assert.ok(drawn.some(({ blur }) => blur > 0));
+  const firstParticle = drawn[0];
   particleDraws = 0;
-  drawnXs.length = 0;
+  drawn.length = 0;
+  window.innerWidth = 320;
+  window.innerHeight = 568;
+  resizeHandler();
+  assert.equal(particleDraws, 35);
+  assert.deepEqual(drawn[0], firstParticle);
+  particleDraws = 0;
+  drawn.length = 0;
+  window.innerWidth = 390;
+  window.innerHeight = 800;
+  resizeHandler();
+  assert.equal(particleDraws, 37);
+  assert.deepEqual(drawn[0], firstParticle);
+  particleDraws = 0;
+  drawn.length = 0;
   window.innerWidth = 1440;
   window.innerHeight = 900;
   mobileQuery.matches = false;
   resizeHandler();
-  assert.equal(particleDraws, 62);
+  assert.equal(particleDraws, 135);
+  assert.ok(Math.abs(drawn[0].alpha - (firstParticle.alpha - 0.08)) < 1e-9);
   assert.equal(frames.size, 1);
   clicked();
   assert.equal(frames.size, 0);
@@ -176,6 +194,12 @@ test('snowfall distribution and density preserve the accessible controller safeg
   const [id, callback] = frames.entries().next().value;
   frames.delete(id);
   callback(1000);
+  assert.equal(frames.size, 1);
+  particleDraws = 0;
+  const [nextId, nextCallback] = frames.entries().next().value;
+  frames.delete(nextId);
+  nextCallback(1016);
+  assert.equal(particleDraws, 135);
   assert.equal(frames.size, 1);
 
   motionQuery.matches = true;

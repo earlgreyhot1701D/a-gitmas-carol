@@ -242,6 +242,13 @@
 - [x] Commit `f875dc5` and push to the existing PR; GitHub Actions `test` and Vercel preview checks passed. Preview: https://a-gitmas-carol-git-ui-snow-vi-e7463c-earlgreyhot1701ds-projects.vercel.app. Direct access redirects to Vercel login; no visual inspection was performed.
 - [ ] Stop for Shara's visual approval. Do not merge or deploy.
 
+### Prompt 17 final winter refinement (Block 9; P1/P9; T7/T9)
+
+- [x] Implement viewport-scaled snowfall, coordinated wind, soft foreground depth and resize continuity while preserving existing accessibility safeguards; controller tests observe 35/39 mobile and 135 desktop particles and rendering at 16ms.
+- [x] Apply mobile-only homepage divider clearance, artwork scaling and headline wrap styles; desktop rules stay unchanged. Actual mobile layout, readability and first-screen action visibility remain unverified.
+- [x] Targeted snowfall/homepage regressions PASS 16/16, lint PASS, targeted Prettier with `--end-of-line auto` PASS, Avanti PASS (9 done, 1 in progress, 1 planned).
+- [ ] Commit, push and open a PR for automatic preview; await visual approval. Keep the four hosted checks open.
+
 ### Block 10 Manual entry review
 
 - [ ] Review manual entry with owner.
