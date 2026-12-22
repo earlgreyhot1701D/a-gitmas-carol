@@ -25,8 +25,8 @@ Current production follow-up, 21 December 2026: production and the custom domain
 - [x] Run `node --test` PASS 117/117, `npm run lint` PASS, and targeted Prettier with `--end-of-line auto` PASS. The separately reported 116/116 result above is the independent review.
 - [x] Validate Avanti: 9 done, 1 in progress and 1 planned; `git diff --check` passes.
 - [x] Commit and push the corrections as `0cac2b2`; GitHub Actions and Vercel passed on that revision, and PR [#6](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/6) was marked ready for review.
-- [ ] Owner: verify/set Vercel Production/Preview `SITE_ORIGIN` to `https://www.gitmas.lol`; only deploy later when separately authorized.
-- [ ] Verify reduced motion on a physical device and inspect an actual social-platform preview. External GitHub attribution remains unverified; full referrer paths are intentionally excluded.
+- [x] Owner-reported: Shara updated the Vercel `SITE_ORIGIN` configuration. The stored value was not independently read, and production metadata must be rechecked after the next separately authorized production deployment.
+- [x] Owner-reported manual verification by Shara, 21 December 2026: reduced motion passed on a physical device; social preview passed; PNG download and native sharing passed. These were not independently repeated.
 
 ### Discovery analytics and export attribution (Block 9; P5/P6; T6/T9)
 
@@ -37,7 +37,7 @@ Current production follow-up, 21 December 2026: production and the custom domain
 - [x] Implement the fail-closed subset: direct visits and 12 enumerated trusted HTTPS origins only, with exact origin-only referrers; reject paths, queries, flags, custom events and stored/unreadable provider attribution. Recheck gates on each pageview.
 - [x] Execute the actual currently served Vercel script with the new loader and intercepted synthetic requests. Direct visits and four tested trusted origins sent only the synthetic homepage, origin and script version; paths, unlisted hosts and stored identifiers sent nothing, and later stored IDs/custom events sent no additional payload. No analytics event was transmitted.
 - [x] Direct homepage analytics payload privacy: PASS, owner-reported. Shara inspected the Vercel preview in browser DevTools and observed only `o` (clean preview homepage), `r` (empty) and `sv` (0.1.3); no additional payload fields.
-- [ ] Verify external referrer attribution in the hosted preview. Automated tests cover six of the 12 trusted origins and reject sensitive paths and queries; the other six origins are not individually covered.
+- [ ] Verify external referrer attribution in the hosted preview for the remaining trusted origins. GitHub navigation is confirmed below; no other origin has been checked with a real visit. Automated tests cover six of the 12 trusted origins and reject sensitive paths and queries; the other six origins are not individually covered.
 - [ ] General discovery for unlisted websites, production payload privacy, deployed credential scope, provider logs and protection against provider-script changes remain open.
 - [x] Earlier preview access attempt redirected this browser to Vercel login. The signed-in Vercel CLI's documented `curl` command can generate an automation bypass credential and was not run.
 - [x] Add bottom-left `clewlabs.org` to the shared export renderer; synthetic sample/live canvas-call tests retain the Between count, site attribution and closing.
@@ -51,7 +51,9 @@ Current production follow-up, 21 December 2026: production and the custom domain
 - [x] Trim trusted referrers to their origin before the provider script loads; keep all other exclusions.
 - [x] `node --test` PASS 117/117 and lint PASS.
 - [x] Run the new code on the hosted preview after a real PR click, with sending blocked: the captured body had only the homepage, script version and `https://github.com/`.
-- [ ] Capture a live request from a deployed build containing this change.
+- [x] Confirm a live request from a deployed build containing this change (`ee145c9`): a real click from PR #6 reached the hosted preview, and the first page load made a `/_vercel/insights/view` request that returned HTTP 200.
+- [x] Verify origin sanitization through a controlled replay of the deployed code on that page with transmission blocked: the captured body held only the preview homepage, script version 0.1.3 and `https://github.com/`, with no username or path.
+- [ ] Payload verification limitation: the request body actually transmitted by the live visit was not independently captured. The replay is supporting evidence, not a capture of that request.
 
 ## Task checklist
 
