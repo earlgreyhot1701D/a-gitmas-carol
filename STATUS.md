@@ -24,7 +24,7 @@ Current production follow-up, 21 December 2026: production and the custom domain
 - [x] Regenerate sharing artifacts for the canonical origin and add sample/live nonpersonal titles; focused regressions PASS 25/25, including the parent tab for live reports and a nonproduction build origin.
 - [x] Run `node --test` PASS 117/117, `npm run lint` PASS, and targeted Prettier with `--end-of-line auto` PASS. The separately reported 116/116 result above is the independent review.
 - [x] Validate Avanti: 9 done, 1 in progress and 1 planned; `git diff --check` passes.
-- [ ] Commit and push to the existing PR, then mark it ready when checks pass.
+- [x] Commit and push the corrections as `0cac2b2`; GitHub Actions and Vercel passed on that revision, and PR [#6](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/6) was marked ready for review.
 - [ ] Owner: verify/set Vercel Production/Preview `SITE_ORIGIN` to `https://www.gitmas.lol`; only deploy later when separately authorized.
 - [ ] Verify reduced motion on a physical device and inspect an actual social-platform preview. External GitHub attribution remains unverified; full referrer paths are intentionally excluded.
 
