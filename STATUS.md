@@ -247,7 +247,8 @@
 - [x] Implement viewport-scaled snowfall, coordinated wind, soft foreground depth and resize continuity while preserving existing accessibility safeguards; controller tests observe 35/39 mobile and 135 desktop particles and rendering at 16ms.
 - [x] Apply mobile-only homepage divider clearance, artwork scaling and headline wrap styles; desktop rules stay unchanged. Actual mobile layout, readability and first-screen action visibility remain unverified.
 - [x] Targeted snowfall/homepage regressions PASS 16/16, lint PASS, targeted Prettier with `--end-of-line auto` PASS, Avanti PASS (9 done, 1 in progress, 1 planned).
-- [ ] Commit, push and open a PR for automatic preview; await visual approval. Keep the four hosted checks open.
+- [x] Commit `c36a430`, push and open PR #5; GitHub Actions and Vercel checks passed. Automatic preview: https://a-gitmas-carol-git-ui-final-w-2335ee-earlgreyhot1701ds-projects.vercel.app.
+- [ ] Await Shara's visual approval, including 320px and 390px readability, primary action and snowfall. Keep the four hosted checks open.
 
 ### Block 10 Manual entry review
 

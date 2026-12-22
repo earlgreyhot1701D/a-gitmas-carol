@@ -93,7 +93,7 @@ Prompt 17 — Block 9 remains in progress:
 - [x] Check pause/resume, visibility, reduced motion, accessibility and export exclusion regressions; a 16ms frame renders without the former throttle.
 - [x] Apply mobile-only navigation clearance, artwork scaling and headline wrapping styles; desktop rules remain unchanged. Actual 320px/390px layout and first-screen usability remain unverified.
 - [x] `node --test test/snowfall.test.js test/t7.test.js test/t8.4.test.js` PASS 16/16; lint and targeted Prettier with `--end-of-line auto` PASS; Avanti validation PASS.
-- [ ] Commit and push a PR for automatic preview and owner review. No browser automation, local server or production deployment.
+- [x] Commit `c36a430`, push and open PR #5; GitHub Actions and Vercel checks passed. Automatic preview: https://a-gitmas-carol-git-ui-final-w-2335ee-earlgreyhot1701ds-projects.vercel.app. No browser automation, local server or production deployment.
 - [ ] Owner visual approval at 320px and 390px; inspect text readability, first-screen action visibility, snowfall and rendering cost.
 
 ## T10 | Manual entry review | P5
