@@ -1,6 +1,6 @@
 {
   "projectName": "A Gitmas Carol",
-  "lastUpdated": "2026-12-21T20:41:27-08:00",
+  "lastUpdated": "2026-12-21T20:44:37-08:00",
   "steps": [
     {
       "id": 1,
@@ -50,7 +50,7 @@
     {
       "id": 10,
       "name": "Block 9 · Release QA",
-      "state": "in_progress"
+      "state": "done"
     },
     {
       "id": 11,
