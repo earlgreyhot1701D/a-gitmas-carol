@@ -38,6 +38,8 @@ Apply the Christmas Edition typography: Cinzel for masthead, Fraunces for ghost 
 
 Build local save and preview. Verify actual PNG 1600 × 900, long login, long paths, absent art, no clipping or source text. Compare counts with report. Confirm gitmas.lol appears on each personalized share image and gitmas.clewlabs.org is retained only as the documented fallback. Render the export at 1600 × 900 with Cinzel 72px weight 540 and 2px spacing for the masthead, Fraunces 28px weight 530 for ghost headings, Cormorant Garamond Italic 28px weight 550 for dialogue/closing, Source Sans 3 export sizes for username/year, repository names, counts and metadata, and IBM Plex Mono 18px for paths. Inspect the actual PNG full size and at 560px feed width against ChristmasEdition.png. Milestone A.
 
+For the approved attribution change, verify `clewlabs.org` is drawn in antique gold at bottom left for both sample and live exports, with the original count, site attribution and closing retained. Verify no overlap or clipping in the actual PNG; keep visual verification open until performed.
+
 ## T7 | Homepage | P1 P6 P7
 
 Implement approved form and sample. Test keyboard submission, pasted @, invalid login, public/sample.json dated 2026-12-15T00:00:00Z with no GitHub or live report calls and return to form. Add Vercel Web Analytics with no custom events or personalized payloads. Never fake progress. Run T7 in SHARING.md.
@@ -55,10 +57,12 @@ For local release QA, verify `.gitignore` and `.vercelignore` exclude `.env*`, `
 For the approved quality pass, verify the pinned development tools with `npm run lint`, `npm run format:check` and `node --test`; keep all tools in `devDependencies`. Test the import-safe local server, homepage route, TTF/ICO/Web Manifest MIME types and directory traversal rejection. With `node_modules/` absent, verify `/`, `/report.html?fixture=sample` and `/export.html?fixture=sample` return HTTP 200.
 
 Release catchup checklist — each item remains open until verified for production:
-- Hosted API response header verification.
-- Manifest correction verification, including the credentialed link and resolved manifest.
-- Production analytics confirmation.
-- Final production privacy and security checks.
+- [x] Hosted API response header verification: production 200, 400, 405 and 415 responses had JSON content type, `Cache-Control: no-store` and `X-Robots-Tag: noindex`.
+- [x] Manifest correction verification: production homepage has the credentialed link; the JSON manifest and its 192px and 512px PNG icons resolve publicly with matching dimensions.
+- [ ] Production analytics confirmation: script and view request observed; Shara reports dashboard activity. Actual payload contents and plan activity require independent verification.
+- [ ] Final production privacy and security checks: public-only filtering is covered by offline tests and source review, but deployed credential scope, provider logs and full analytics payloads were not inspected.
+
+Discovery analytics approval: support safely verified external HTTPS origin referrals without exposing referrer paths, query strings or personalized fields; retain clean-homepage and report/export/embed exclusions. UTM attribution requires independently verified safe values and Hobby support. Keep the existing guard until the actual provider payload and all privacy safeguards can be verified.
 
 Prompt 13 local implementation — Shara approved the visual polish on 20 December 2026. Block 9 remains in progress pending four hosted release checks:
 - [x] Pre-change baseline: `npm run lint` passed and `node --test` passed 111/111; `npm run format:check` reported 47 existing formatting warnings before Prompt 13 edits.
@@ -95,7 +99,7 @@ Prompt 17 — Block 9 remains in progress:
 - [x] `node --test test/snowfall.test.js test/t7.test.js test/t8.4.test.js` PASS 16/16; lint and targeted Prettier with `--end-of-line auto` PASS; Avanti validation PASS.
 - [x] Commit `c36a430`, push and open PR #5; GitHub Actions and Vercel checks passed. Automatic preview: https://a-gitmas-carol-git-ui-final-w-2335ee-earlgreyhot1701ds-projects.vercel.app. No browser automation, local server or production deployment.
 - [x] Shara approved the Prompt 17 visual refinements on 21 December 2026. Battery performance was not independently tested.
-- [ ] Complete the four remaining hosted release acceptance checks; keep Block 9 open.
+- [ ] Complete the remaining hosted analytics and privacy/security acceptance checks; keep Block 9 open.
 
 ## T10 | Manual entry review | P5
 

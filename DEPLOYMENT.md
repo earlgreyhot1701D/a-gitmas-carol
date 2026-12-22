@@ -23,6 +23,8 @@ T8. A hosted request requires both GITMAS_LIVE=1 and server GITHUB_TOKEN. Leave 
 
 Only direct visits and bare https://dev.to/ referrals to the clean homepage count. Query strings, fragments, other referrals, report and export are excluded. Review screenshots privately before publishing any evidence. Never publish environment files, logs or test artifacts. For a future AI release, update disclosure and attribution together with the release lock.
 
+Shara approved expanding discovery to safely supported HTTPS referring origins, but that expansion remains unimplemented pending payload-level privacy verification. The currently served Vercel script reads `document.referrer` separately from the `beforeSend` event and can include stored attribution data; do not assume URL redaction sanitizes the referrer. Vercel's published Hobby pricing does not include UTM parameters. Keep query-string visits excluded; do not enable paid features or weaken the existing guard.
+
 Before a trusted preview, confirm `.gitignore` and `.vercelignore` both exclude `.env*`, `*.pem`, `*.key`, `.vercel/`, `assets/art/`, `press/`, `references/`, `test-results/`, `playwright-report/`, `test/screenshots/`, `node_modules/` and generated `carol.json`. The public WebP assets under `public/art/` remain included. The API function imports `src/report.js` and its story dependencies; keep `src/reading.js` and `src/readings.json` available so the full reviewed deterministic library is bundled with `api/carol.js`.
 
 Preview command, from the linked repository root after trusted Preview settings are confirmed:
