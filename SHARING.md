@@ -6,7 +6,7 @@ P7 and T7. In the homepage shell place <!-- gitmas:head --><!-- /gitmas:head -->
 
 P8 and T9. For root hosting run node scripts/share.mjs https://your-real-domain.example from the repo root using the actual HTTPS origin before publishing. Updates only marker interiors, robots and sitemap. Do not ship the example domain. In the shared head partial and generated homepage, use exactly `<link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials">`. Verify the HTML source, canonical, metadata, icon, manifest, social PNG, robots and sitemap all resolve publicly. Keep report data out of metadata, URLs and sitemap. Send Cache-Control: no-store and X-Robots-Tag: noindex on API responses. Crawling rules do not protect data. Review the live unfurl before announcing. No social posting automation.
 
-Approved production domain: https://gitmas.lol. Approved future fallback: https://gitmas.clewlabs.org. Personalized share images include gitmas.lol; no domain configuration or deployment is authorized by this specification change.
+Canonical production origin: https://www.gitmas.lol. The existing https://gitmas.lol sharing link redirects to that origin and remains unchanged. Approved future fallback: https://gitmas.clewlabs.org. Personalized share images include gitmas.lol; no domain configuration or deployment is authorized by this specification change.
 
 
 P9. A later gift release may include one reviewed extract from the same story. No extra model calls. No change to attribution or disclosure obligations.

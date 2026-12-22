@@ -8,6 +8,8 @@ P3. Yet to Come overlaps those categories. Search TODO and STUB on default branc
 
 P4. Present the approved opening exactly as `"On the {ordinal day} of {month}, three spirits came calling."` followed by `"Being an account of the repositories of {username}, in the year {reportYear}."`, with ordinal day and month words generated from the UTC snapshot. Preserve the exact UTC snapshot only in report metadata. Include three illustrated ghosts with deterministic lines, up to ten rows per ghost, totals independent of displayed rows, Between count, exclusions and How the ghosts decide. Indicate truncation. Preserve the existing first-viewport content while refining the report header spacing: desktop gaps are 16px from username/year to Share, 24px from Share to the opening, and 24px from the opening to the gold divider; mobile gaps are 12px, 18px and 18px respectively.
 
+Use `Sample Report | A Gitmas Carol` as the browser title for sample and other fictional fixture reports, and `Report | A Gitmas Carol` for live reports, including the parent tab when a live report is embedded. Never include a username or report data in titles.
+
 Keep the existing dynamic ghost dialogue and add these distinct, permanent supporting lines beneath the headings:
 * Ghost of Commits Past: “The projects you meant to return to.”
 * Ghost of Commits Present: “The work keeping your keyboard warm.”
@@ -60,7 +62,7 @@ Prompt 17 supersedes prior snowfall density and appearance values: target 120–
 Deferred: commit messages, authentication, private repos, database, social integrations. Never write to GitHub.
 
 
-P7 and P8. SHARING.md defines the About links and public sharing behavior. The intended public origin is https://gitmas.lol with https://gitmas.clewlabs.org reserved as a fallback.
+P7 and P8. SHARING.md defines the About links and public sharing behavior. The canonical production origin is https://www.gitmas.lol with https://gitmas.clewlabs.org reserved as a fallback. Preserve the approved apex-domain sharing link and caption copy.
 
 P7 About. Open About from a restrained “About ⓘ” button into an accessible dark-glass dialog. Use one shared source, `partials/about.html`, for identical content on the homepage and report; do not retain a redundant footer disclosure. Use native dialog behavior where supported, explicit close controls, Escape, contained keyboard focus, and focus return. Preserve the approved copy:
 

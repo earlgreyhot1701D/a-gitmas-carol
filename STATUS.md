@@ -16,6 +16,18 @@
 
 Current production follow-up, 21 December 2026: production and the custom domain are live; API headers and the production manifest were verified below. Earlier release-status statements in the table are historical. Hosted analytics and final privacy/security checks remain open.
 
+### Canonical and report-title corrections (Block 9; P4/P7/P8; T5/T7/T9)
+
+- [x] Preserve uncommitted hosted acceptance evidence and verify Avanti vocabulary and the active branch.
+- [x] Inspect sharing build and public production metadata: canonical, social image URLs, robots and sitemap currently use `https://gitmas.lol`; production redirects to `https://www.gitmas.lol`. The sharing build derives these from `SITE_ORIGIN`, which exists in Vercel for Production and Preview; its current value was not retrieved.
+- [x] Record Shara's independent browser QA: READY WITH MINOR LIMITATIONS; 116/116 tests passed; no launch blockers identified; Clew Labs PNG attribution and direct analytics payload verified; full GitHub referral path suppressed. Shara approves the attribution. Existing owner-reported PNG save and native sharing evidence is preserved.
+- [x] Regenerate sharing artifacts for the canonical origin and add sample/live nonpersonal titles; focused regressions PASS 25/25, including the parent tab for live reports and a nonproduction build origin.
+- [x] Run `node --test` PASS 117/117, `npm run lint` PASS, and targeted Prettier with `--end-of-line auto` PASS. The separately reported 116/116 result above is the independent review.
+- [x] Validate Avanti: 9 done, 1 in progress and 1 planned; `git diff --check` passes.
+- [ ] Commit and push to the existing PR, then mark it ready when checks pass.
+- [ ] Owner: verify/set Vercel Production/Preview `SITE_ORIGIN` to `https://www.gitmas.lol`; only deploy later when separately authorized.
+- [ ] Verify reduced motion on a physical device and inspect an actual social-platform preview. External GitHub attribution remains unverified; full referrer paths are intentionally excluded.
+
 ### Discovery analytics and export attribution (Block 9; P5/P6; T6/T9)
 
 - [x] Preserve uncommitted hosted acceptance evidence and create `feature/discovery-analytics`; Avanti precheck passed (9 done, 1 in progress, 1 planned).
@@ -24,12 +36,14 @@ Current production follow-up, 21 December 2026: production and the custom domain
 - [x] Execute the production Vercel script in an isolated synthetic VM with its network transport intercepted: the request body included the full synthetic referrer path despite `beforeSend`, and a synthetic stored user ID was included. No analytics request was sent.
 - [x] Implement the fail-closed subset: direct visits and 12 enumerated trusted HTTPS origins only, with exact origin-only referrers; reject paths, queries, flags, custom events and stored/unreadable provider attribution. Recheck gates on each pageview.
 - [x] Execute the actual currently served Vercel script with the new loader and intercepted synthetic requests. Direct visits and four tested trusted origins sent only the synthetic homepage, origin and script version; paths, unlisted hosts and stored identifiers sent nothing, and later stored IDs/custom events sent no additional payload. No analytics event was transmitted.
-- [ ] General discovery for unlisted websites, independent hosted payload privacy and protection against provider-script changes remain open.
-- [ ] Inspect the actual hosted preview analytics payload: the browser redirects to Vercel login. The Vercel CLI is signed in, but its documented `curl` command can generate an automation bypass credential, so it was not run. No analytics event was sent by this access check.
+- [x] Direct homepage analytics payload privacy: PASS, owner-reported. Shara inspected the Vercel preview in browser DevTools and observed only `o` (clean preview homepage), `r` (empty) and `sv` (0.1.3); no additional payload fields.
+- [ ] Verify external referrer attribution in the hosted preview. Automated tests cover six of the 12 trusted origins and reject sensitive paths and queries; the other six origins are not individually covered.
+- [ ] General discovery for unlisted websites, production payload privacy, deployed credential scope, provider logs and protection against provider-script changes remain open.
+- [x] Earlier preview access attempt redirected this browser to Vercel login. The signed-in Vercel CLI's documented `curl` command can generate an automation bypass credential and was not run.
 - [x] Add bottom-left `clewlabs.org` to the shared export renderer; synthetic sample/live canvas-call tests retain the Between count, site attribution and closing.
 - [x] Run `node --test` PASS 116/116, `npm run lint` PASS, targeted Prettier with `--end-of-line auto` PASS, and Avanti PASS (9 done, 1 in progress, 1 planned). An initial lint equality warning was corrected and the checks rerun.
 - [x] Inspect synthetic sample and live-model canvas exports in a server-free browser fixture using the existing renderer, locally embedded approved art/fonts and mocked fixture data. Both encoded as 1600×900 PNGs. The sample attribution bounds were x=56–141 and y=878–894, separate from the closing at x=662–938 and y=841–870; visual inspection found no clipping or overlap. Actual visitor reports were not used.
-- [x] Commit and push the attribution, limited discovery and acceptance evidence; open draft PR [#6](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/6). Its Vercel preview completed at https://a-gitmas-carol-git-feature-di-a8e000-earlgreyhot1701ds-projects.vercel.app and redirects to Vercel login. General discovery and hosted privacy checks remain outstanding; keep Block 9 open.
+- [x] Commit and push the attribution, limited discovery and acceptance evidence; open draft PR [#6](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/6). Its Vercel preview completed at https://a-gitmas-carol-git-feature-di-a8e000-earlgreyhot1701ds-projects.vercel.app. General discovery and remaining hosted privacy checks remain outstanding; keep Block 9 open.
 
 ## Task checklist
 

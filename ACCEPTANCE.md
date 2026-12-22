@@ -52,6 +52,8 @@ Implement bounded server endpoint. Test two simultaneous accounts with no leakag
 
 Run regression checks. Verify 320, 390 and 1440 px, zoom, keyboard, reduced motion, contrast, sample during outage and download. Verify Web Analytics uses only the Hobby allowance and sends no usernames, repository names, code fragments or report data. Record evidence and confirm gitmas.lol as the production target, with gitmas.clewlabs.org documented as fallback, before release. Run T9 in SHARING.md. Milestone B.
 
+For the approved release corrections, build with `https://www.gitmas.lol` and verify canonical, Open Graph, Twitter image, robots and sitemap URLs use that origin; do not hardcode a build-time override. Verify sample and fictional fixture titles are `Sample Report | A Gitmas Carol`, and live report and parent-tab titles are `Report | A Gitmas Carol` without personalized details. Production metadata remains pending until the owner verifies `SITE_ORIGIN` and authorizes a later deployment.
+
 For local release QA, verify `.gitignore` and `.vercelignore` exclude `.env*`, `*.pem`, `*.key`, `.vercel/`, `assets/art/`, `press/`, `references/`, `test-results/`, `playwright-report/`, `test/screenshots/`, `node_modules/` and `carol.json`. Check tracked paths for credential-like filenames without opening credential files. Exercise sample navigation after a mocked `/api/carol` failure. Build metadata in an isolated temporary directory; do not deploy.
 
 For the approved quality pass, verify the pinned development tools with `npm run lint`, `npm run format:check` and `node --test`; keep all tools in `devDependencies`. Test the import-safe local server, homepage route, TTF/ICO/Web Manifest MIME types and directory traversal rejection. With `node_modules/` absent, verify `/`, `/report.html?fixture=sample` and `/export.html?fixture=sample` return HTTP 200.
@@ -63,6 +65,11 @@ Release catchup checklist — each item remains open until verified for producti
 - [ ] Final production privacy and security checks: public-only filtering is covered by offline tests and source review, but deployed credential scope, provider logs and full analytics payloads were not inspected.
 
 Discovery analytics approval: accept direct visits and a fixed set of trusted HTTPS referring origins only when the received referrer is exactly the bare origin plus `/`. Drop paths, query strings, unlisted hosts, custom events, dirty homepage URLs, report/export/embed visits and any event when provider attribution storage exists or cannot be read. Exercise the actual currently served provider script in a synthetic intercepted environment, including stored IDs and full paths; hosted payload privacy remains open until independently verified. UTM attribution requires independently verified safe values and Hobby support.
+
+- [x] Direct homepage payload privacy on the Vercel preview: PASS, owner-reported. Shara observed `o` as the clean preview homepage URL, `r` as an empty string, and `sv` as `0.1.3`, with no other fields.
+- [ ] Verify external referrer attribution on the hosted preview. Existing offline tests individually cover six of the 12 trusted origins and reject sensitive referrer paths and queries; the other six origins are not individually tested.
+
+Independent browser QA, owner-reported: 116/116 tests passed; no launch blockers identified; Clew Labs PNG attribution and direct analytics payload verified; a full GitHub referral path was suppressed. Shara approves the Clew Labs attribution. Reduced-motion device verification and an actual social-platform preview remain outstanding. Full referring paths are intentionally excluded; do not claim successful GitHub referral attribution.
 
 Prompt 13 local implementation — Shara approved the visual polish on 20 December 2026. Block 9 remains in progress pending four hosted release checks:
 - [x] Pre-change baseline: `npm run lint` passed and `node --test` passed 111/111; `npm run format:check` reported 47 existing formatting warnings before Prompt 13 edits.

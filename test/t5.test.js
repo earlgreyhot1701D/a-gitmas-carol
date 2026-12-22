@@ -2,9 +2,57 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { readFile, access } = require('node:fs/promises');
 const { join } = require('node:path');
+const vm = require('node:vm');
 const { openingFor } = require('../src/story');
 
 const root = join(__dirname, '..');
+
+test('sample and live reports use nonpersonal browser titles', async () => {
+  const source = await readFile(join(root, 'public', 'report.js'), 'utf8');
+  const sample = JSON.parse(await readFile(join(root, 'public', 'sample.json'), 'utf8'));
+  for (const [fixture, expected] of [
+    ['sample', 'Sample Report | A Gitmas Carol'],
+    ['complete', 'Sample Report | A Gitmas Carol'],
+    ['live', 'Report | A Gitmas Carol']
+  ]) {
+    const elements = new Map();
+    const makeElement = () => ({
+      style: {},
+      append() {},
+      replaceChildren() {},
+      addEventListener() {}
+    });
+    const document = {
+      title: 'initial',
+      body: { dataset: {} },
+      getElementById(id) {
+        if (!elements.has(id)) elements.set(id, makeElement());
+        return elements.get(id);
+      },
+      createElement: makeElement
+    };
+    const window = {
+      parent: { carolReport: sample },
+      GitmasInfoTooltips: { install() {} }
+    };
+    const errors = [];
+    vm.runInNewContext(source, {
+      document,
+      window,
+      location: { search: `?fixture=${fixture}` },
+      URLSearchParams,
+      URL,
+      fetch: async () => ({ ok: true, json: async () => sample }),
+      console: { error: (...args) => errors.push(args) },
+      Date,
+      Intl
+    });
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.deepEqual(errors, [], fixture);
+    assert.equal(document.title, expected, fixture);
+    assert.doesNotMatch(document.title, /sample-account/i);
+  }
+});
 
 test('uses the approved two-sentence UTC opening in every fixture', async () => {
   for (const name of ['complete', 'empty', 'partial', 'unavailable']) {

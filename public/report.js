@@ -104,6 +104,8 @@
     const fixture = params.get('fixture') || 'complete';
     const allowed = new Set(['complete', 'empty', 'partial', 'unavailable', 'live', 'sample']);
     const selected = allowed.has(fixture) ? fixture : 'complete';
+    document.title =
+      selected === 'live' ? 'Report | A Gitmas Carol' : 'Sample Report | A Gitmas Carol';
     let model;
     if (selected === 'live') {
       model = window.parent.carolReport;

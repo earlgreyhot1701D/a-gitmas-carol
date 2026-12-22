@@ -21,12 +21,10 @@ test('real sharing build preserves the homepage on repeated builds', (t) => {
     fs.mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true });
     fs.copyFileSync(path.join(root, file), path.join(cwd, file));
   }
-  function build() {
-    require('node:child_process').execFileSync(
-      process.execPath,
-      ['scripts/share.mjs', 'https://gitmas.lol'],
-      { cwd }
-    );
+  function build(origin = 'https://www.gitmas.lol') {
+    require('node:child_process').execFileSync(process.execPath, ['scripts/share.mjs', origin], {
+      cwd
+    });
     return fs.readFileSync(path.join(cwd, 'public/index.html'), 'utf8');
   }
   const html = build();
@@ -39,9 +37,10 @@ test('real sharing build preserves the homepage on repeated builds', (t) => {
     '/about.css',
     '<title>',
     manifestLink,
-    'href="https://gitmas.lol/"',
-    'property="og:image" content="https://gitmas.lol/social/GitmasSocial.png"',
-    'name="twitter:image" content="https://gitmas.lol/social/GitmasSocial.png"',
+    'href="https://www.gitmas.lol/"',
+    'property="og:url" content="https://www.gitmas.lol/"',
+    'property="og:image" content="https://www.gitmas.lol/social/GitmasSocial.png"',
+    'name="twitter:image" content="https://www.gitmas.lol/social/GitmasSocial.png"',
     'https://clewlabs.org/',
     '/analytics.js'
   ]) {
@@ -51,8 +50,8 @@ test('real sharing build preserves the homepage on repeated builds', (t) => {
     assert.ok(fs.existsSync(path.join(root, 'public', url)), url);
   }
   for (const [file, url] of [
-    ['robots.txt', 'https://gitmas.lol/sitemap.xml'],
-    ['sitemap.xml', '<loc>https://gitmas.lol/</loc>']
+    ['robots.txt', 'https://www.gitmas.lol/sitemap.xml'],
+    ['sitemap.xml', '<loc>https://www.gitmas.lol/</loc>']
   ]) {
     assert.ok(fs.readFileSync(path.join(cwd, 'public', file), 'utf8').includes(url));
   }
@@ -61,6 +60,7 @@ test('real sharing build preserves the homepage on repeated builds', (t) => {
     assert.match(page, /Clew Labs/);
     assert.match(page, /No AI service processes your report/);
   }
+  assert.match(build('https://preview.example'), /href="https:\/\/preview\.example\/"/);
 });
 
 test('Vercel upload allowlist excludes private roots and credential files', () => {
