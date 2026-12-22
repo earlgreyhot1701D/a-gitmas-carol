@@ -81,31 +81,82 @@ test('Vercel upload allowlist excludes private roots and credential files', () =
   }
 });
 
-test('analytics only loads for clean homepage visits', () => {
-  function scripts(url, referrer = '', embedded = false) {
+test('analytics admits only trusted origin-only referrals and fails closed on attribution data', () => {
+  function load(url, referrer = '', embedded = false, stored = null, storageFails = false) {
     const out = [];
     const document = {
       referrer,
       createElement: () => ({}),
-      head: { append: (s) => out.push(s.src) }
+      head: { append: (s) => out.push(s.src) },
+      querySelector: () => null
     };
     const window = {};
     window.top = embedded ? {} : window;
+    const location = new URL(url, 'https://gitmas.lol');
+    const localStorage = {
+      getItem: () => {
+        if (storageFails) throw new Error('Storage unavailable');
+        return stored;
+      }
+    };
     require('node:vm').runInNewContext(read('public/analytics.js'), {
       document,
       window,
-      location: new URL(url, 'https://gitmas.lol')
+      location,
+      localStorage
     });
-    return out;
+    return { out, window, location, document, localStorage };
   }
-  assert.deepEqual(scripts('/'), ['/_vercel/insights/script.js']);
-  assert.deepEqual(scripts('/', 'https://dev.to/'), ['/_vercel/insights/script.js']);
-  assert.deepEqual(scripts('/', 'https://dev.to/Alice'), []);
+  for (const referrer of [
+    '',
+    'https://dev.to/',
+    'https://github.com/',
+    'https://www.google.com/',
+    'https://www.bing.com/',
+    'https://www.reddit.com/',
+    'https://news.ycombinator.com/'
+  ]) {
+    assert.deepEqual(load('/', referrer).out, ['/_vercel/insights/script.js'], referrer);
+  }
+  for (const referrer of [
+    'https://dev.to/Alice',
+    'https://github.com/Alice/repo',
+    'https://user:password@github.com/',
+    'https://github.com/#Alice',
+    'https://www.google.com/?q=Alice',
+    'https://alice.github.io/',
+    'https://example.org/',
+    'http://github.com/',
+    'https://github.com.evil.example/'
+  ]) {
+    assert.deepEqual(load('/', referrer).out, [], referrer);
+  }
   for (const url of ['/?login=Alice', '/#Alice', '/report.html', '/export.html', '/Alice']) {
-    assert.deepEqual(scripts(url), []);
+    assert.deepEqual(load(url).out, []);
   }
-  assert.deepEqual(scripts('/', 'https://example.org/Alice'), []);
-  assert.deepEqual(scripts('/', '', true), []);
+  assert.deepEqual(load('/', '', true).out, []);
+  assert.deepEqual(load('/', '', false, '{"userId":"Alice"}').out, []);
+  assert.deepEqual(load('/', '', false, null, true).out, []);
+  const active = load('/', 'https://github.com/');
+  const [command, beforeSend] = active.window.vaq[0];
+  assert.equal(command, 'beforeSend');
+  const pageview = { type: 'pageview', url: 'https://gitmas.lol/' };
+  assert.equal(beforeSend(pageview), pageview);
+  assert.equal(beforeSend({ ...pageview, type: 'event' }), null);
+  assert.equal(beforeSend({ ...pageview, payload: { username: 'Alice' } }), null);
+  assert.equal(beforeSend({ ...pageview, __cdp: 'Alice' }), null);
+  assert.equal(beforeSend({ ...pageview, url: 'https://gitmas.lol/?login=Alice' }), null);
+  active.document.referrer = 'https://github.com/Alice';
+  assert.equal(beforeSend(pageview), null);
+  active.document.referrer = 'https://github.com/';
+  active.localStorage.getItem = () => '{"userId":"Alice"}';
+  assert.equal(beforeSend(pageview), null);
+  active.localStorage.getItem = () => null;
+  active.document.querySelector = () => ({});
+  assert.equal(beforeSend(pageview), null);
+  active.document.querySelector = () => null;
+  active.location.hash = '#Alice';
+  assert.equal(beforeSend(pageview), null);
   for (const f of ['report', 'export']) {
     assert.doesNotMatch(read('public/' + f + '.html'), /analytics\.js|_vercel\/insights/);
   }
