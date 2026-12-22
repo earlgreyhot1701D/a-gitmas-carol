@@ -25,7 +25,7 @@ Current production follow-up, 21 December 2026: production and the custom domain
 - [ ] Expand referrals only after origin-only and all privacy exclusions can be proven. Existing guard remains unchanged; stored attribution is also an unresolved existing privacy risk.
 - [x] Add bottom-left `clewlabs.org` to the shared export renderer; synthetic sample/live canvas-call tests retain the Between count, site attribution and closing.
 - [x] Run `node --test` PASS 116/116, `npm run lint` PASS, targeted Prettier with `--end-of-line auto` PASS, and Avanti PASS (9 done, 1 in progress, 1 planned).
-- [ ] Inspect actual rendered sample and live PNGs for clipping and overlap. Two installed browsers returned empty headless output; the temporary loopback server stopped. Canvas-call tests do not establish visual placement.
+- [x] Inspect synthetic sample and live-model canvas exports in a server-free browser fixture using the existing renderer, locally embedded approved art/fonts and mocked fixture data. Both encoded as 1600×900 PNGs. The sample attribution bounds were x=56–141 and y=878–894, separate from the closing at x=662–938 and y=841–870; visual inspection found no clipping or overlap. Actual visitor reports were not used.
 - [x] Commit and push the attribution and acceptance evidence; open draft PR [#6](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/6). Its initial Vercel preview completed at https://a-gitmas-carol-git-feature-di-a8e000-earlgreyhot1701ds-projects.vercel.app. Analytics expansion and visual PNG inspection remain outstanding; keep Block 9 open.
 
 ## Task checklist
