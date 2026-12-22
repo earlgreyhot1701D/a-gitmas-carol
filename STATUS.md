@@ -26,7 +26,7 @@ Current production follow-up, 21 December 2026: production and the custom domain
 - [x] Add bottom-left `clewlabs.org` to the shared export renderer; synthetic sample/live canvas-call tests retain the Between count, site attribution and closing.
 - [x] Run `node --test` PASS 116/116, `npm run lint` PASS, targeted Prettier with `--end-of-line auto` PASS, and Avanti PASS (9 done, 1 in progress, 1 planned).
 - [ ] Inspect actual rendered sample and live PNGs for clipping and overlap. Two installed browsers returned empty headless output; the temporary loopback server stopped. Canvas-call tests do not establish visual placement.
-- [ ] Commit and push approved deliverables, open a PR, and report the automatic preview. Keep Block 9 open.
+- [x] Commit and push the attribution and acceptance evidence; open draft PR [#6](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/6). Its initial Vercel preview completed at https://a-gitmas-carol-git-feature-di-a8e000-earlgreyhot1701ds-projects.vercel.app. Analytics expansion and visual PNG inspection remain outstanding; keep Block 9 open.
 
 ## Task checklist
 
