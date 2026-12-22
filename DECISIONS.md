@@ -106,3 +106,5 @@ Post-push verification: implementation commit `f875dc5` is on the existing PR; G
 Verification: targeted snowfall, homepage and related regressions PASS 16/16; `npm run lint` PASS; targeted Prettier with `--end-of-line auto` PASS; Avanti PASS (9 done, 1 in progress, 1 planned). Controller tests observed 35, 39 and 135 particles at sampled sizes and preserved the first particle across mobile resize; 16ms animation frames render. Layout, readability and battery use were not measured in a browser and require visual review.
 
 Implementation commit `c36a430` is pushed; PR #5 GitHub Actions and Vercel checks passed. Automatic preview: https://a-gitmas-carol-git-ui-final-w-2335ee-earlgreyhot1701ds-projects.vercel.app. Await owner visual approval; no production deployment or merge.
+
+21 December 2026 | Shara approved the Prompt 17 visual refinements and authorized merging PR #5. This records owner approval only; battery performance was not independently tested. Block 9 and its four hosted acceptance checks remain open.

@@ -94,7 +94,8 @@ Prompt 17 — Block 9 remains in progress:
 - [x] Apply mobile-only navigation clearance, artwork scaling and headline wrapping styles; desktop rules remain unchanged. Actual 320px/390px layout and first-screen usability remain unverified.
 - [x] `node --test test/snowfall.test.js test/t7.test.js test/t8.4.test.js` PASS 16/16; lint and targeted Prettier with `--end-of-line auto` PASS; Avanti validation PASS.
 - [x] Commit `c36a430`, push and open PR #5; GitHub Actions and Vercel checks passed. Automatic preview: https://a-gitmas-carol-git-ui-final-w-2335ee-earlgreyhot1701ds-projects.vercel.app. No browser automation, local server or production deployment.
-- [ ] Owner visual approval at 320px and 390px; inspect text readability, first-screen action visibility, snowfall and rendering cost.
+- [x] Shara approved the Prompt 17 visual refinements on 21 December 2026. Battery performance was not independently tested.
+- [ ] Complete the four remaining hosted release acceptance checks; keep Block 9 open.
 
 ## T10 | Manual entry review | P5
 
