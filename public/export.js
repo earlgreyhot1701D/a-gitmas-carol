@@ -267,6 +267,11 @@
     context.font = 'italic 550 28px "Cormorant Garamond", Georgia, serif';
     context.fillStyle = '#F5EBD7';
     context.fillText(model.story.christmasMorning.closing, width / 2, 862);
+
+    context.textAlign = 'left';
+    context.font = '420 16px "Source Sans 3", system-ui, sans-serif';
+    context.fillStyle = '#D9B774';
+    context.fillText('clewlabs.org', 56, 890);
   }
 
   const downloadButton = document.getElementById('download-export');

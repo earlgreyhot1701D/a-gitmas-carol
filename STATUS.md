@@ -14,6 +14,57 @@
 | 9 Release QA | T9 | in_progress | Local QA passed: prior `node --test` 107/107; focused release/accessibility/sample/share checks 38/38; repeated isolated build; static asset/metadata checks; Git/Vercel exclusion and tracked-filename checks; README local links, LICENSE and deployment docs reviewed. Prompt 12 quality pass: `npm run lint` PASS (0 errors, 0 warnings), `npm run format:check` PASS, `node --test` PASS 111/111. The import-safe local server passes homepage, TTF/ICO/Web Manifest MIME and encoded traversal checks; with `node_modules/` moved aside, the homepage, sample report and sample export each returned HTTP 200 and startup logged `/`. `.gitignore` excludes `node_modules/`. Public repository is merged into `main`; Vercel preview deployments exist, while production deployment and custom-domain verification remain outstanding. Commit `b19901b` is pushed to `quality/release-pass`; [PR #2](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/2) is open. Prompt 13 local evidence: `node --test` PASS 114/114, lint PASS (0 errors/warnings), targeted Prettier PASS, and full `npx prettier --check --end-of-line auto .` PASS; the default Windows check reports 46 line-ending warnings. Chromium confirmed header gaps 16/24/24px desktop and 12/18/18px mobile, no overflow/console errors/external requests at six widths and 640×384 zoom-equivalent, and snow pause/resume, visibility pause and reduced-motion behavior. Shara approved the visual polish on 20 December 2026; screenshots remain in `test-results/prompt13/`, and the local preview server was stopped. Trusted Enter/Space activation was not independently exercised. Block 9 remains in progress; four hosted/production catchup checks remain unchecked. No credential contents or external services accessed. |
 | 10 Manual entry review | T10 | planned | Pending |
 
+Current production follow-up, 21 December 2026: production and the custom domain are live; API headers and the production manifest were verified below. Earlier release-status statements in the table are historical. Hosted analytics and final privacy/security checks remain open.
+
+### Prompt 22 final release (Block 9; P6/P7; T7/T9)
+
+- [x] Confirm PR #6 targets `main`, is mergeable and green, and its remote head is `b9f47ec`; fast-forward the clean feature checkout. Avanti precheck: 9 done, 1 in progress, 1 planned.
+- [x] Record Shara's independently reported Claude security verdict SAFE WITH DOCUMENTED LIMITATIONS and accepted release limitations in `DEPLOYMENT.md`; neither the reviewed token's correspondence to the deployed secret nor failed-request logging was verified.
+- [x] Preserve Shara's earlier reported device reduced-motion, social preview, PNG download, native sharing, analytics dashboard activity, visual approval and updated `SITE_ORIGIN` evidence.
+- [x] Add the approved public privacy disclosure to About and README and regenerate the homepage. Focused About/build regressions PASS 8/8; shared-partial parity, dialog labeling and scrollable styling are checked. Expanded copy has not been independently visually checked at mobile widths.
+- [x] Run `node --test` PASS 118/118, `npm run lint` PASS, targeted Prettier with `--end-of-line auto` PASS, `git diff --check` PASS and Avanti PASS (9 done, 1 in progress, 1 planned).
+- [ ] Push PR #6, verify the final head and green checks, and merge without bypassing protections.
+- [ ] Verify the automatic production deployment and hosted acceptance; document evidence and only close Block 9 when accepted limitations and required checks are reconciled. Keep Block 10 planned.
+
+### Canonical and report-title corrections (Block 9; P4/P7/P8; T5/T7/T9)
+
+- [x] Preserve uncommitted hosted acceptance evidence and verify Avanti vocabulary and the active branch.
+- [x] Inspect sharing build and public production metadata: canonical, social image URLs, robots and sitemap currently use `https://gitmas.lol`; production redirects to `https://www.gitmas.lol`. The sharing build derives these from `SITE_ORIGIN`, which exists in Vercel for Production and Preview; its current value was not retrieved.
+- [x] Record Shara's independent browser QA: READY WITH MINOR LIMITATIONS; 116/116 tests passed; no launch blockers identified; Clew Labs PNG attribution and direct analytics payload verified; full GitHub referral path suppressed. Shara approves the attribution. Existing owner-reported PNG save and native sharing evidence is preserved.
+- [x] Regenerate sharing artifacts for the canonical origin and add sample/live nonpersonal titles; focused regressions PASS 25/25, including the parent tab for live reports and a nonproduction build origin.
+- [x] Run `node --test` PASS 117/117, `npm run lint` PASS, and targeted Prettier with `--end-of-line auto` PASS. The separately reported 116/116 result above is the independent review.
+- [x] Validate Avanti: 9 done, 1 in progress and 1 planned; `git diff --check` passes.
+- [x] Commit and push the corrections as `0cac2b2`; GitHub Actions and Vercel passed on that revision, and PR [#6](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/6) was marked ready for review.
+- [x] Owner-reported: Shara updated the Vercel `SITE_ORIGIN` configuration. The stored value was not independently read, and production metadata must be rechecked after the next separately authorized production deployment.
+- [x] Owner-reported manual verification by Shara, 21 December 2026: reduced motion passed on a physical device; social preview passed; PNG download and native sharing passed. These were not independently repeated.
+
+### Discovery analytics and export attribution (Block 9; P5/P6; T6/T9)
+
+- [x] Preserve uncommitted hosted acceptance evidence and create `feature/discovery-analytics`; Avanti precheck passed (9 done, 1 in progress, 1 planned).
+- [x] Record Shara's manual confirmations: PNG saved, native sharing succeeded, and production analytics dashboard activity was observed. These are owner-reported, not independently verified here.
+- [x] Inspect official Vercel documentation and the currently served script. Raw referrer is read separately from `beforeSend`, and stored attribution can enter the payload; UTM parameters are not included on Hobby.
+- [x] Execute the production Vercel script in an isolated synthetic VM with its network transport intercepted: the request body included the full synthetic referrer path despite `beforeSend`, and a synthetic stored user ID was included. No analytics request was sent.
+- [x] Implement the fail-closed subset: direct visits and 12 enumerated trusted HTTPS origins only, with exact origin-only referrers; reject paths, queries, flags, custom events and stored/unreadable provider attribution. Recheck gates on each pageview.
+- [x] Execute the actual currently served Vercel script with the new loader and intercepted synthetic requests. Direct visits and four tested trusted origins sent only the synthetic homepage, origin and script version; paths, unlisted hosts and stored identifiers sent nothing, and later stored IDs/custom events sent no additional payload. No analytics event was transmitted.
+- [x] Direct homepage analytics payload privacy: PASS, owner-reported. Shara inspected the Vercel preview in browser DevTools and observed only `o` (clean preview homepage), `r` (empty) and `sv` (0.1.3); no additional payload fields.
+- [ ] Verify external referrer attribution in the hosted preview for the remaining trusted origins. GitHub navigation is confirmed below; no other origin has been checked with a real visit. Automated tests cover six of the 12 trusted origins and reject sensitive paths and queries; the other six origins are not individually covered.
+- [ ] General discovery for unlisted websites, production payload privacy, deployed credential scope, provider logs and protection against provider-script changes remain open.
+- [x] Earlier preview access attempt redirected this browser to Vercel login. The signed-in Vercel CLI's documented `curl` command can generate an automation bypass credential and was not run.
+- [x] Add bottom-left `clewlabs.org` to the shared export renderer; synthetic sample/live canvas-call tests retain the Between count, site attribution and closing.
+- [x] Run `node --test` PASS 116/116, `npm run lint` PASS, targeted Prettier with `--end-of-line auto` PASS, and Avanti PASS (9 done, 1 in progress, 1 planned). An initial lint equality warning was corrected and the checks rerun.
+- [x] Inspect synthetic sample and live-model canvas exports in a server-free browser fixture using the existing renderer, locally embedded approved art/fonts and mocked fixture data. Both encoded as 1600×900 PNGs. The sample attribution bounds were x=56–141 and y=878–894, separate from the closing at x=662–938 and y=841–870; visual inspection found no clipping or overlap. Actual visitor reports were not used.
+- [x] Commit and push the attribution, limited discovery and acceptance evidence; open draft PR [#6](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/6). Its Vercel preview completed at https://a-gitmas-carol-git-feature-di-a8e000-earlgreyhot1701ds-projects.vercel.app. General discovery and remaining hosted privacy checks remain outstanding; keep Block 9 open.
+
+### Trim trusted referrers (Block 9; P6; T7/T9)
+
+- [x] Confirm the gap: a real click from PR #6 supplied the full GitHub path and no analytics request was made.
+- [x] Trim trusted referrers to their origin before the provider script loads; keep all other exclusions.
+- [x] `node --test` PASS 117/117 and lint PASS.
+- [x] Run the new code on the hosted preview after a real PR click, with sending blocked: the captured body had only the homepage, script version and `https://github.com/`.
+- [x] Confirm a live request from a deployed build containing this change (`ee145c9`): a real click from PR #6 reached the hosted preview, and the first page load made a `/_vercel/insights/view` request that returned HTTP 200.
+- [x] Verify origin sanitization through a controlled replay of the deployed code on that page with transmission blocked: the captured body held only the preview homepage, script version 0.1.3 and `https://github.com/`, with no username or path.
+- [ ] Payload verification limitation: the request body actually transmitted by the live visit was not independently captured. The replay is supporting evidence, not a capture of that request.
+
 ## Task checklist
 
 ### Block 0
@@ -150,10 +201,10 @@
 
 - [x] Apply and locally verify the exact credentialed manifest link in the shared head partial and generated homepage.
 - [x] Record owner-reported independent acceptance and close Block 8 with the four release checks explicitly deferred.
-- [ ] Hosted API response header verification.
-- [ ] Manifest correction verification in production.
-- [ ] Production analytics confirmation.
-- [ ] Final production privacy and security checks.
+- [x] Hosted API response headers: production 200, 400, 405 and 415 returned JSON, `Cache-Control: no-store` and `X-Robots-Tag: noindex`; two public live requests were made, one directly and one for the UI.
+- [x] Manifest correction in production: credentialed link, valid JSON and public 192px/512px icons with matching dimensions verified.
+- [ ] Production analytics confirmation: script and view request observed; Shara reports dashboard activity. Inspect actual request payloads and plan manually.
+- [ ] Final production privacy and security checks: provider logs, deployed configuration/credential scope and complete analytics payloads remain unverified; no credential contents were accessed.
 
 ### Block 9 Release QA (T9)
 
@@ -249,7 +300,18 @@
 - [x] Targeted snowfall/homepage regressions PASS 16/16, lint PASS, targeted Prettier with `--end-of-line auto` PASS, Avanti PASS (9 done, 1 in progress, 1 planned).
 - [x] Commit `c36a430`, push and open PR #5; GitHub Actions and Vercel checks passed. Automatic preview: https://a-gitmas-carol-git-ui-final-w-2335ee-earlgreyhot1701ds-projects.vercel.app.
 - [x] Shara approved the Prompt 17 visual refinements on 21 December 2026. Battery performance was not independently tested.
-- [ ] Keep Block 9 in progress and the four hosted acceptance checks open.
+- [ ] Keep Block 9 in progress; hosted analytics and privacy/security checks remain open.
+
+### Production hosted acceptance — 21 December 2026
+
+- [x] API: PASS for sampled 200, 400, 405 and 415 statuses and their JSON/no-store/noindex headers. Successful report omitted `searchAllowlist`; other error paths were not exercised.
+- [x] Manifest: PASS for credentialed homepage link, valid application manifest, public start URL and 192×192/512×512 PNG icons with matching dimensions.
+- [x] Social assets: PASS for Open Graph and Twitter metadata, canonical redirect, 1200×630 PNG, favicon, robots.txt and sitemap; URLs resolved without authentication. Actual third-party unfurl was not inspected.
+- [x] Sample report and share dialog rendered in production; its 1600×900 PNG encoded successfully and the download control reported starting. The live UI rendered a populated report with a clean parent URL. Saving the file and native sharing were not independently verified.
+- [x] Existing offline tests PASS 51/51 across repository/search privacy, hosted API, release, export and sharing checks. No credentials were retrieved or displayed.
+- [ ] Analytics: UNVERIFIED. Production loaded the Vercel script and made a `/insights/view` request. Shara reports dashboard activity; request body and actual account plan were not independently inspected. A dashboard/network review must verify no personalized fields are transmitted.
+- [ ] Privacy/security: UNVERIFIED overall. Source review and offline tests support public-only filtering; public-file scans found no token references, and the upload allowlist excludes private roots. Deployed credential scope, provider logs, and complete client traffic were not audited.
+- [ ] Release verification: Shara reports a saved PNG and successful native sharing; those outcomes were not independently checked. Battery performance remains untested. Block 10 stays planned.
 
 ### Block 10 Manual entry review
 

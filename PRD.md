@@ -8,6 +8,8 @@ P3. Yet to Come overlaps those categories. Search TODO and STUB on default branc
 
 P4. Present the approved opening exactly as `"On the {ordinal day} of {month}, three spirits came calling."` followed by `"Being an account of the repositories of {username}, in the year {reportYear}."`, with ordinal day and month words generated from the UTC snapshot. Preserve the exact UTC snapshot only in report metadata. Include three illustrated ghosts with deterministic lines, up to ten rows per ghost, totals independent of displayed rows, Between count, exclusions and How the ghosts decide. Indicate truncation. Preserve the existing first-viewport content while refining the report header spacing: desktop gaps are 16px from username/year to Share, 24px from Share to the opening, and 24px from the opening to the gold divider; mobile gaps are 12px, 18px and 18px respectively.
 
+Use `Sample Report | A Gitmas Carol` as the browser title for sample and other fictional fixture reports, and `Report | A Gitmas Carol` for live reports, including the parent tab when a live report is embedded. Never include a username or report data in titles.
+
 Keep the existing dynamic ghost dialogue and add these distinct, permanent supporting lines beneath the headings:
 * Ghost of Commits Past: “The projects you meant to return to.”
 * Ghost of Commits Present: “The work keeping your keyboard warm.”
@@ -21,7 +23,7 @@ Place a subtle brass-outlined information button beside each ghost heading and t
 
 Christmas Morning keeps the existing report story and disclosure. Its heading is “Christmas Morning”; add the exact reflection “The best part of a second chance is that you get to choose what happens next.” The verified action is labeled “Revisit a project” and continues to use the first existing verified file, sorted by repo then path, through the existing safe-link validation. If no verified action exists, preserve the existing empty/unavailable alternative and do not invent a repository or personal fact. Never imply a failure means zero.
 
-P5. Save image downloads a dedicated 1600 × 900 PNG locally. Show username, year, three ghosts, dialogue, counts, Between and up to three concise examples each. Default to names and counts only for files, omit source snippets. Include gitmas.lol on personalized share images; retain gitmas.clewlabs.org as the future fallback. Preview before sharing. No automated social actions.
+P5. Save image downloads a dedicated 1600 × 900 PNG locally. Show username, year, three ghosts, dialogue, counts, Between and up to three concise examples each. Default to names and counts only for files, omit source snippets. Include gitmas.lol on personalized share images and understated antique-gold clewlabs.org at the bottom left of both sample and live exports; retain gitmas.clewlabs.org as the future fallback. Preserve the Between count and Christmas Morning closing without overlap or clipping. Preview before sharing. No automated social actions.
 
 Block 8.6 sharing. Place a prominent “Share my Carol ↗” action beneath the report username/year and before the ghost panels, plus the same action in Christmas Morning. Both open one accessible dialog titled “Share your Carol” with a responsive preview produced by the existing export renderer, Download PNG, native Share when file sharing is supported, Copy caption and Copy Gitmas link. Do not fetch GitHub data again, duplicate rendering code, add tracking, persist new data, or post automatically. Copy Gitmas link copies only `https://gitmas.lol`. For live reports show “Your card includes public repository details. Review it before sharing.” Every non-live fixture route is a fictional sample: identify it as such in the share dialog, caption, image and download filename, use “This sample card contains fictional repository details, not your GitHub activity.” as its reminder, and do not use first-person real-report copy.
 
@@ -47,6 +49,8 @@ Use this approved sample-sharing caption exactly:
 
 P6. B accepts POST /api/carol with a JSON username. B serves a reviewed synthetic sample labeled “Sample report · 15 December 2026 UTC” from public/sample.json without a live API call. No real account attribution. Only the explicit sample action opens this fixture. A real submission must display its own report or a recoverable error. Support retry, another username and sample from recoverable failures. Preserve successful sections. No persistent visitor report store or personalized analytics. Add Vercel Web Analytics in Block 7 and verify in Block 9 using its Hobby allowance without usernames, repository names, code fragments or report payloads. Verify provider logs before privacy promises.
 
+Approved discovery expansion is limited to direct visits and explicitly trusted external HTTPS origins. Trim any path or query from a trusted referrer before the provider script loads. Unlisted origins remain excluded; never send a pageview if provider attribution storage is present or unreadable. Reject custom events and recheck privacy gates for every pageview. Hosted payload verification remains open.
+
 Approved Prompt 13 snowfall: create a quiet Victorian winter evening using small ivory particles with varied opacity, size, speed and gentle horizontal drift. Use two or three depth layers, sparse central reading areas, reduced mobile density, no layout shift, and no distracting brightness or effects. Keep it pointer-transparent and `aria-hidden`; provide an accessible pause/resume control, pause while the document is hidden, and disable animation for reduced-motion preferences. Do not animate `export.html` or downloadable artwork. Use native browser capabilities only; do not add dependencies, network requests or tracking.
 
 Prompt 16 visibility refinement: make the existing snowfall immediately recognizable while retaining the sophisticated Victorian atmosphere, ivory color and edge weighting. Apply the approved three-layer radius/speed/opacity/drift values and raise particle density by approximately 15% while preserving the existing mobile-to-desktop density ratio, caps and all accessibility/performance safeguards. Do not change the animation architecture or add symbols, libraries, layout, typography, artwork or favicon changes.
@@ -58,7 +62,7 @@ Prompt 17 supersedes prior snowfall density and appearance values: target 120–
 Deferred: commit messages, authentication, private repos, database, social integrations. Never write to GitHub.
 
 
-P7 and P8. SHARING.md defines the About links and public sharing behavior. The intended public origin is https://gitmas.lol with https://gitmas.clewlabs.org reserved as a fallback.
+P7 and P8. SHARING.md defines the About links and public sharing behavior. The canonical production origin is https://www.gitmas.lol with https://gitmas.clewlabs.org reserved as a fallback. Preserve the approved apex-domain sharing link and caption copy.
 
 P7 About. Open About from a restrained “About ⓘ” button into an accessible dark-glass dialog. Use one shared source, `partials/about.html`, for identical content on the homepage and report; do not retain a redundant footer disclosure. Use native dialog behavior where supported, explicit close controls, Escape, contained keyboard focus, and focus return. Preserve the approved copy:
 
@@ -73,6 +77,10 @@ P7 About. Open About from a restrained “About ⓘ” button into an accessible
 > - No AI service processes your report.
 > - Vercel Web Analytics helps us understand homepage traffic.
 > - You decide whether to share your results.
+>
+> A Gitmas Carol uses your GitHub username to retrieve public information from GitHub. Our application does not intentionally write your username or report contents to application logs. Our hosting provider, Vercel, may record your GitHub username in infrastructure request metadata when communicating with GitHub.
+>
+> We use limited homepage analytics to understand how visitors discover the site. Report and export pages are excluded from analytics. Selected referring websites may be recorded by origin without their full page paths.
 >
 > The ghosts have excellent manners.
 >

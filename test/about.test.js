@@ -52,6 +52,22 @@ test('About keeps the approved privacy copy, creator details and no donations', 
   assert.doesNotMatch(about, /Shara/);
 });
 
+test('About explains provider metadata and limited analytics in the scrollable labeled dialog', () => {
+  const about = read('partials/about.html');
+  for (const phrase of [
+    'A Gitmas Carol uses your GitHub username to retrieve public information from GitHub.',
+    'Our application does not intentionally write your username or report contents to application logs.',
+    'Our hosting provider, Vercel, may record your GitHub username in infrastructure request metadata when communicating with GitHub.',
+    'We use limited homepage analytics to understand how visitors discover the site.',
+    'Report and export pages are excluded from analytics.',
+    'Selected referring websites may be recorded by origin without their full page paths.'
+  ]) {
+    assert.ok(about.includes(phrase), `Missing disclosure: ${phrase}`);
+  }
+  assert.match(about, /<dialog[^>]+aria-labelledby="about-title"/);
+  assert.match(read('public/about.css'), /dialog\.site-dialog\s*\{[^}]*overflow:\s*auto/s);
+});
+
 test('author portrait is a compact WebP with the approved responsive gold frame', () => {
   const image = readFileSync(join(root, 'public/art/author.webp'));
   assert.equal(image.subarray(0, 4).toString('ascii'), 'RIFF');

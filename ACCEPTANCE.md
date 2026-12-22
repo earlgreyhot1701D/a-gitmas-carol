@@ -38,6 +38,8 @@ Apply the Christmas Edition typography: Cinzel for masthead, Fraunces for ghost 
 
 Build local save and preview. Verify actual PNG 1600 × 900, long login, long paths, absent art, no clipping or source text. Compare counts with report. Confirm gitmas.lol appears on each personalized share image and gitmas.clewlabs.org is retained only as the documented fallback. Render the export at 1600 × 900 with Cinzel 72px weight 540 and 2px spacing for the masthead, Fraunces 28px weight 530 for ghost headings, Cormorant Garamond Italic 28px weight 550 for dialogue/closing, Source Sans 3 export sizes for username/year, repository names, counts and metadata, and IBM Plex Mono 18px for paths. Inspect the actual PNG full size and at 560px feed width against ChristmasEdition.png. Milestone A.
 
+For the approved attribution change, verify `clewlabs.org` is drawn in antique gold at bottom left for both sample and live exports, with the original count, site attribution and closing retained. Verify no overlap or clipping in the actual PNG; keep visual verification open until performed.
+
 ## T7 | Homepage | P1 P6 P7
 
 Implement approved form and sample. Test keyboard submission, pasted @, invalid login, public/sample.json dated 2026-12-15T00:00:00Z with no GitHub or live report calls and return to form. Add Vercel Web Analytics with no custom events or personalized payloads. Never fake progress. Run T7 in SHARING.md.
@@ -48,17 +50,28 @@ Implement bounded server endpoint. Test two simultaneous accounts with no leakag
 
 ## T9 | Release QA | P1 P2 P3 P4 P5 P6 P7 P8
 
+Prompt 22 release acceptance: preserve existing About privacy, AI and sharing disclosures; add the approved username/infrastructure-logging and limited homepage-analytics disclosures to the shared About source, generated homepage and report, and describe them in the README. Verify the dialog remains labeled, keyboard accessible and scrollable without layout changes. Test generated partial parity and the new disclosure wording. Record the independently reported security review and accepted limitations without treating unobserved behavior as verified; verify final hosted metadata, assets, sample, bounded live API response, titles, analytics exclusions, export attribution and snowfall controls. Block 9 may close after the required checks pass and Shara's accepted limitations are recorded; Block 10 remains planned.
+
 Run regression checks. Verify 320, 390 and 1440 px, zoom, keyboard, reduced motion, contrast, sample during outage and download. Verify Web Analytics uses only the Hobby allowance and sends no usernames, repository names, code fragments or report data. Record evidence and confirm gitmas.lol as the production target, with gitmas.clewlabs.org documented as fallback, before release. Run T9 in SHARING.md. Milestone B.
+
+For the approved release corrections, build with `https://www.gitmas.lol` and verify canonical, Open Graph, Twitter image, robots and sitemap URLs use that origin; do not hardcode a build-time override. Verify sample and fictional fixture titles are `Sample Report | A Gitmas Carol`, and live report and parent-tab titles are `Report | A Gitmas Carol` without personalized details. Production metadata remains pending until the owner verifies `SITE_ORIGIN` and authorizes a later deployment.
 
 For local release QA, verify `.gitignore` and `.vercelignore` exclude `.env*`, `*.pem`, `*.key`, `.vercel/`, `assets/art/`, `press/`, `references/`, `test-results/`, `playwright-report/`, `test/screenshots/`, `node_modules/` and `carol.json`. Check tracked paths for credential-like filenames without opening credential files. Exercise sample navigation after a mocked `/api/carol` failure. Build metadata in an isolated temporary directory; do not deploy.
 
 For the approved quality pass, verify the pinned development tools with `npm run lint`, `npm run format:check` and `node --test`; keep all tools in `devDependencies`. Test the import-safe local server, homepage route, TTF/ICO/Web Manifest MIME types and directory traversal rejection. With `node_modules/` absent, verify `/`, `/report.html?fixture=sample` and `/export.html?fixture=sample` return HTTP 200.
 
 Release catchup checklist — each item remains open until verified for production:
-- Hosted API response header verification.
-- Manifest correction verification, including the credentialed link and resolved manifest.
-- Production analytics confirmation.
-- Final production privacy and security checks.
+- [x] Hosted API response header verification: production 200, 400, 405 and 415 responses had JSON content type, `Cache-Control: no-store` and `X-Robots-Tag: noindex`.
+- [x] Manifest correction verification: production homepage has the credentialed link; the JSON manifest and its 192px and 512px PNG icons resolve publicly with matching dimensions.
+- [ ] Production analytics confirmation: script and view request observed; Shara reports dashboard activity. Actual payload contents and plan activity require independent verification.
+- [ ] Final production privacy and security checks: public-only filtering is covered by offline tests and source review, but deployed credential scope, provider logs and full analytics payloads were not inspected.
+
+Discovery analytics approval: accept direct visits and a fixed set of trusted HTTPS referring origins only, trimming a trusted referrer to its bare origin plus `/` before the provider script loads. Send nothing if the trim fails. Drop unlisted hosts, custom events, dirty homepage URLs, report/export/embed visits and any event when provider attribution storage exists or cannot be read. Exercise the actual currently served provider script in a synthetic intercepted environment, including stored IDs and full paths; hosted payload privacy remains open until independently verified. UTM attribution requires independently verified safe values and Hobby support.
+
+- [x] Direct homepage payload privacy on the Vercel preview: PASS, owner-reported. Shara observed `o` as the clean preview homepage URL, `r` as an empty string, and `sv` as `0.1.3`, with no other fields.
+- [ ] Verify external referrer attribution on the hosted preview for the remaining origins. Existing offline tests individually cover six of the 12 trusted origins and trim sensitive trusted referrer paths and queries; the other six origins are not individually tested. Shara accepts this limitation for release.
+
+Independent browser QA, owner-reported: 116/116 tests passed; no launch blockers identified; Clew Labs PNG attribution and direct analytics payload verified; a full GitHub referral path was suppressed. Shara approves the Clew Labs attribution. Shara subsequently reported physical-device reduced-motion and actual social-platform preview checks passed. Full referring paths are intentionally excluded; the live transmitted referral body was not captured.
 
 Prompt 13 local implementation — Shara approved the visual polish on 20 December 2026. Block 9 remains in progress pending four hosted release checks:
 - [x] Pre-change baseline: `npm run lint` passed and `node --test` passed 111/111; `npm run format:check` reported 47 existing formatting warnings before Prompt 13 edits.
@@ -95,7 +108,7 @@ Prompt 17 — Block 9 remains in progress:
 - [x] `node --test test/snowfall.test.js test/t7.test.js test/t8.4.test.js` PASS 16/16; lint and targeted Prettier with `--end-of-line auto` PASS; Avanti validation PASS.
 - [x] Commit `c36a430`, push and open PR #5; GitHub Actions and Vercel checks passed. Automatic preview: https://a-gitmas-carol-git-ui-final-w-2335ee-earlgreyhot1701ds-projects.vercel.app. No browser automation, local server or production deployment.
 - [x] Shara approved the Prompt 17 visual refinements on 21 December 2026. Battery performance was not independently tested.
-- [ ] Complete the four remaining hosted release acceptance checks; keep Block 9 open.
+- [ ] Complete the remaining hosted analytics and privacy/security acceptance checks; keep Block 9 open.
 
 ## T10 | Manual entry review | P5
 

@@ -53,6 +53,7 @@
       globalThis.carolReport = model;
       frame.src = '/report.html?fixture=live';
       document.body.replaceChildren(frame);
+      document.title = 'Report | A Gitmas Carol';
       document.body.style.overflow = 'hidden';
       frame.focus();
     } catch {

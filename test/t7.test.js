@@ -102,6 +102,8 @@ test('behavior: submitted usernames stay out of report URLs and valid submit pos
   assert.deepEqual(calls, [['/api/carol', 'POST', JSON.stringify({ username: 'octocat' })]]);
   assert.equal(frame.src, '/report.html?fixture=live');
   assert.equal(ctx.carolReport.login, 'Octocat');
+  assert.equal(document.title, 'Report | A Gitmas Carol');
+  assert.doesNotMatch(document.title, /octocat/i);
   assert.equal(location.href, '');
   assert.doesNotMatch(location.href, /octocat|username|login=/);
   sampleHandler();

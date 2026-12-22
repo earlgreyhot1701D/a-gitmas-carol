@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { readFile, access } = require('node:fs/promises');
 const { join } = require('node:path');
+const vm = require('node:vm');
 
 const root = join(__dirname, '..');
 
@@ -48,4 +49,61 @@ test('export matches the reference composition and UTC date format', async () =>
   assert.match(js, /context\.fillText\('gitmas\.lol', width - 56, 760\)/);
   assert.match(js, /context\.fillText\(`Between Ghosts/);
   assert.match(js, /context\.textAlign = 'right'/);
+});
+
+test('sample and live exports add bottom-left Clew Labs attribution without displacing existing copy', async () => {
+  const source = await readFile(join(root, 'public', 'export.js'), 'utf8');
+  const sample = JSON.parse(await readFile(join(root, 'public', 'sample.json'), 'utf8'));
+
+  for (const fixture of ['sample', 'live']) {
+    const calls = [];
+    const context = {
+      fillRect() {},
+      fillText(text, x, y) {
+        calls.push({ text, x, y, align: this.textAlign, color: this.fillStyle, font: this.font });
+      },
+      measureText: (text) => ({ width: text.length * 10 }),
+      beginPath() {},
+      moveTo() {},
+      lineTo() {},
+      stroke() {},
+      drawImage() {}
+    };
+    const button = { parentElement: {}, addEventListener() {} };
+    const canvas = { getContext: () => context };
+    const document = {
+      getElementById: (id) => (id === 'export-canvas' ? canvas : button),
+      fonts: { load: async () => {} },
+      body: { classList: { toggle() {} } }
+    };
+    class Image {
+      set src(value) {
+        this.naturalWidth = 100;
+        this.naturalHeight = 100;
+        queueMicrotask(() => this.onload());
+      }
+    }
+    const scope = {
+      document,
+      window: { parent: { carolReport: sample } },
+      location: { search: `?fixture=${fixture}` },
+      URLSearchParams,
+      fetch: async () => ({ ok: true, json: async () => sample }),
+      Image,
+      Intl,
+      Date
+    };
+    vm.runInNewContext(source, scope);
+    assert.equal(await scope.GitmasExport.ready, true, fixture);
+    const attribution = calls.find((call) => call.text === 'clewlabs.org');
+    assert.ok(attribution, fixture);
+    assert.equal(attribution.x, 56);
+    assert.equal(attribution.y, 890);
+    assert.equal(attribution.align, 'left');
+    assert.equal(attribution.color, '#D9B774');
+    assert.match(attribution.font, /16px/);
+    assert.ok(calls.some((call) => call.text.startsWith('Between Ghosts:')));
+    assert.ok(calls.some((call) => call.text === 'gitmas.lol'));
+    assert.ok(calls.some((call) => call.text === sample.story.christmasMorning.closing));
+  }
 });
