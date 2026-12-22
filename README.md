@@ -18,7 +18,13 @@ node scripts/local-server.mjs
 
 Open [the homepage](http://127.0.0.1:4173/), choose **View sample report**, then **Share sample** to preview and download a 1600 × 900 PNG. The sample uses fictional data dated December 15, 2026. Stop the server with Ctrl+C.
 
-The local preview deliberately disables live lookups. A hosted installation with live lookups enabled accepts a public GitHub username. No visitor sign in is required. Public launch is pending.
+The local preview deliberately disables live lookups. A hosted installation with live lookups enabled accepts a public GitHub username. No visitor sign in is required.
+
+## Privacy
+
+A Gitmas Carol uses your GitHub username to retrieve public information from GitHub. Our application does not intentionally write your username or report contents to application logs. Our hosting provider, Vercel, may record your GitHub username in infrastructure request metadata when communicating with GitHub.
+
+We use limited homepage analytics to understand how visitors discover the site. Report and export pages are excluded from analytics. Selected referring websites may be recorded by origin without their full page paths. No AI service processes your report, and you decide whether to share your results.
 
 ## Meet the ghosts
 

@@ -16,6 +16,16 @@
 
 Current production follow-up, 21 December 2026: production and the custom domain are live; API headers and the production manifest were verified below. Earlier release-status statements in the table are historical. Hosted analytics and final privacy/security checks remain open.
 
+### Prompt 22 final release (Block 9; P6/P7; T7/T9)
+
+- [x] Confirm PR #6 targets `main`, is mergeable and green, and its remote head is `b9f47ec`; fast-forward the clean feature checkout. Avanti precheck: 9 done, 1 in progress, 1 planned.
+- [x] Record Shara's independently reported Claude security verdict SAFE WITH DOCUMENTED LIMITATIONS and accepted release limitations in `DEPLOYMENT.md`; neither the reviewed token's correspondence to the deployed secret nor failed-request logging was verified.
+- [x] Preserve Shara's earlier reported device reduced-motion, social preview, PNG download, native sharing, analytics dashboard activity, visual approval and updated `SITE_ORIGIN` evidence.
+- [x] Add the approved public privacy disclosure to About and README and regenerate the homepage. Focused About/build regressions PASS 8/8; shared-partial parity, dialog labeling and scrollable styling are checked. Expanded copy has not been independently visually checked at mobile widths.
+- [x] Run `node --test` PASS 118/118, `npm run lint` PASS, targeted Prettier with `--end-of-line auto` PASS, `git diff --check` PASS and Avanti PASS (9 done, 1 in progress, 1 planned).
+- [ ] Push PR #6, verify the final head and green checks, and merge without bypassing protections.
+- [ ] Verify the automatic production deployment and hosted acceptance; document evidence and only close Block 9 when accepted limitations and required checks are reconciled. Keep Block 10 planned.
+
 ### Canonical and report-title corrections (Block 9; P4/P7/P8; T5/T7/T9)
 
 - [x] Preserve uncommitted hosted acceptance evidence and verify Avanti vocabulary and the active branch.

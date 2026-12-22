@@ -78,6 +78,10 @@ P7 About. Open About from a restrained “About ⓘ” button into an accessible
 > - Vercel Web Analytics helps us understand homepage traffic.
 > - You decide whether to share your results.
 >
+> A Gitmas Carol uses your GitHub username to retrieve public information from GitHub. Our application does not intentionally write your username or report contents to application logs. Our hosting provider, Vercel, may record your GitHub username in infrastructure request metadata when communicating with GitHub.
+>
+> We use limited homepage analytics to understand how visitors discover the site. Report and export pages are excluded from analytics. Selected referring websites may be recorded by origin without their full page paths.
+>
 > The ghosts have excellent manners.
 >
 > **L. Cordero**<br>
