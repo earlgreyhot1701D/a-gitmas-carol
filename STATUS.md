@@ -45,6 +45,14 @@ Current production follow-up, 21 December 2026: production and the custom domain
 - [x] Inspect synthetic sample and live-model canvas exports in a server-free browser fixture using the existing renderer, locally embedded approved art/fonts and mocked fixture data. Both encoded as 1600×900 PNGs. The sample attribution bounds were x=56–141 and y=878–894, separate from the closing at x=662–938 and y=841–870; visual inspection found no clipping or overlap. Actual visitor reports were not used.
 - [x] Commit and push the attribution, limited discovery and acceptance evidence; open draft PR [#6](https://github.com/earlgreyhot1701D/a-gitmas-carol/pull/6). Its Vercel preview completed at https://a-gitmas-carol-git-feature-di-a8e000-earlgreyhot1701ds-projects.vercel.app. General discovery and remaining hosted privacy checks remain outstanding; keep Block 9 open.
 
+### Trim trusted referrers (Block 9; P6; T7/T9)
+
+- [x] Confirm the gap: a real click from PR #6 supplied the full GitHub path and no analytics request was made.
+- [x] Trim trusted referrers to their origin before the provider script loads; keep all other exclusions.
+- [x] `node --test` PASS 117/117 and lint PASS.
+- [x] Run the new code on the hosted preview after a real PR click, with sending blocked: the captured body had only the homepage, script version and `https://github.com/`.
+- [ ] Capture a live request from a deployed build containing this change.
+
 ## Task checklist
 
 ### Block 0

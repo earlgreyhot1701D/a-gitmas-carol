@@ -81,8 +81,15 @@ test('Vercel upload allowlist excludes private roots and credential files', () =
   }
 });
 
-test('analytics admits only trusted origin-only referrals and fails closed on attribution data', () => {
-  function load(url, referrer = '', embedded = false, stored = null, storageFails = false) {
+test('analytics trims trusted referrals to their origin and fails closed on attribution data', () => {
+  function load(
+    url,
+    referrer = '',
+    embedded = false,
+    stored = null,
+    storageFails = false,
+    frozen = false
+  ) {
     const out = [];
     const document = {
       referrer,
@@ -90,6 +97,7 @@ test('analytics admits only trusted origin-only referrals and fails closed on at
       head: { append: (s) => out.push(s.src) },
       querySelector: () => null
     };
+    if (frozen) Object.freeze(document);
     const window = {};
     window.top = embedded ? {} : window;
     const location = new URL(url, 'https://gitmas.lol');
@@ -103,7 +111,9 @@ test('analytics admits only trusted origin-only referrals and fails closed on at
       document,
       window,
       location,
-      localStorage
+      localStorage,
+      URL,
+      console: { warn() {} }
     });
     return { out, window, location, document, localStorage };
   }
@@ -118,19 +128,33 @@ test('analytics admits only trusted origin-only referrals and fails closed on at
   ]) {
     assert.deepEqual(load('/', referrer).out, ['/_vercel/insights/script.js'], referrer);
   }
+  for (const [referrer, origin] of [
+    ['https://dev.to/Alice', 'https://dev.to/'],
+    ['https://github.com/Alice/repo/pull/6', 'https://github.com/'],
+    ['https://user:password@github.com/', 'https://github.com/'],
+    ['https://github.com/#Alice', 'https://github.com/'],
+    ['https://www.google.com/?q=Alice', 'https://www.google.com/']
+  ]) {
+    const trimmed = load('/', referrer);
+    assert.deepEqual(trimmed.out, ['/_vercel/insights/script.js'], referrer);
+    assert.equal(trimmed.document.referrer, origin);
+  }
   for (const referrer of [
-    'https://dev.to/Alice',
-    'https://github.com/Alice/repo',
-    'https://user:password@github.com/',
-    'https://github.com/#Alice',
-    'https://www.google.com/?q=Alice',
     'https://alice.github.io/',
     'https://example.org/',
+    'https://example.org/Alice',
     'http://github.com/',
-    'https://github.com.evil.example/'
+    'http://github.com/Alice',
+    'https://github.com.evil.example/',
+    'https://github.com.evil.example/Alice',
+    'https://gitmas.lol/report.html?fixture=live',
+    'not a url'
   ]) {
-    assert.deepEqual(load('/', referrer).out, [], referrer);
+    const rejected = load('/', referrer);
+    assert.deepEqual(rejected.out, [], referrer);
+    assert.equal(rejected.document.referrer, referrer);
   }
+  assert.deepEqual(load('/', 'https://github.com/Alice', false, null, false, true).out, []);
   for (const url of ['/?login=Alice', '/#Alice', '/report.html', '/export.html', '/Alice']) {
     assert.deepEqual(load(url).out, []);
   }

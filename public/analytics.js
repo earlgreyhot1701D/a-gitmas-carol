@@ -15,6 +15,19 @@
     'https://www.facebook.com/'
   ]);
 
+  // The provider script reads document.referrer directly, so trim it before that script loads.
+  // Paths, queries and unlisted hosts never reach the provider. Fails closed if the trim fails.
+  function trimReferrer() {
+    if (!document.referrer) return;
+    try {
+      const origin = `${new URL(document.referrer).origin}/`;
+      if (!trustedReferrers.has(origin) || document.referrer === origin) return;
+      Object.defineProperty(document, 'referrer', { value: origin });
+    } catch {
+      console.warn('Analytics disabled: the referring address could not be trimmed.');
+    }
+  }
+
   function eligible() {
     if (
       window.top !== window ||
@@ -34,7 +47,18 @@
     }
   }
 
-  if (!eligible() || window.va || window.vaq) return;
+  if (
+    window.top !== window ||
+    location.pathname !== '/' ||
+    location.search ||
+    location.hash ||
+    window.va ||
+    window.vaq
+  ) {
+    return;
+  }
+  trimReferrer();
+  if (!eligible()) return;
   window.va = function () {
     (window.vaq = window.vaq || []).push(arguments);
   };
