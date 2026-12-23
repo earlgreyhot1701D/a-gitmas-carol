@@ -69,7 +69,7 @@ const DIALOGUE = {
     many: (count) => `${count} repositories. One very busy lantern.`
   },
   future: {
-    zero: 'No marks found in the search.',
+    zero: 'No TODOs. No STUBs. Either remarkable discipline or excellent concealment.',
     one: 'One file awaits.',
     many: (count) => `${count} files bear the mark.`
   }

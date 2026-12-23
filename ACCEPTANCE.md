@@ -20,6 +20,8 @@ Ensure excluded repos never contribute file counts or links. Test repeated marke
 
 ## T4 | Story | P4
 
+Approved follow-up dialogue: for a complete search with zero matching files, assert the exact Ghost of Commits Yet to Come line “No TODOs. No STUBs. Either remarkable discipline or excellent concealment.” Keep the total at zero. Assert partial and unavailable search results use the existing incomplete-state line instead; positive-result dialogue and Christmas Morning remain unchanged.
+
 Assemble report and deterministic copy. Verify exclusions across report, Christmas Morning and export. Test zero, one, many and unknown for each ghost. Repeated inputs match. Christmas Morning links only to a verified match. Preserve the eligible repository search allowlist independently from activity-date classifications. Test that reportYear later than the UTC snapshot year is rejected, while valid year-end clamping still works. Use only the approved opening template with UTC-generated ordinal day and month words and preserve the exact ISO asOf exclusively in metadata. Record authenticated GitHub code-search integration as a required T8 check before any live operation; Block 4 tests must use mocks only.
 
 ## T5 | Local report | P4
@@ -35,6 +37,8 @@ Mobile clipping is a release-blocking rendering defect. Capture 320 x 568 and 39
 Apply the Christmas Edition typography: Cinzel for masthead, Fraunces for ghost headings, Cormorant Garamond Italic for dialogue and closing sentiment, Source Sans 3 for username/year, repository names, counts and metadata, and IBM Plex Mono for file paths and markers. Verify licensed local WOFF2/TTF assets, shared web/canvas tokens, engraved masthead stars, gold username/year, restrained gold dividers and full-size/560px feed export comparisons.
 
 ## T6 | Export | P5
+
+For the approved zero-marker dialogue, verify the complete zero-result line wraps within the Yet to Come PNG column, does not overlap its zero count or example rows, and remains fully visible. Partial and unavailable export fixtures must not show the complete zero-result line. Preserve 1600 × 900 output and existing Christmas Morning copy.
 
 Build local save and preview. Verify actual PNG 1600 × 900, long login, long paths, absent art, no clipping or source text. Compare counts with report. Confirm gitmas.lol appears on each personalized share image and gitmas.clewlabs.org is retained only as the documented fallback. Render the export at 1600 × 900 with Cinzel 72px weight 540 and 2px spacing for the masthead, Fraunces 28px weight 530 for ghost headings, Cormorant Garamond Italic 28px weight 550 for dialogue/closing, Source Sans 3 export sizes for username/year, repository names, counts and metadata, and IBM Plex Mono 18px for paths. Inspect the actual PNG full size and at 560px feed width against ChristmasEdition.png. Milestone A.
 
