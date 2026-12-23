@@ -22,7 +22,7 @@ This approved, narrow post-release copy refinement does not reopen the completed
 - [x] Add regression coverage for exact completed-zero dialogue, unchanged zero count, incomplete-state exclusion and wrapped, non-overlapping PNG layout; focused T4/T5/T6 tests PASS 33/33.
 - [x] Implement the dialogue and fixture update only; leave positive-result, partial/unavailable, Christmas Morning and API behavior unchanged.
 - [x] Run full offline regressions PASS 122/122, `npm run lint` PASS, targeted Prettier with `--end-of-line auto` PASS, Avanti PASS (10 done, 1 planned), and `git diff --check` PASS. No local server or browser automation; visual confirmation remains for the PR preview.
-- [ ] Commit, push and open a preview PR; provide zero-result preview instructions. Do not merge or deploy.
+- [x] Commit `66e2c0e` and push the branch; open the PR against `main`. Vercel preview is ready at https://a-gitmas-carol-git-ui-future-d3a179-earlgreyhot1701ds-projects.vercel.app/report.html?fixture=empty. Visual review remains pending; do not merge or deploy.
 
 Current production follow-up, 21 December 2026: production acceptance is recorded below. Earlier unchecked tasks and release-status statements are historical where superseded by this closeout; unverified observations remain limitations, not passes.
 
