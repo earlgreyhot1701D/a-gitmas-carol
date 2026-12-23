@@ -1,6 +1,8 @@
 # A Gitmas Carol
 
-> The silver spoon was missing. Past proposed a binary search.
+[**Summon the ghosts**](https://www.gitmas.lol/) | [Try the fictional sample](https://www.gitmas.lol/report.html?fixture=sample) | [Architecture](#architecture)
+
+Enter a public GitHub username to rediscover quiet projects, see recent work and find promises left in code. Take home a shareable 1600 x 900 illustrated card. No sign in required.
 
 Three ghosts arrive on Christmas morning to audit your year on GitHub. One brings a ledger. One brings the tea. The third has been reading your `TODO` comments.
 
@@ -8,7 +10,7 @@ Three ghosts arrive on Christmas morning to audit your year on GitHub. One bring
 
 **A Christmas gift for developers from [L. Cordero at Clew Labs](https://clewlabs.org/).** Inspired by Charles Dickens and built with GitHub Copilot Fusion.
 
-## Open the sample
+## Run the sample locally
 
 Use Node.js 24 from the project root. No dependency installation, GitHub account or API key is needed for the sample.
 
@@ -16,7 +18,7 @@ Use Node.js 24 from the project root. No dependency installation, GitHub account
 node scripts/local-server.mjs
 ```
 
-Open [the homepage](http://127.0.0.1:4173/), choose **View sample report**, then **Share sample** to preview and download a 1600 × 900 PNG. The sample uses fictional data dated December 15, 2026. Stop the server with Ctrl+C.
+Open [the homepage](http://127.0.0.1:4173/), choose **View sample report**, then **Share sample** to preview and download a 1600 x 900 PNG. The sample uses fictional data dated December 15, 2026. Stop the server with Ctrl+C.
 
 The local preview deliberately disables live lookups. A hosted installation with live lookups enabled accepts a public GitHub username. No visitor sign in is required.
 
@@ -46,7 +48,41 @@ The spirits assemble a short story from reviewed passages and verified counts. T
 
 The optional Cloudflare Workers AI selector is disabled. If cleared for release, it can choose passage IDs from a fixed list using aggregate counts, year and coverage. It cannot write the text you see. Invalid replies and timeouts return the local story.
 
+## Architecture
+
+The sample and live lookup feed the same report renderer. The sample can run offline. Only the live path needs the server and a GitHub token.
+
+```mermaid
+flowchart TD
+    Visitor["Enter a public username"] -->|POST /api/carol| API["Vercel function (api/carol.js)"]
+    API -->|Validate account and fetch public repositories| GH["GitHub REST API"]
+    GH -->|Profile and repository metadata| Filter["Check ownership and eligibility"]
+    Filter --> Dates["Classify by last push"]
+    Filter --> Allowed["Eligible repository list"]
+    API -->|Search for TODO and STUB| GH
+    GH -->|Search matches| Files["Filter and count distinct files"]
+    Allowed --> Files
+    Dates --> Model["Build report and select story passages"]
+    Files --> Model
+    Model -->|JSON in browser memory| Report["Report renderer"]
+    Sample["Fictional sample (public/sample.json)"] --> Report
+    Report -->|Choose Share| Canvas["Browser canvas at 1600 x 900"]
+    Canvas --> Save["Download PNG or open native sharing"]
+```
+
+**Why the two filters?** A repository can belong to Past and still contain a promise for the future. The server classifies activity by repository and checks search matches against the eligible set separately. Two markers in the same file count once. A failed search leaves the count unknown.
+
+**Where the data goes.** The browser submits the username in a POST body. The server keeps the GitHub token and returns a report model. The homepage passes the model to the report frame in memory so the username stays out of the report URL. The browser draws the card locally.
+
+## How I built it
+
+I built A Gitmas Carol with GitHub Copilot Fusion in the GitHub Copilot app, from the repository rules and story engine through the report, PNG exporter and regression tests. I directed the illustrations with ChatGPT. Claude also helped with referral privacy and release review.
+
+One test case captures the design problem. A project last pushed 45 days ago lands **Between Ghosts**. It still counts toward the total, and a matching file can still appear under Yet to Come. See [the classifier](src/classify.js), [the search filter](src/scanStubs.js) and [the report model](src/report.js).
+
 ## Build and review
+
+The production release passed 118 offline tests. To run the checks locally, use Node.js 24 and the commands below.
 
 ```sh
 npm install
@@ -55,7 +91,7 @@ npm run format:check
 node --test
 ```
 
-The installation is only for development tooling; the local sample runs with Node.js built-ins and does not require `node_modules/`.
+The installation is only for development tooling. The local sample runs with Node.js built-ins and does not require `node_modules/`.
 
 The offline suite covers repository classification, search, storytelling, report rendering, export, API behavior and the generated homepage. The sharing build rewrites files in `public/`. Run it in a disposable build directory following [deployment guidance](DEPLOYMENT.md).
 
