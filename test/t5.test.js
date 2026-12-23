@@ -67,6 +67,31 @@ test('uses the approved two-sentence UTC opening in every fixture', async () => 
   }
 });
 
+test('only the complete empty fixture carries the future ghost zero-result dialogue', async () => {
+  const empty = JSON.parse(await readFile(join(root, 'public', 'fixtures', 'empty.json'), 'utf8'));
+  const partial = JSON.parse(
+    await readFile(join(root, 'public', 'fixtures', 'partial.json'), 'utf8')
+  );
+  const unavailable = JSON.parse(
+    await readFile(join(root, 'public', 'fixtures', 'unavailable.json'), 'utf8')
+  );
+  const dialogue = 'No TODOs. No STUBs. Either remarkable discipline or excellent concealment.';
+
+  assert.equal(empty.searchStatus, 'complete');
+  assert.equal(empty.ghosts.future.total, 0);
+  assert.equal(empty.story.ghosts.future, dialogue);
+  for (const model of [partial, unavailable]) {
+    assert.notEqual(model.story.ghosts.future, dialogue);
+  }
+
+  const css = await readFile(join(root, 'public', 'report.css'), 'utf8');
+  const dialogueStyles = css.match(/\.ghost-dialogue\s*\{([^}]*)\}/s)?.[1];
+  assert.ok(dialogueStyles);
+  assert.match(dialogueStyles, /line-height:\s*1\.25/);
+  assert.doesNotMatch(dialogueStyles, /white-space:\s*nowrap/);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.ghost-dialogue\s*\{\s*text-align: left;/);
+});
+
 test('opening helper generates English month and ordinal words from UTC date', () => {
   const model = {
     asOf: '2027-01-21T23:59:59.999Z',

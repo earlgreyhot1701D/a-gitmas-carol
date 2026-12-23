@@ -95,7 +95,7 @@ test('uses the designed zero, one and many dialogue for every complete ghost', (
       count: 0,
       past: 'The shelves are quiet.',
       present: 'All is quiet in the workshop.',
-      future: 'No marks found in the search.'
+      future: 'No TODOs. No STUBs. Either remarkable discipline or excellent concealment.'
     },
     {
       count: 1,
@@ -128,6 +128,7 @@ test('uses the designed zero, one and many dialogue for every complete ghost', (
     assert.equal(result.story.ghosts.past, past);
     assert.equal(result.story.ghosts.present, present);
     assert.equal(result.story.ghosts.future, future);
+    assert.equal(result.ghosts.future.total, count);
   }
 });
 
@@ -176,6 +177,23 @@ test('partial sections retain verified lower bounds and honest incomplete dialog
   assert.equal(result.story.ghosts.future, 'A page is missing from the ledger.');
   assert.ok(result.warnings.includes('Repository totals are lower bounds.'));
   assert.ok(result.warnings.includes('Marker file totals are lower bounds.'));
+});
+
+test('partial marker search with zero confirmed matches cannot use completed-zero dialogue', () => {
+  const result = build({
+    repoStatus: 'complete',
+    searchStatus: 'partial',
+    searchAllowlist: [],
+    files: []
+  });
+
+  assert.equal(result.ghosts.future.total, 0);
+  assert.equal(result.ghosts.future.status, 'partial');
+  assert.equal(result.story.ghosts.future, 'A page is missing from the ledger.');
+  assert.notEqual(
+    result.story.ghosts.future,
+    'No TODOs. No STUBs. Either remarkable discipline or excellent concealment.'
+  );
 });
 
 test('partial repository pagination makes marker results partial while preserving verified files', () => {

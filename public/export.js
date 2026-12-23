@@ -34,6 +34,22 @@
     return `${fitted}…`;
   }
 
+  function wrapText(text, maxWidth) {
+    const lines = [];
+    let line = '';
+    for (const word of text.split(/\s+/)) {
+      const candidate = line ? `${line} ${word}` : word;
+      if (line && context.measureText(candidate).width > maxWidth) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = candidate;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
   function utcHumanDate(value) {
     const date = new Date(value);
     return new Intl.DateTimeFormat('en-US', {
@@ -178,7 +194,6 @@
       context.font = '530 28px "Fraunces", Georgia, serif';
       context.fillText(column.title, center, 390);
 
-      context.font = 'italic 550 28px "Cormorant Garamond", Georgia, serif';
       const dialogue =
         model.repoStatus === 'partial' || model.repoStatus === 'unavailable'
           ? column.key === 'future'
@@ -187,7 +202,29 @@
               : column.dialogue
             : ''
           : column.dialogue;
-      if (dialogue) context.fillText(dialogue, center, 428);
+      if (dialogue) {
+        const completeZeroFuture =
+          column.key === 'future' && section.status === 'complete' && section.total === 0;
+        if (completeZeroFuture) {
+          let fontSize = 20;
+          let lines;
+          while (true) {
+            context.font = `italic 550 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+            lines = wrapText(dialogue, columnWidth - 64);
+            if (lines.length <= 2 || fontSize === 14) break;
+            fontSize -= 2;
+          }
+          const lineHeight = fontSize * 1.1;
+          let baseline = 425 - ((lines.length - 1) * lineHeight) / 2;
+          for (const line of lines) {
+            context.fillText(line, center, baseline);
+            baseline += lineHeight;
+          }
+        } else {
+          context.font = 'italic 550 28px "Cormorant Garamond", Georgia, serif';
+          context.fillText(dialogue, center, 428);
+        }
+      }
 
       context.font = '640 26px "Source Sans 3", system-ui, sans-serif';
       context.fillStyle = '#D9B774';

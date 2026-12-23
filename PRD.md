@@ -15,6 +15,8 @@ Keep the existing dynamic ghost dialogue and add these distinct, permanent suppo
 * Ghost of Commits Present: “The work keeping your keyboard warm.”
 * Ghost of Commits Yet to Come: “The promises you left in your code.”
 
+When a completed TODO/STUB search finds zero files, Ghost of Commits Yet to Come says: “No TODOs. No STUBs. Either remarkable discipline or excellent concealment.” Keep the displayed count at zero. Do not use this line for partial or unavailable searches, and do not change positive-result dialogue or Christmas Morning.
+
 Place a subtle brass-outlined information button beside each ghost heading and the Between Ghosts label. Buttons need accessible names, tooltip relationships, keyboard focus, Enter/Space activation, Escape and outside dismissal. Tooltips must remain within the actually available viewport area, excluding scrollbars, with at least 8 CSS pixels of clearance on both sides. They use the existing dark-glass, ivory and brass palette and never appear in the PNG export. Use these exact explanations, with the accuracy notes shown:
 * Past: “Repositories whose last push was more than 60 days ago, within this year's ledger. Perhaps one deserves another look. Ages use elapsed UTC days from the report's snapshot.”
 * Present: “Repositories updated within the past 30 days. A glimpse at what's holding your attention. Ages use elapsed UTC days from the report's snapshot.”
